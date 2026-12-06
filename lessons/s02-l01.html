@@ -1,477 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S02·L01 Chemical Oceanography — Foundations</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15); color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);  color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 4.55%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
-
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
-
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
-
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 02 · Lesson 01 · Chemical Oceanography</div>
-        <div class="lesson-title">Foundations</div>
-        <div class="lesson-subtitle">Seawater Chemistry — The Invisible Medium Governing Marine Life</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">Seawater Composition</span>
-        <span class="tag tag-gold">Dissolved Gases</span>
-        <span class="tag tag-coral">GROAN GRIN</span>
-      </div>
-    </div>
-    <div class="header-svg">
-      <!-- SVG: seawater chemistry wheel — major ions, dissolved gases, nutrients, carbonate system arranged as concentric rings -->
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-        <defs>
-          <linearGradient id="seaG_s02l01" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#04294a"/>
-            <stop offset="100%" stop-color="#020f1e"/>
-          </linearGradient>
-        </defs>
-
-        <rect width="340" height="220" fill="url(#seaG_s02l01)"/>
-
-        <!-- Outer ring label: Major ions -->
-        <circle cx="170" cy="110" r="88" fill="none" stroke="rgba(26,200,200,0.12)" stroke-width="16"/>
-        <!-- Middle ring: Dissolved gases -->
-        <circle cx="170" cy="110" r="62" fill="none" stroke="rgba(240,180,41,0.12)" stroke-width="14"/>
-        <!-- Inner ring: Nutrients + carbonate -->
-        <circle cx="170" cy="110" r="38" fill="none" stroke="rgba(232,96,64,0.12)" stroke-width="14"/>
-        <!-- Core -->
-        <circle cx="170" cy="110" r="18" fill="rgba(10,110,138,0.35)" stroke="#0a6e8a" stroke-width="1"/>
-        <text x="170" y="107" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#1ac8c8">SEA</text>
-        <text x="170" y="116" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#1ac8c8">WATER</text>
-
-        <!-- Major ion labels (outer ring, 8 positions) -->
-        <text x="170" y="18"  text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8" opacity="0.85">Na⁺</text>
-        <text x="248" y="46"  text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8" opacity="0.85">Cl⁻</text>
-        <text x="272" y="114" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8" opacity="0.85">SO₄²⁻</text>
-        <text x="244" y="182" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8" opacity="0.85">Mg²⁺</text>
-        <text x="170" y="206" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8" opacity="0.85">Ca²⁺</text>
-        <text x="96"  y="182" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8" opacity="0.85">K⁺</text>
-        <text x="68"  y="114" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8" opacity="0.75">HCO₃⁻</text>
-        <text x="96"  y="46"  text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8" opacity="0.75">Br⁻</text>
-        <!-- Outer ring label -->
-        <text x="170" y="8" text-anchor="middle" font-family="DM Mono,monospace" font-size="6" fill="#1ac8c8" opacity="0.4">MAJOR IONS</text>
-
-        <!-- Dissolved gas labels (middle ring, 4 positions) -->
-        <text x="218" y="62"  text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#f0b429" opacity="0.85">O₂</text>
-        <text x="224" y="114" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#f0b429" opacity="0.85">CO₂</text>
-        <text x="116" y="160" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#f0b429" opacity="0.85">N₂</text>
-        <text x="116" y="62"  text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#f0b429" opacity="0.75">Ar</text>
-
-        <!-- Nutrient / carbonate labels (inner ring) -->
-        <text x="196" y="88"  text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#e86040" opacity="0.85">NO₃⁻</text>
-        <text x="196" y="136" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#e86040" opacity="0.85">PO₄³⁻</text>
-        <text x="144" y="136" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#e86040" opacity="0.85">Si(OH)₄</text>
-        <text x="144" y="88"  text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#e86040" opacity="0.85">CO₃²⁻</text>
-
-        <!-- Ring labels right side -->
-        <text x="322" y="62"  font-family="DM Mono,monospace" font-size="6" fill="#f0b429" opacity="0.45" text-anchor="middle">GASES</text>
-        <text x="322" y="136" font-family="DM Mono,monospace" font-size="6" fill="#e86040" opacity="0.45" text-anchor="middle">NUTRIENTS</text>
-
-        <!-- GROAN reference -->
-        <rect x="8" y="190" width="108" height="22" rx="2" fill="rgba(2,15,30,0.7)" stroke="rgba(26,200,200,0.2)" stroke-width="0.7"/>
-        <text x="62" y="200" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#f0b429">GROAN monitors</text>
-        <text x="62" y="209" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#1ac8c8">CO₂ · O₂ · N · P · Ω</text>
-      </svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Chemical Oceanography: Foundations</div>
-
-    <!-- EN -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-
-      <p>Chemical oceanography is the study of the chemical composition of seawater, the reactions occurring within it, and how those reactions govern the behavior of marine organisms and ecosystems. It occupies the middle layer of GROAN's knowledge architecture: physical forcing (Section 01) sets the temperature, circulation, and energy context; chemical oceanography (Section 02) defines the molecular medium in which biological processes operate; biological oceanography (Section 03) describes how life responds to and modifies that medium. Every GROAN module sub-index that is not purely physical or purely biological passes through chemistry.</p>
-
-      <p><strong>Seawater composition</strong> is remarkably constant across the global ocean in its major ion ratios — a property called <em>conservative behavior</em>. Seawater is approximately 96.5% water and 3.5% dissolved salts by mass. The dominant ions are chloride (Cl⁻, ~55% of dissolved solids), sodium (Na⁺, ~31%), sulfate (SO₄²⁻, ~8%), magnesium (Mg²⁺, ~4%), calcium (Ca²⁺, ~1%), and potassium (K⁺, ~1%). These major ions maintain constant ratios regardless of total salinity — meaning that if you know salinity, you know the concentration of every major ion. This conservative behavior is what makes salinity a reliable master variable for seawater chemistry, and why the GRIN salinity sub-index carries chemical as well as physical information.</p>
-
-      <p><strong>Dissolved gases</strong> are the chemically active fraction of seawater that directly governs biological metabolism. Oxygen (O₂) is produced by photosynthesis and consumed by aerobic respiration; its vertical profile in the water column reflects the balance of production (surface photic zone) and consumption (all depths). The <em>oxygen minimum zone</em> (OMZ), where dissolved O₂ drops below 2 mL/L, represents a metabolic exclusion zone for most aerobic organisms — including reef fish. Carbon dioxide (CO₂) dissolves from the atmosphere, reacts with seawater to form carbonic acid (H₂CO₃), and participates in the carbonate equilibrium system that governs ocean acidification. Nitrogen gas (N₂) is chemically inert in most contexts but is biologically converted to bioavailable forms by nitrogen-fixing microbes — the chemical foundation of reef nutrient cycling described in Section 03.</p>
-
-      <p><strong>Nutrients</strong> — nitrate (NO₃⁻), phosphate (PO₄³⁻), and silicate (Si(OH)₄) — are the dissolved inorganic compounds that fuel primary production. Unlike major ions, nutrients behave <em>non-conservatively</em>: they are rapidly consumed by phytoplankton in the photic zone and regenerated by microbial decomposition at depth. Their vertical profiles mirror primary production: depleted near the surface, elevated below the thermocline. In oligotrophic reef waters, surface nutrient concentrations approach analytical detection limits — which is why the sponge loop and nitrogen fixation (S03) are so critical: they generate internal nutrient supply where external supply is essentially zero.</p>
-
-      <p><strong>The Redfield Ratio</strong> is the foundational stoichiometric principle of marine chemistry: phytoplankton consume carbon, nitrogen, and phosphorus in a consistent atomic ratio of C:N:P = 106:16:1. This ratio — discovered by Alfred Redfield in 1934 — reveals which nutrient limits production: if the ambient N:P ratio exceeds 16:1, phosphorus is limiting; if below 16:1, nitrogen is limiting. Caribbean reef waters are typically nitrogen-limited (low N:P ratios), meaning nitrogen input from river runoff or sewage has a disproportionate stimulatory effect on primary production — the chemical explanation for why nitrogen loading drives macroalgae blooms in the MAR more than phosphorus loading does.</p>
-
-      <p><strong>Salinity and its chemical consequences</strong> extend beyond osmotic effects on organisms. Salinity controls seawater density (with temperature), determining stratification and circulation (S01). It governs the solubility of gases: colder, saltier water dissolves more CO₂ — which is why the Red Sea's high-salinity, warm surface waters (S01/L29) are less efficient at absorbing atmospheric CO₂ than the cooler, lower-salinity Caribbean. Salinity also sets the ionic strength of the solution, which affects carbonate mineral solubility and the aragonite saturation state (Ω) — the chemical parameter governing coral skeleton integrity introduced in S01/L30 and developed fully in S02.</p>
-
-      <p>GROAN monitors the chemical layer through GRIN water quality sub-indices (dissolved oxygen, turbidity as proxy for organic matter, salinity) and through the carbonate chemistry inputs to the OA alarm threshold. Section 02 builds the chemical foundation that makes every biological sub-index in Section 03 interpretable — and every physical sub-index from Section 01 mechanistically complete.</p>
-    </div>
-
-    <hr class="divider">
-
-    <!-- ES -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-
-      <p>La oceanografía química es el estudio de la composición química del agua de mar, las reacciones que ocurren dentro de ella, y cómo esas reacciones gobiernan el comportamiento de los organismos y ecosistemas marinos. Ocupa la capa intermedia de la arquitectura de conocimiento de GROAN: el forzamiento físico (Sección 01) establece el contexto de temperatura, circulación y energía; la oceanografía química (Sección 02) define el medio molecular en el que operan los procesos biológicos; la oceanografía biológica (Sección 03) describe cómo la vida responde y modifica ese medio.</p>
-
-      <p>La <strong>composición del agua de mar</strong> es notablemente constante en sus proporciones de iones mayores — una propiedad llamada <em>comportamiento conservador</em>. Los iones dominantes son cloruro (~55% de los sólidos disueltos), sodio (~31%), sulfato (~8%), magnesio (~4%), calcio (~1%) y potasio (~1%). Estos iones mayores mantienen proporciones constantes independientemente de la salinidad total — lo que hace de la salinidad una variable maestra confiable para la química del agua de mar.</p>
-
-      <p>Los <strong>gases disueltos</strong> son la fracción químicamente activa del agua de mar que gobierna directamente el metabolismo biológico. El oxígeno (O₂) es producido por la fotosíntesis y consumido por la respiración aeróbica. El dióxido de carbono (CO₂) se disuelve desde la atmósfera y participa en el sistema de equilibrio carbonatado que gobierna la acidificación del océano. El nitrógeno gaseoso (N₂) es biológicamente convertido a formas biodisponibles por microbios fijadores de nitrógeno — la base química del ciclado de nutrientes arrecifales descrito en la Sección 03.</p>
-
-      <p>Los <strong>nutrientes</strong> — nitrato (NO₃⁻), fosfato (PO₄³⁻) y silicato (Si(OH)₄) — son los compuestos inorgánicos disueltos que alimentan la producción primaria. A diferencia de los iones mayores, se comportan de forma <em>no conservadora</em>: son rápidamente consumidos por el fitoplancton en la zona fótica y regenerados por la descomposición microbiana en profundidad.</p>
-
-      <p>La <strong>Relación de Redfield</strong> es el principio estequiométrico fundamental de la química marina: el fitoplancton consume carbono, nitrógeno y fósforo en una proporción atómica consistente de C:N:P = 106:16:1. Las aguas arrecifales del Caribe son típicamente limitadas por nitrógeno (bajas relaciones N:P), lo que significa que el ingreso de nitrógeno del escurrimiento fluvial o las aguas residuales tiene un efecto estimulante desproporcionado sobre la producción primaria — la explicación química de por qué la carga de nitrógeno impulsa las floraciones de macroalgas en el MAR.</p>
-
-      <p>La <strong>salinidad y sus consecuencias químicas</strong> se extienden más allá de los efectos osmóticos. La salinidad controla la solubilidad de gases: el agua más fría y salada disuelve más CO₂. También establece la fuerza iónica de la solución, que afecta la solubilidad de los minerales carbonatados y el estado de saturación de aragonita (Ω) — el parámetro químico que gobierna la integridad del esqueleto de coral.</p>
-    </div>
-
-    <!-- Data Table -->
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Chemical Parameter / Parámetro</th>
-          <th>Behavior / Comportamiento</th>
-          <th>Reef Relevance / Relevancia</th>
-          <th>Typical MAR Value</th>
-          <th>GROAN Signal</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Salinity / Salinidad</td><td>Conservative</td><td>Osmotic stress; density; gas solubility</td><td>35–36 PSU</td><td>GRIN salinity sub-index</td></tr>
-        <tr><td>Dissolved O₂ / Oxígeno disuelto</td><td>Non-conservative</td><td>Aerobic metabolism; hypoxia threshold</td><td>5–7 mL/L (surface)</td><td>GRIN water quality sub-index</td></tr>
-        <tr><td>Dissolved CO₂ / CO₂ disuelto</td><td>Non-conservative</td><td>Carbonate system; acidification</td><td>~380–420 μatm pCO₂</td><td>GRIN OA alarm (via Ω)</td></tr>
-        <tr><td>Nitrate NO₃⁻ / Nitrato</td><td>Non-conservative</td><td>Primary production; algae blooms</td><td>&lt;0.5 μM (oligotrophic)</td><td>GRIN nutrient sub-index</td></tr>
-        <tr><td>Phosphate PO₄³⁻ / Fosfato</td><td>Non-conservative</td><td>Co-limiting nutrient; Redfield ratio</td><td>&lt;0.1 μM (oligotrophic)</td><td>GRIN nutrient sub-index</td></tr>
-        <tr><td>Aragonite Ω / Saturación Ω</td><td>Non-conservative</td><td>Coral calcification; dissolution risk</td><td>~3.0–3.2 (MAR surface)</td><td>GRIN OA alarm threshold</td></tr>
-        <tr><td>pH</td><td>Non-conservative</td><td>Carbonate equilibrium; enzyme function</td><td>8.0–8.1</td><td>GRIN water quality sub-index</td></tr>
-      </tbody>
-    </table>
-
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Western Caribbean Application — MAR &amp; Rim Run™ Circuit</div>
-
-    <!-- EN -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li>The MAR's nitrogen-limited chemistry is the direct chemical explanation for the asymmetric stressor response observed in S01 and S03: phosphorus loading from agricultural runoff has measurable but moderate reef impact, while nitrogen loading — particularly dissolved inorganic nitrogen (DIN) from sewage and fertilizer — produces disproportionate macroalgae responses because nitrogen is the limiting nutrient in the Redfield ratio context. GROAN's GRIN nutrient sub-index weights DIN inputs accordingly.</li>
-        <li>Salinity anomalies in the western Caribbean coastal zone — produced by wet-season river discharge (Motagua, Usumacinta, Hondo) dropping surface salinity below 28 PSU — represent a chemical stressor with direct biological consequences: osmotic shock to zooxanthellae, suppression of coral calcification rates, and mass mortality of salinity-sensitive echinoderms (sea urchins) that are critical herbivore biomass contributors to the GKIN trophic completeness index.</li>
-        <li>Dissolved oxygen monitoring during the Rim Run™ transit captures hypoxic events in enclosed bays and river estuaries — environments that Shamrocket regularly transits at each country stopover. DO below 2 mL/L constitutes a fish exclusion threshold; events that force fish out of nursery habitat (lagoons, back-reef channels) have direct consequences for the GMAIN juvenile fish connectivity sub-index, linking a chemical measurement to a multi-module ecosystem consequence.</li>
-        <li>The Redfield Ratio provides a field-deployable diagnostic tool for the MOOP chemical protocol: a simple N:P ratio calculated from nitrate and phosphate strip test readings at each reef node indicates whether the site is nitrogen-limited (N:P &lt;16, normal Caribbean baseline) or phosphorus-limited (N:P &gt;16, indicating unusual phosphorus depletion or localized nitrogen enrichment from sewage) — a two-parameter chemical reading that carries ecosystem-level diagnostic information for the GRIN nutrient sub-index.</li>
-        <li>GROAN's chemical layer integration with the CMIE: when salinity drops (freshwater pulse signal from GRIN) coincide with elevated DIN (nutrient loading signal from GRIN) and elevated SST (thermal stress signal from GRIN physical sub-index), the CMIE recognizes a compound chemical-physical stressor event — the triple stressor scenario documented at MAR sites following major rainfall events — producing a Decision Score that reflects the non-additive amplification that no single chemical or physical sub-index can generate alone.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <!-- ES -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li>La química limitada por nitrógeno del MAR es la explicación química directa de la respuesta asimétrica al estresor observada en S01 y S03: la carga de nitrógeno — particularmente el nitrógeno inorgánico disuelto (NID) de aguas residuales y fertilizantes — produce respuestas desproporcionadas de macroalgas porque el nitrógeno es el nutriente limitante en el contexto de la Relación de Redfield.</li>
-        <li>Las anomalías de salinidad en la zona costera del Caribe occidental — producidas por la descarga fluvial de la temporada húmeda que reduce la salinidad superficial por debajo de 28 PSU — representan un estresor químico con consecuencias biológicas directas: choque osmótico a las zooxantelas, supresión de las tasas de calcificación del coral, y mortalidad masiva de equinodermos sensibles a la salinidad que son contribuyentes críticos de biomasa herbívora.</li>
-        <li>El monitoreo de oxígeno disuelto durante el tránsito Rim Run™ captura eventos hipóxicos en bahías cerradas y estuarios de ríos. El DO por debajo de 2 mL/L constituye un umbral de exclusión de peces; los eventos que expulsan a los peces del hábitat de vivero tienen consecuencias directas para el subíndice de conectividad de peces juveniles de GMAIN.</li>
-        <li>La Relación de Redfield proporciona una herramienta de diagnóstico desplegable en campo para el protocolo químico MOOP: una simple relación N:P calculada a partir de lecturas de tiras reactivas de nitrato y fosfato en cada nodo arrecifal indica si el sitio está limitado por nitrógeno (N:P &lt;16, línea base normal del Caribe) o por fósforo.</li>
-        <li>Integración de la capa química de GROAN con el CMIE: cuando las caídas de salinidad coinciden con DIN elevado y TSM elevada, el CMIE reconoce un evento de estresor compuesto químico-físico — el escenario de triple estresor documentado en sitios del MAR tras eventos de lluvia mayor — produciendo una Puntuación de Decisión que refleja la amplificación no aditiva que ningún subíndice individual puede generar solo.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <!-- Q1 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01</div>
-        <div class="mcq-q">Why does the Redfield Ratio (C:N:P = 106:16:1) explain why nitrogen loading from sewage drives macroalgae blooms in the MAR more powerfully than equivalent phosphorus loading?</div>
-        <div class="mcq-q-es">¿Por qué la Relación de Redfield (C:N:P = 106:16:1) explica por qué la carga de nitrógeno de las aguas residuales impulsa floraciones de macroalgas en el MAR más poderosamente que la carga equivalente de fósforo?</div>
-        <ul class="mcq-options">
-          <li>A. Because nitrogen molecules are physically smaller than phosphorus and penetrate reef structure more easily</li>
-          <li class="correct">B. Caribbean reef waters are nitrogen-limited (ambient N:P below 16:1) — adding nitrogen removes the primary growth constraint on phytoplankton and macroalgae, producing a disproportionate bloom response; adding phosphorus to an already phosphorus-replete system has much smaller marginal effect</li>
-          <li>C. Because sewage contains only nitrogen and no phosphorus compounds</li>
-          <li>D. Because coral consumes phosphorus directly, neutralizing its effect on macroalgae</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · RESPUESTA: B</div>
-      </div>
-
-      <!-- Q2 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02</div>
-        <div class="mcq-q">Why does the conservative behavior of major seawater ions make salinity a reliable "master variable" for reef chemistry — and what does this mean for GROAN's GRIN salinity sub-index?</div>
-        <div class="mcq-q-es">¿Por qué el comportamiento conservador de los iones mayores del agua de mar hace de la salinidad una "variable maestra" confiable para la química arrecifal — y qué significa esto para el subíndice de salinidad de GRIN de GROAN?</div>
-        <ul class="mcq-options">
-          <li>A. Conservative behavior means salinity never changes, so it requires no monitoring</li>
-          <li>B. Major ions are conservative because they are consumed by coral calcification at a fixed rate</li>
-          <li class="correct">C. Because major ion ratios are constant regardless of total salinity, measuring salinity alone reveals the concentration of every major dissolved ion — meaning the GRIN salinity sub-index carries simultaneous information about osmotic stress, carbonate ion availability, and gas solubility without requiring separate ion measurements</li>
-          <li>D. Conservative behavior means salinity is unaffected by freshwater input, so river discharge events are chemically neutral</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: C · RESPUESTA: C</div>
-      </div>
-
-      <!-- Q3 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03</div>
-        <div class="mcq-q">When salinity drop, elevated DIN, and elevated SST coincide at a MAR reef node, why does GROAN's CMIE produce a Decision Score lower than the sum of the three individual sub-index penalties?</div>
-        <div class="mcq-q-es">Cuando una caída de salinidad, DIN elevado y TSM elevada coinciden en un nodo arrecifal del MAR, ¿por qué el CMIE de GROAN produce una Puntuación de Decisión más baja que la suma de las tres penalizaciones individuales de subíndices?</div>
-        <ul class="mcq-options">
-          <li>A. The CMIE averages the three sub-index penalties rather than summing them</li>
-          <li class="correct">B. The three stressors interact non-additively: osmotic stress from low salinity compromises the coral's ability to regulate ion transport during thermal stress, while elevated DIN amplifies the oxidative damage pathway activated during bleaching — the compound effect exceeds any linear sum, which the CMIE detects through its cross-module interaction term</li>
-          <li>C. GROAN applies a discount to simultaneous stressors to avoid double-counting</li>
-          <li>D. The CMIE only uses the highest single sub-index value when multiple stressors occur simultaneously</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · RESPUESTA: B</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S02·L01 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill"></div>
-    </div>
-    <div class="progress-pct">4.55%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S02·L01 Chemical Oceanography — Foundations / Fundamentos</title><meta name="description" content="Chemical Oceanography: Foundations. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s02-l01.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 02 · Lesson / Lección 01 / 32</div><h1 lang="en">Foundations</h1><p class="title-es" lang="es">Fundamentos</p><p class="subject"><span lang="en">Chemical Oceanography</span> · <span lang="es">Oceanografía química</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=2">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Chemical oceanography studies the composition of seawater and the processes that transform and transport substances. Dissolved salts, gases, nutrients, organic compounds and particles connect the atmosphere, water, organisms and sediments. A concentration describes an amount per volume or mass; a flux describes transfer per time, often per unit area.</p><p>The relative proportions of major dissolved ions are approximately stable in much of the open ocean, but biologically reactive substances do not simply follow salinity. Salinity alone cannot determine oxygen, nutrient concentrations or carbonate saturation. River water, evaporation, biological activity and sediment exchange can modify coastal chemistry.</p><p>Gas solubility depends on temperature, salinity and pressure. At otherwise fixed conditions, warming generally reduces oxygen and carbon dioxide solubility, and increased salinity reduces their physical solubility. Actual dissolved concentrations also reflect biology and exchange. A clear-water reef can have low nutrient concentrations while nutrients cycle rapidly through its organisms.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>La oceanografía química estudia la composición del agua de mar y los procesos que transforman y transportan las sustancias. Las sales disueltas, los gases, los nutrientes, los compuestos orgánicos y las partículas conectan la atmósfera, el agua, los organismos y los sedimentos. Una concentración describe una cantidad por volumen o masa; un flujo describe la transferencia por tiempo, a menudo por unidad de área.</p><p>Las proporciones relativas de los iones principales disueltos son aproximadamente estables en gran parte del océano abierto, pero las sustancias biológicamente reactivas no siguen simplemente la salinidad. La salinidad por sí sola no puede determinar la concentración de oxígeno, nutrientes o saturación de carbonatos. El agua del río, la evaporación, la actividad biológica y el intercambio de sedimentos pueden modificar la química costera.</p><p>La solubilidad del gas depende de la temperatura, la salinidad y la presión. En condiciones fijas, el calentamiento generalmente reduce la solubilidad del oxígeno y el dióxido de carbono, y el aumento de la salinidad reduce su solubilidad física. Las concentraciones disueltas reales también reflejan la biología y el intercambio. Un arrecife de agua limpia puede tener bajas concentraciones de nutrientes mientras que los nutrientes circulan rápidamente a través de sus organismos.</p></div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>For the MAR, compare salinity, dissolved oxygen and nutrient measurements across a coastal plume. Do not infer chemical conditions from water color or salinity alone. State whether concentrations are reported per liter or per kilogram.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Para el MAR, comparar las mediciones de salinidad, oxígeno disuelto y nutrientes en una pluma costera. No deducir las condiciones químicas sólo por el color del agua o la salinidad. Indique si se informan las concentraciones por litro o por kilogramo.</p></div></div></div></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">How does a flux differ from a concentration?</div><div lang="es">¿En qué difiere un flujo de una concentración?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">It always measures salinity</span><span lang="es">Siempre mide la salinidad</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">It has no time dimension</span><span lang="es">No tiene dimensión temporal.</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">It measures only color</span><span lang="es">Sólo mide el color.</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">A flux describes transfer per unit time</span><span lang="es">Un flujo describe la transferencia por unidad de tiempo</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual "><div lang="en"><p>A flux describes transfer per unit time</p><p>flux describes transfer per unit time</p></div><div lang="es"><p>Un flujo describe la transferencia por unidad de tiempo</p></div></div></div></details></div><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">Can salinity alone determine aragonite saturation?</div><div lang="es">¿Puede la salinidad por sí sola determinar la saturación de aragonita?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Yes, above salinity 30</span><span lang="es">Sí, por encima de la salinidad 30</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Only in the Caribbean</span><span lang="es">Sólo en el Caribe</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Yes, exactly</span><span lang="es">Sí, exactamente.</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">No; carbonate-system information is also required</span><span lang="es">No; también se requiere información sobre el sistema de carbonato</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual "><div lang="en"><p>No; carbonate-system information is also required</p></div><div lang="es"><p>No; también se requiere información sobre el sistema de carbonato</p></div></div></div></details></div><div class="mcq-card" data-correct="A"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">At fixed temperature and pressure, increasing salinity generally does what to oxygen solubility?</div><div lang="es">A temperatura y presión fijas, ¿qué hace el aumento de la salinidad generalmente a la solubilidad del oxígeno?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Decreases it</span><span lang="es">La disminuye</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Has the same effect as adding oxygen</span><span lang="es">Tiene el mismo efecto que añadir oxígeno.</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Makes it infinite</span><span lang="es">Lo hace infinito.</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Increases it</span><span lang="es">Se incrementa</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">A</span></p><div class="bilingual "><div lang="en"><p>Decreases it</p></div><div lang="es"><p>La disminuye</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/" target="_blank" rel="noopener noreferrer">NOAA: Ocean acidification</a></li><li><a href="https://water.usgs.gov/water-resources/software/DOTABLES/" target="_blank" rel="noopener noreferrer">USGS: Dissolved oxygen calculations</a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s01-l32.html">← Previous / Anterior</a><a href="s02-l02.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 02 · Lesson / Lección 01 of / de 32</footer></main></body></html>

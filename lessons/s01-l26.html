@@ -1,445 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S01·L26 Physical Oceanography — Human Impacts</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e; --ocean-mid: #04294a; --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8; --ocean-foam: #b8f0ec; --sand: #f5e9d0;
-    --coral: #e86040; --gold: #f0b429; --text-light: #e8f4f8; --text-dim: #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0d1a2a; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; font-family: 'DM Sans', sans-serif; }
-  .card { width: 100%; max-width: 960px; background: var(--ocean-deep); border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden; box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2); }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; border: 1px solid rgba(26,200,200,0.3); color: var(--ocean-cyan); background: rgba(26,200,200,0.06); }
-  .tag.coral { border-color: rgba(232,96,64,0.4); color: #f08060; background: rgba(232,96,64,0.06); }
-  .tag.gold { border-color: rgba(240,180,41,0.4); color: var(--gold); background: rgba(240,180,41,0.06); }
-  .header-visual { background: #020c17; position: relative; overflow: hidden; }
-  .header-visual svg { width: 100%; height: 100%; display: block; }
-  .body { display: grid; grid-template-columns: 1fr 1fr; }
-  .lecture-panel { padding: 32px 36px; border-right: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ocean-cyan); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-  .panel-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(26,200,200,0.3), transparent); }
-  .lang-block { margin-bottom: 24px; }
-  .lang-flag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-  .lecture-text { font-size: 12.5px; font-weight: 300; line-height: 1.75; color: rgba(232,244,248,0.82); }
-  .lang-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(26,200,200,0.2), transparent); margin: 20px 0; }
-  .caribbean-panel { padding: 32px 36px; background: rgba(10,110,138,0.05); }
-  .caribbean-highlight { background: linear-gradient(135deg, rgba(10,110,138,0.18), rgba(4,41,74,0.3)); border-left: 3px solid var(--ocean-cyan); border-radius: 0 3px 3px 0; padding: 14px 16px; margin-bottom: 20px; }
-  .caribbean-highlight p { font-size: 12px; line-height: 1.7; color: var(--ocean-foam); font-weight: 300; }
-  .region-list { list-style: none; margin-top: 10px; }
-  .region-list li { font-size: 11.5px; color: var(--text-dim); padding: 5px 0; border-bottom: 1px solid rgba(26,200,200,0.07); display: flex; gap: 10px; line-height: 1.5; }
-  .region-list li::before { content: '›'; color: var(--ocean-cyan); font-size: 14px; line-height: 1.3; flex-shrink: 0; }
-  .mcq-section { grid-column: 1 / -1; padding: 28px 36px 36px; background: rgba(2,15,30,0.6); border-top: 1px solid rgba(26,200,200,0.1); }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 16px; }
-  .mcq-card { background: rgba(4,41,74,0.25); border: 1px solid rgba(26,200,200,0.1); border-radius: 3px; padding: 18px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); margin-bottom: 10px; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 12px; font-weight: 500; min-height: 50px; }
-  .mcq-options { list-style: none; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: rgba(232,244,248,0.65); padding: 4px 0; display: flex; gap: 8px; line-height: 1.4; }
-  .opt-letter { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); flex-shrink: 0; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 10px; padding: 6px 10px; background: rgba(26,200,200,0.1); border-left: 2px solid var(--ocean-cyan); color: var(--ocean-cyan); letter-spacing: 0.05em; }
-  .footer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 10px 36px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); }
-  .footer-left { font-family: 'DM Mono', monospace; font-size: 9px; color: rgba(138,184,204,0.4); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar { width: 200px; height: 2px; background: rgba(26,200,200,0.1); border-radius: 1px; overflow: hidden; }
-  .progress-fill { width: 3.69%; height: 100%; background: var(--ocean-cyan); border-radius: 1px; }
-  .footer-right { font-family: 'DM Mono', monospace; font-size: 9px; color: rgba(138,184,204,0.4); letter-spacing: 0.1em; }
-  @media (max-width: 900px) {
-    body { padding: 16px 10px; }
-    .header { grid-template-columns: 1fr; }
-    .body { display: block; }
-    .lecture-panel { border-right: none; border-bottom: 1px solid rgba(26,200,200,0.1); }
-    .caribbean-panel { border-top: 2px solid rgba(26,200,200,0.3); margin-top: 20px; padding-top: 24px; }
-    .mcq-grid { grid-template-columns: 1fr; }
-    .footer { flex-direction: column; gap: 10px; align-items: flex-start; }
-    .progress-bar { width: 100%; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
-
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
-
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
-
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-<div class="card">
-
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 01 · Lesson 26 · Physical Oceanography</div>
-        <h1 class="lesson-title">Human Impacts</h1>
-        <div class="lesson-subtitle">Impactos Humanos en la Oceanografía Física</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag">Intermediate</span>
-        <span class="tag coral">Land Use · Climate · Coastal Development</span>
-        <span class="tag gold">Bilingual EN · ES</span>
-        <span class="tag">3 MCQs</span>
-      </div>
-    </div>
-
-    <div class="header-visual">
-      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#041828"/><stop offset="100%" stop-color="#020c14"/>
-          </linearGradient>
-          <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0a3a5a" stop-opacity="0.45"/><stop offset="100%" stop-color="#020f1e" stop-opacity="0.95"/>
-          </linearGradient>
-        </defs>
-        <rect width="380" height="260" fill="url(#bgGrad)"/>
-        <g stroke="rgba(26,200,200,0.05)" stroke-width="0.5">
-          <line x1="0" y1="65" x2="380" y2="65"/><line x1="0" y1="130" x2="380" y2="130"/>
-          <line x1="0" y1="195" x2="380" y2="195"/><line x1="95" y1="0" x2="95" y2="260"/>
-          <line x1="190" y1="0" x2="190" y2="260"/><line x1="285" y1="0" x2="285" y2="260"/>
-        </g>
-        <!-- LAND -->
-        <polygon points="0,0 110,0 110,180 90,220 0,260" fill="rgba(20,45,15,0.65)"/>
-        <!-- Deforestation -->
-        <g stroke="rgba(232,96,64,0.5)" stroke-width="1.2">
-          <line x1="20" y1="42" x2="35" y2="62"/><line x1="42" y1="36" x2="52" y2="58"/><line x1="62" y1="30" x2="70" y2="55"/>
-        </g>
-        <text x="15" y="25" fill="rgba(232,96,64,0.7)" font-family="monospace" font-size="6.5" letter-spacing="0.08em">DEFORESTATION</text>
-        <text x="15" y="34" fill="rgba(232,96,64,0.45)" font-family="monospace" font-size="5.5">↑ runoff  ↑ sediment</text>
-        <!-- Agriculture -->
-        <rect x="12" y="66" width="70" height="26" rx="2" fill="rgba(240,180,41,0.08)" stroke="rgba(240,180,41,0.25)" stroke-width="0.7"/>
-        <text x="47" y="78" fill="rgba(240,180,41,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">AGRICULTURE</text>
-        <text x="47" y="87" fill="rgba(240,180,41,0.4)" font-family="monospace" font-size="5.5" text-anchor="middle">↑ N  ↑ P  ↑ pesticides</text>
-        <!-- Buildings -->
-        <g fill="rgba(138,184,204,0.22)" stroke="rgba(138,184,204,0.4)" stroke-width="0.7">
-          <rect x="14" y="105" width="14" height="22"/><rect x="32" y="98" width="14" height="29"/>
-          <rect x="50" y="110" width="12" height="17"/><rect x="66" y="102" width="12" height="25"/>
-        </g>
-        <text x="47" y="140" fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6" text-anchor="middle">COASTAL DEV.</text>
-        <!-- Water surface -->
-        <path d="M90,165 C120,158 160,168 200,162 C240,156 290,166 380,160" fill="none" stroke="rgba(26,200,200,0.5)" stroke-width="1.8"/>
-        <rect x="90" y="165" width="290" height="95" fill="url(#waterGrad)"/>
-        <!-- Runoff plume -->
-        <path d="M95,172 C130,169 165,175 205,172 C240,169 275,175 320,172" fill="rgba(139,107,48,0.22)" stroke="none"/>
-        <text x="200" y="170" fill="rgba(180,150,60,0.55)" font-family="monospace" font-size="6.5" text-anchor="middle">RUNOFF / PLUME →</text>
-        <!-- Reef -->
-        <polygon points="238,205 256,183 270,178 284,183 302,205 302,260 238,260" fill="rgba(15,50,25,0.75)" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
-        <circle cx="256" cy="181" r="4" fill="rgba(245,233,208,0.6)" stroke="rgba(232,96,64,0.3)" stroke-width="0.8"/>
-        <circle cx="270" cy="177" r="5" fill="rgba(245,233,208,0.5)" stroke="rgba(232,96,64,0.25)" stroke-width="0.8"/>
-        <circle cx="284" cy="181" r="4" fill="rgba(245,233,208,0.55)" stroke="rgba(232,96,64,0.3)" stroke-width="0.8"/>
-        <!-- CO2 pathway -->
-        <text x="308" y="18" fill="rgba(232,96,64,0.65)" font-family="monospace" font-size="7" letter-spacing="0.1em">CO₂ ↑</text>
-        <text x="300" y="28" fill="rgba(232,96,64,0.45)" font-family="monospace" font-size="6">GHG emissions</text>
-        <line x1="330" y1="30" x2="330" y2="158" stroke="rgba(232,96,64,0.3)" stroke-width="1" stroke-dasharray="4,2"/>
-        <polygon points="326,155 334,155 330,163" fill="rgba(232,96,64,0.4)"/>
-        <text x="338" y="90" fill="rgba(232,96,64,0.35)" font-family="monospace" font-size="6">↑ SST</text>
-        <text x="338" y="100" fill="rgba(232,96,64,0.35)" font-family="monospace" font-size="6">↓ pH</text>
-        <text x="338" y="110" fill="rgba(232,96,64,0.35)" font-family="monospace" font-size="6">↑ SLR</text>
-        <!-- Vessel -->
-        <circle cx="210" cy="190" r="6" fill="rgba(184,240,236,0.1)" stroke="rgba(184,240,236,0.4)" stroke-width="0.8"/>
-        <line x1="210" y1="184" x2="210" y2="205" stroke="rgba(184,240,236,0.4)" stroke-width="1"/>
-        <text x="200" y="212" fill="rgba(184,240,236,0.45)" font-family="monospace" font-size="5.5" text-anchor="middle">VESSEL</text>
-        <!-- Seafloor -->
-        <polygon points="90,240 380,240 380,260 90,260" fill="rgba(10,30,15,0.5)"/>
-        <!-- Title -->
-        <rect x="30" y="0" width="210" height="22" fill="rgba(2,15,30,0.7)"/>
-        <text x="38" y="14" fill="rgba(26,200,200,0.8)" font-family="monospace" font-size="9" letter-spacing="0.15em">HUMAN  ·  IMPACT  PATHWAYS</text>
-        <g stroke="rgba(26,200,200,0.3)" stroke-width="1" fill="none">
-          <path d="M0,0 L12,0 L12,6"/><path d="M380,0 L368,0 L368,6"/>
-          <path d="M0,260 L12,260 L12,254"/><path d="M380,260 L368,260 L368,254"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <div class="body">
-    <div class="lecture-panel">
-      <div class="panel-label">Lecture Text</div>
-      <div class="lang-block">
-        <div class="lang-flag">🇺🇸 English</div>
-        <p class="lecture-text">
-          Human impacts on the physical oceanographic environment of coral reef systems operate through two fundamentally different pathways: local impacts, which alter physical conditions at the reef scale through direct human activity in the coastal zone, and global impacts, which alter the planetary climate and ocean chemistry system through greenhouse gas emissions. The distinction matters for management: local impacts are theoretically controllable by reef-adjacent nations and communities; global impacts are not controllable at any local or national scale and require international action.
-          <br><br>
-          Local human impacts on reef physical oceanography are dominated by land-use change and coastal development. Deforestation of coastal watersheds removes vegetation that intercepts rainfall and stabilizes soil — its removal accelerates surface runoff velocity, increases sediment mobilization, and delivers elevated loads of terrigenous particles, nutrients, and agricultural chemicals to nearshore reef zones. Coastal development — including hotel construction, road building, marina excavation, and seawall emplacement — hardens the shoreline, eliminates natural sediment filtration by mangroves and seagrass beds, and alters nearshore circulation patterns by modifying bathymetry. Vessel anchoring, propeller scarring, and physical contact from recreational and commercial divers introduce direct mechanical damage to reef framework structure.
-          <br><br>
-          Global human impacts operate primarily through atmospheric CO₂ accumulation. Rising CO₂ drives ocean warming — which increases bleaching frequency and severity — ocean acidification — which reduces carbonate saturation and calcification rates — and sea level rise — which alters depth distribution of light on reef structures and increases wave energy exposure on low-lying reef crests. These three global forcing pathways interact with local stressors in ways that consistently amplify total reef stress. The physical oceanographic consequence is that reefs experiencing high local human impact are measurably less resilient to global forcing events than reefs where local impacts have been effectively managed.
-        </p>
-      </div>
-      <div class="lang-divider"></div>
-      <div class="lang-block">
-        <div class="lang-flag">🇲🇽 Español</div>
-        <p class="lecture-text">
-          Los impactos humanos en el entorno oceanográfico físico de los sistemas de arrecifes de coral operan a través de dos vías fundamentalmente diferentes: impactos locales, que alteran las condiciones físicas a escala arrecifal mediante la actividad humana directa en la zona costera, e impactos globales, que alteran el sistema climático planetario y la química oceánica mediante las emisiones de gases de efecto invernadero. La distinción importa para la gestión: los impactos locales son teóricamente controlables por las naciones y comunidades adyacentes al arrecife; los impactos globales no son controlables a ninguna escala local o nacional.
-          <br><br>
-          Los impactos humanos locales en la oceanografía física arrecifal están dominados por el cambio de uso del suelo y el desarrollo costero. La deforestación de las cuencas costeras elimina la vegetación que intercepta la lluvia y estabiliza el suelo — su eliminación acelera la velocidad de escorrentía superficial, aumenta la movilización de sedimentos y entrega cargas elevadas de partículas terrestres, nutrientes y productos químicos agrícolas a las zonas arrecifales costeras. El desarrollo costero endurece la costa, elimina la filtración natural de sedimentos por manglares y pastos marinos, y altera los patrones de circulación costera. El anclaje de embarcaciones y el contacto físico de buzos introducen daño mecánico directo a la estructura del marco arrecifal.
-          <br><br>
-          Los impactos humanos globales operan principalmente a través de la acumulación de CO₂ atmosférico, impulsando el calentamiento oceánico, la acidificación oceánica y el aumento del nivel del mar. Estas tres vías de forzamiento global interactúan con los factores de estrés locales amplificando consistentemente el estrés total del arrecife. La consecuencia oceanográfica física es que los arrecifes que experimentan un alto impacto humano local son mediblemente menos resilientes a los eventos de forzamiento global que los arrecifes donde los impactos locales han sido gestionados eficazmente.
-        </p>
-      </div>
-    </div>
-
-    <div class="caribbean-panel">
-      <div class="panel-label">MAR Human Impacts Application · Impactos Humanos en el SAM</div>
-      <div class="lang-flag" style="margin-bottom:10px;">🇺🇸 English</div>
-      <div class="caribbean-highlight">
-        <p>The MAR corridor sits downstream of some of Central America's most intensively deforested and agriculturally developed watersheds — making it one of the most thoroughly documented examples of local human impact compounding global climate forcing on a major reef system.</p>
-      </div>
-      <ul class="region-list" style="margin-bottom:20px;">
-        <li><strong>Watershed deforestation</strong> in MAR corridor catchments has reached 60–80% in major river basins — including the Motagua, Ulúa, Patuca, and Belize Rivers. Forest loss has increased suspended sediment loads to MAR nearshore reefs by an estimated 2–5× above pre-deforestation baselines, creating chronic turbidity conditions that reduce light below the photosynthetic compensation point for coral recruits in nearshore zones.</li>
-        <li><strong>Tourism-driven coastal development</strong> in Quintana Roo, Ambergris Caye, and the Bay Islands has produced widespread mangrove removal, dredging, and seawall construction — eliminating the natural sediment trapping, nutrient filtering, and wave buffering functions of coastal habitats that historically protected barrier reef water quality.</li>
-        <li><strong>Vessel anchoring damage</strong> in high-use MAR zones — including Hol Chan Marine Reserve and Banco Chinchorro — has been documented at anchor scar densities of 10–40 scars per 100 m² in unprotected areas, with recovery timescales of years to decades for framework-building coral species.</li>
-        <li><strong>Agricultural runoff</strong> from MAR coastal watersheds introduces nitrogen and phosphorus loads that drive algal proliferation, shifting reef communities from coral-dominated to algae-dominated states — altering the optical and carbonate production properties of affected reef zones in ways that compound thermal and physical stressors.</li>
-        <li><strong>The local-global interaction</strong> is empirically quantified: MAR reefs with high local human impact scores show bleaching mortality rates 2–3× higher during identical thermal forcing events than low-impact reefs. This is the physical science basis for the argument that local impact reduction is the highest-leverage intervention available to corridor nations facing climate-forced bleaching they cannot otherwise control.</li>
-      </ul>
-      <div class="lang-divider"></div>
-      <div class="lang-flag" style="margin: 12px 0 10px;">🇲🇽 Español</div>
-      <div class="caribbean-highlight">
-        <p>El corredor del SAM se encuentra aguas abajo de algunas de las cuencas hidrográficas más intensamente deforestadas y desarrolladas agrícolamente de América Central — convirtiéndolo en uno de los ejemplos más documentados de impacto humano local que amplifica el forzamiento climático global en un sistema arrecifal importante.</p>
-      </div>
-      <ul class="region-list">
-        <li>La <strong>deforestación de cuencas</strong> ha alcanzado el 60–80% en las principales cuencas del corredor del SAM, aumentando las cargas de sedimentos en suspensión 2–5× por encima de las líneas base pre-deforestación y creando condiciones crónicas de turbidez en zonas arrecifales costeras.</li>
-        <li>El <strong>desarrollo costero impulsado por el turismo</strong> en Quintana Roo, Ambergris Caye y las Islas de la Bahía ha producido eliminación generalizada de manglares, dragado y construcción de muros de contención, eliminando las funciones de filtrado natural que históricamente protegían la calidad del agua arrecifal.</li>
-        <li>El <strong>daño por anclaje</strong> en zonas de alto uso del SAM ha sido documentado con densidades de cicatrices de 10–40 por 100 m² en zonas no protegidas, con tiempos de recuperación de años a décadas para las especies constructoras de marcos arrecifales.</li>
-        <li>La <strong>escorrentía agrícola</strong> introduce cargas de nitrógeno y fósforo que impulsan la proliferación de algas, desplazando las comunidades arrecifales de coral-dominadas a algas-dominadas y alterando las propiedades ópticas y de producción de carbonato de las zonas arrecifales afectadas.</li>
-        <li>La <strong>interacción local-global</strong> está cuantificada empíricamente: los arrecifes del SAM con alto impacto humano local muestran tasas de mortalidad por blanqueamiento 2–3× mayores bajo forzamiento térmico idéntico — la base científica para el argumento de que la reducción del impacto local es la intervención de mayor apalancamiento disponible para las naciones del corredor.</li>
-      </ul>
-    </div>
-
-    <div class="mcq-section">
-      <div class="panel-label">Assessment — Multiple Choice Questions</div>
-      <div class="mcq-grid">
-
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  01 / 03</div>
-          <div class="mcq-q">🇺🇸 Why does the local vs. global distinction in human reef impacts matter fundamentally for reef management strategy?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Local impacts are more severe than global impacts and therefore deserve priority regardless of manageability</li>
-            <li><span class="opt-letter">B.</span> Local impacts are controllable by reef-adjacent nations; global impacts require international action — the distinction determines which management levers are actually available</li>
-            <li><span class="opt-letter">C.</span> Global impacts only affect offshore reefs while local impacts are confined to nearshore zones, requiring separate frameworks</li>
-            <li><span class="opt-letter">D.</span> Local impacts operate faster than global impacts, making them more urgent even if both are ultimately uncontrollable</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: B — A reef-adjacent community can reduce sediment runoff, restrict anchoring, and manage coastal development. It cannot reduce global CO₂ concentrations. Effective reef management must distinguish between what is locally actionable and what requires international frameworks, then maximize intervention at the local level.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 ¿Por qué la distinción local vs. global en los impactos humanos sobre los arrecifes importa fundamentalmente para la estrategia de gestión arrecifal?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Los impactos locales son más graves y merecen prioridad independientemente de su controlabilidad</li>
-            <li><span class="opt-letter">B.</span> Los impactos locales son controlables por las naciones adyacentes; los globales requieren acción internacional — la distinción determina qué palancas de gestión están disponibles</li>
-            <li><span class="opt-letter">C.</span> Los impactos globales solo afectan arrecifes en alta mar mientras los locales se limitan a zonas costeras</li>
-            <li><span class="opt-letter">D.</span> Los impactos locales operan más rápido, haciéndolos más urgentes aunque ambos sean incontrolables</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: B — Una comunidad adyacente al arrecife puede reducir la escorrentía de sedimentos, restringir el anclaje y gestionar el desarrollo costero. No puede reducir las concentraciones globales de CO₂. La gestión efectiva debe distinguir entre lo localmente accionable y lo que requiere marcos internacionales.</div>
-        </div>
-
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  02 / 03</div>
-          <div class="mcq-q">🇺🇸 How does mangrove removal along the MAR coastline alter the physical oceanographic environment of adjacent reef systems?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Mangrove removal increases offshore current velocity, delivering more Caribbean Current water to reef surfaces</li>
-            <li><span class="opt-letter">B.</span> Mangrove removal eliminates sediment trapping, nutrient filtering, and wave energy buffering — directly increasing sediment, nutrient, and wave stress loads on adjacent reef water quality</li>
-            <li><span class="opt-letter">C.</span> Mangrove removal reduces shading of nearshore zones, increasing light availability and photosynthetic rates in coral communities</li>
-            <li><span class="opt-letter">D.</span> Mangrove removal lowers nearshore water temperature by reducing organic decomposition heat in shallow lagoonal environments</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: B — Mangrove root systems trap suspended sediment, canopy intercepts nutrients, and structural complexity dissipates wave energy. Their removal transfers all three stressor loads directly to the reef — a documented cause of degradation at MAR sites with extensive mangrove clearance for tourism development.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 ¿Cómo altera la eliminación de manglares el entorno oceanográfico físico de los sistemas arrecifales adyacentes en el SAM?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Aumenta la velocidad de la corriente en alta mar, entregando más agua de la Corriente del Caribe a las superficies arrecifales</li>
-            <li><span class="opt-letter">B.</span> Elimina la trampa de sedimentos, el filtrado de nutrientes y el amortiguamiento de oleaje — aumentando directamente las cargas de sedimentos, nutrientes y estrés físico en la calidad del agua arrecifal adyacente</li>
-            <li><span class="opt-letter">C.</span> Reduce el sombreado de zonas costeras, aumentando la disponibilidad de luz y las tasas fotosintéticas en comunidades coralinas</li>
-            <li><span class="opt-letter">D.</span> Reduce la temperatura del agua costera al disminuir el calor de descomposición orgánica en entornos lagunares poco profundos</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: B — Los sistemas de raíces de manglar atrapan sedimentos, el dosel intercepta nutrientes y la complejidad estructural disipa la energía del oleaje. Su eliminación transfiere las tres cargas de estrés directamente al arrecife — causa documentada de degradación en sitios del SAM con extensa tala de manglares para desarrollo turístico.</div>
-        </div>
-
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  03 / 03</div>
-          <div class="mcq-q">🇺🇸 What does the 2–3× higher bleaching mortality at high local impact MAR reefs imply for corridor management strategy?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Thermal forcing is less important — reducing sediment loads alone will prevent bleaching mortality regardless of SST</li>
-            <li><span class="opt-letter">B.</span> Local impact reduction is the highest-leverage intervention available because it directly amplifies reef resilience to thermal events that cannot be locally controlled</li>
-            <li><span class="opt-letter">C.</span> MAR nations should focus entirely on international climate negotiations and abandon local reef management as insufficient</li>
-            <li><span class="opt-letter">D.</span> Bleaching mortality is primarily determined by reef genetic diversity — physical stressor management has no measurable effect</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: B — The 2–3× mortality differential under identical thermal forcing is the quantitative argument for local management as climate adaptation. It does not mean local management prevents bleaching — it means local management determines how much bleaching becomes mortality. Since thermal forcing cannot be locally controlled, reducing the vulnerability multiplier via local impact management is the only lever available to corridor nations.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 ¿Qué implica la mortalidad por blanqueamiento 2–3× mayor en arrecifes del SAM con alto impacto local para la estrategia de gestión del corredor?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> El forzamiento térmico es menos importante — reducir sedimentos solo prevendrá la mortalidad independientemente de la TSM</li>
-            <li><span class="opt-letter">B.</span> La reducción del impacto local es la intervención de mayor apalancamiento disponible porque amplifica directamente la resiliencia arrecifal a eventos térmicos que no pueden controlarse localmente</li>
-            <li><span class="opt-letter">C.</span> Las naciones del SAM deben centrarse completamente en negociaciones climáticas internacionales y abandonar la gestión arrecifal local</li>
-            <li><span class="opt-letter">D.</span> La mortalidad por blanqueamiento está determinada principalmente por la diversidad genética — la gestión de factores físicos no tiene efecto medible</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: B — El diferencial de mortalidad 2–3× bajo forzamiento térmico idéntico es el argumento cuantitativo para la gestión local como adaptación climática. No significa que prevenga el blanqueamiento — significa que determina cuánto blanqueamiento se convierte en mortalidad. Reducir el multiplicador de vulnerabilidad es la única palanca disponible para las naciones del corredor.</div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="footer">
-      <div class="footer-left">Mesoamerican Reef Curriculum · Section 01 · Lesson 26 of 704</div>
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-      <div class="footer-right">S01 · L26 · EN/ES · MCQ ×3</div>
-    </div>
-  </div>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S01·L26 Physical Oceanography — Human Impacts / Impactos humanos</title><meta name="description" content="Physical Oceanography: Human Impacts. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s01-l26.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
 </div>
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 01 · Lesson / Lección 26 / 32</div><h1 lang="en">Human Impacts</h1><p class="title-es" lang="es">Impactos humanos</p><p class="subject"><span lang="en">Physical Oceanography</span> · <span lang="es">Oceanografía física</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=1">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Human activities can alter ocean physical conditions locally and globally. Greenhouse-gas emissions increase climate-related heat exposure and contribute to sea-level rise. Dredging, coastal construction and changes in watershed land use can alter sediment, circulation, shoreline position and water clarity.</p><p>Attribution asks how much of an observed change is due to a particular driver. A before–after comparison is stronger when it includes suitable comparison sites and accounts for storms, seasonality and measurement changes. Correlation with development is a starting point for investigation, not a complete causal demonstration.</p><p>Physical alterations can redistribute effects. A coastal structure may protect one reach while changing sediment supply or wave exposure elsewhere. Assess the connected system and the project’s actual design rather than assuming that every structure has the same outcome.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Las actividades humanas pueden alterar las condiciones físicas del océano a nivel local y global. Las emisiones de gases de efecto invernadero aumentan la exposición al calor relacionada con el clima y contribuyen al aumento del nivel del mar. El dragado, la construcción costera y los cambios en el uso del suelo de las cuencas pueden alterar los sedimentos, la circulación, la posición en la costa y la claridad del agua.</p><p>La atribución pregunta cuánto de un cambio observado se debe a un factor determinante en particular. Una comparación antes y después es más fuerte cuando incluye sitios de comparación adecuados y cuenta con tormentas, estacionalidad y cambios de medición. La correlación con el desarrollo es un punto de partida para la investigación, no una demostración causal completa.</p><p>Las alteraciones físicas pueden redistribuir los efectos. Una estructura costera puede proteger un tramo de costa mientras cambia el suministro de sedimentos o la exposición a las olas en otros lugares. Evaluar el sistema conectado y el diseño real del proyecto en lugar de suponer que cada estructura tiene el mismo resultado.</p></div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>For MAR coastal works, establish baseline light, turbidity and habitat observations before construction where possible. Compare during and after activity using consistent methods. Keep compliance limits distinct from ecological thresholds and state the source of each.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Para las obras marítimas de MAR, establezca las observaciones de luz, turbidez y hábitat de referencia antes de la construcción, siempre que sea posible. Comparar durante y después de la actividad utilizando métodos consistentes. Mantenga los límites de cumplimiento distintos de los umbrales ecológicos y indique la fuente de cada uno.</p></div></div></div></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="A"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">Which activity can directly alter local sediment transport?</div><div lang="es">¿Qué actividad puede alterar directamente el transporte local de sedimentos?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Dredging or coastal construction</span><span lang="es">Dragado o construcción costera</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Writing a report</span><span lang="es">Escribir un informe</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Changing a station label</span><span lang="es">Cambiar la etiqueta de la estación</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Measuring temperature</span><span lang="es">Temperatura de medición</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">A</span></p><div class="bilingual "><div lang="en"><p>Dredging or coastal construction</p></div><div lang="es"><p>Dragado o construcción costera</p></div></div></div></details></div><div class="mcq-card" data-correct="A"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">What strengthens a before–after impact comparison?</div><div lang="es">¿Qué fortalece una comparación de impacto antes y después?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Appropriate comparison sites and control of confounding factors</span><span lang="es">Sitios de comparación adecuados y control de los factores de confusión</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Only one photograph</span><span lang="es">Sólo una fotografía.</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Changing instruments without overlap</span><span lang="es">Cambios de instrumentos sin superposición</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Deleting storm observations without explanation</span><span lang="es">Eliminar las observaciones de tormentas sin explicación</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">A</span></p><div class="bilingual "><div lang="en"><p>Appropriate comparison sites and control of confounding factors</p></div><div lang="es"><p>Sitios de comparación adecuados y control de los factores de confusión</p></div></div></div></details></div><div class="mcq-card" data-correct="C"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">Can coastal protection redistribute impacts elsewhere?</div><div lang="es">¿Puede la protección costera redistribuir los impactos en otros lugares?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Only in freshwater</span><span lang="es">Sólo en agua dulce</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Never if the structure is small</span><span lang="es">Nunca si la estructura es pequeña</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Yes; connected sediment and wave processes matter</span><span lang="es">Sí; los procesos conectados de sedimentos y oleaje pueden trasladar los efectos</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">No, all effects stop at property boundaries</span><span lang="es">No, todos los efectos se detienen en los límites de la propiedad</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">C</span></p><div class="bilingual "><div lang="en"><p>Yes; connected sediment and wave processes matter</p></div><div lang="es"><p>Sí; los procesos conectados de sedimentos y oleaje pueden trasladar los efectos</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://oceanservice.noaa.gov/education/tutorial_currents/" target="_blank" rel="noopener noreferrer">NOAA: Ocean currents</a></li><li><a href="https://coralreefwatch.noaa.gov/product/5km/methodology.php" target="_blank" rel="noopener noreferrer">NOAA Coral Reef Watch: methods</a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s01-l25.html">← Previous / Anterior</a><a href="s01-l27.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 01 · Lesson / Lección 26 of / de 32</footer></main></body></html>

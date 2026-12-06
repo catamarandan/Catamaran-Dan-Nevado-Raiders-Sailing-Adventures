@@ -1,423 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S09·L05 Coastal & Estuarine Science — Dynamics</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --green:      #3ecf8e;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .lang-block .hl { color: var(--gold); font-weight: 500; }
-  .lang-block .cr { color: var(--coral); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
-  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
-  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
-  .app-panel .cr { color: var(--coral); font-weight: 500; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S09·L05 Coastal &amp; Estuarine Science — Dynamics / Dinámica</title><meta name="description" content="Coastal &amp; Estuarine Science: Dynamics. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s09-l05.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 09 · Lesson / Lección 05 / 32</div><h1 lang="en">Dynamics</h1><p class="title-es" lang="es">Dinámica</p><p class="subject"><span lang="en">Coastal &amp; Estuarine Science</span> · <span lang="es">Ciencias costeras y estuarinas</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=9">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block">
 
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
+<p>Estuary conditions change continuously. <strong>Tidal range</strong> varies with the lunar cycle, <strong>river discharge</strong> rises after rain and falls in dry periods, and <strong>storms</strong> can flood an estuary and push salt water far upstream.</p>
+<p>Spring tides, when the sun and moon align, have larger ranges and stronger currents than neap tides. Their larger tidal prism flushes more of the estuary per cycle.</p>
+<p>High discharge pushes the salinity front seaward and lowers the salinity across the estuary. Drought allows salt water to move far upstream, which can stress freshwater plants and animals.</p>
+<p>Storm surge and flooding deliver sediment and pollutants in pulses. These events can dominate the annual budget of an estuary, even though they last only days.</p>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block">
 
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
+<p>Las condiciones del estuario cambian de forma continua. El <strong>rango de marea</strong> varía con el ciclo lunar, el <strong>caudal del río</strong> sube después de la lluvia y baja en periodos secos, y las <strong>tormentas</strong> pueden inundar un estuario y empujar el agua salada muy aguas arriba.</p>
+<p>Las mareas vivas, cuando sol y luna se alinean, tienen rangos mayores y corrientes más fuertes que las mareas muertas. Su mayor prisma de marea renueva más del estuario en cada ciclo.</p>
+<p>Un caudal alto empuja el frente de salinidad hacia el mar y baja la salinidad en todo el estuario. La sequía permite que el agua salada se mueva muy aguas arriba, lo que puede estresar a plantas y animales de agua dulce.</p>
+<p>La marejada y las inundaciones aportan sedimento y contaminantes en pulsos. Estos eventos pueden dominar el balance anual de un estuario, aunque duren solo días.</p>
+</div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block">
 
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
+<ul>
+<li><strong>Record discharge and tidal stage together with every salinity profile:</strong> Give the values.</li>
+<li><strong>Separate event-driven sediment from seasonal supply:</strong> State how each was identified.</li>
+<li><strong>Log storm dates and surge height for each estuary:</strong> Name the source of the data.</li>
+</ul>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block">
 
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 09 · Lesson 05 · Coastal & Estuarine Science · Lesson 261 of 704</div>
-        <div class="lesson-title">Dynamics</div>
-        <div class="lesson-subtitle">Tidal range and amplitude · river discharge variation · storms and floods · seasonal salinity shifts · Dinámica</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">Tides</span>
-        <span class="tag tag-gold">Discharge</span>
-        <span class="tag tag-coral">Storms</span>
-        <span class="tag tag-green">Seasons</span>
-      </div>
-    </div>
-    <div class="header-svg">
-<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
-<rect width="340" height="220" fill="url(#colG)"/>
-<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">SALINITY ALONG THE ESTUARY</text>
-<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
-<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
-<path d="M44,36 L44,180 L314,180" stroke="rgba(26,200,200,0.5)" stroke-width="0.8" fill="none"/>
-<path d="M41,180.0 L44,180.0" stroke="rgba(26,200,200,0.5)" stroke-width="0.8"/>
-<text x="39" y="182.0" font-family="DM Mono,monospace" font-size="6" fill="rgba(26,200,200,0.55)" text-anchor="end">0</text>
-<path d="M41,138.9 L44,138.9" stroke="rgba(26,200,200,0.5)" stroke-width="0.8"/>
-<text x="39" y="140.9" font-family="DM Mono,monospace" font-size="6" fill="rgba(26,200,200,0.55)" text-anchor="end">10</text>
-<path d="M41,97.7 L44,97.7" stroke="rgba(26,200,200,0.5)" stroke-width="0.8"/>
-<text x="39" y="99.7" font-family="DM Mono,monospace" font-size="6" fill="rgba(26,200,200,0.55)" text-anchor="end">20</text>
-<path d="M41,56.6 L44,56.6" stroke="rgba(26,200,200,0.5)" stroke-width="0.8"/>
-<text x="39" y="58.6" font-family="DM Mono,monospace" font-size="6" fill="rgba(26,200,200,0.55)" text-anchor="end">30</text>
-<path d="M44.0,180 L44.0,183" stroke="rgba(26,200,200,0.5)" stroke-width="0.8"/>
-<text x="44.0" y="192" font-family="DM Mono,monospace" font-size="6" fill="rgba(26,200,200,0.55)" text-anchor="middle">head</text>
-<path d="M179.0,180 L179.0,183" stroke="rgba(26,200,200,0.5)" stroke-width="0.8"/>
-<text x="179.0" y="192" font-family="DM Mono,monospace" font-size="6" fill="rgba(26,200,200,0.55)" text-anchor="middle">mid</text>
-<path d="M314.0,180 L314.0,183" stroke="rgba(26,200,200,0.5)" stroke-width="0.8"/>
-<text x="314.0" y="192" font-family="DM Mono,monospace" font-size="6" fill="rgba(26,200,200,0.55)" text-anchor="middle">mouth</text>
-<text x="179.0" y="212" font-family="DM Mono,monospace" font-size="6.5" fill="rgba(26,200,200,0.85)" text-anchor="middle">distance from head (km)</text>
-<text x="14" y="108.0" font-family="DM Mono,monospace" font-size="6.5" fill="rgba(26,200,200,0.85)" text-anchor="middle" transform="rotate(-90 14 108.0)">salinity (psu)</text>
-<polyline points="44.0,177.9 46.5,176.6 48.9,172.3 51.4,167.8 53.8,163.0 56.3,158.3 58.7,153.5 61.2,148.7 63.6,144.1 66.1,139.5 68.5,135.0 71.0,130.6 73.5,126.4 75.9,122.3 78.4,118.3 80.8,114.5 83.3,110.8 85.7,107.3 88.2,103.9 90.6,100.6 93.1,97.4 95.5,94.4 98.0,91.6 100.5,88.8 102.9,86.2 105.4,83.7 107.8,81.3 110.3,79.1 112.7,76.9 115.2,74.8 117.6,72.9 120.1,71.0 122.5,69.3 125.0,67.6 127.5,66.0 129.9,64.5 132.4,63.1 134.8,61.8 137.3,60.5 139.7,59.3 142.2,58.1 144.6,57.1 147.1,56.0 149.5,55.1 152.0,54.2 154.5,53.3 156.9,52.5 159.4,51.8 161.8,51.0 164.3,50.4 166.7,49.7 169.2,49.1 171.6,48.6 174.1,48.0 176.5,47.5 179.0,47.1 181.5,46.6 183.9,46.2 186.4,45.8 188.8,45.4 191.3,45.1 193.7,44.8 196.2,44.5 198.6,44.2 201.1,43.9 203.5,43.7 206.0,43.4 208.5,43.2 210.9,43.0 213.4,42.8 215.8,42.6 218.3,42.5 220.7,42.3 223.2,42.2 225.6,42.0 228.1,41.9 230.5,41.8 233.0,41.7 235.5,41.6 237.9,41.5 240.4,41.4 242.8,41.3 245.3,41.2 247.7,41.1 250.2,41.1 252.6,41.0 255.1,40.9 257.5,40.9 260.0,40.8 262.5,40.8 264.9,40.7 267.4,40.7 269.8,40.6 272.3,40.6 274.7,40.6 277.2,40.5 279.6,40.5 282.1,40.5 284.5,40.5 287.0,40.4 289.5,40.4 291.9,40.4 294.4,40.4 296.8,40.4 299.3,40.3 301.7,40.3 304.2,40.3 306.6,40.3 309.1,40.3 311.5,40.3 314.0,40.3" fill="none" stroke="rgba(26,200,200,0.95)" stroke-width="1.2"/>
-<text x="50" y="36.0" font-family="DM Mono,monospace" font-size="6.5" fill="rgba(26,200,200,0.95)" text-anchor="start">wet season</text>
-<polyline points="44.0,177.9 46.5,177.9 48.9,177.0 51.4,175.1 53.8,173.2 56.3,171.1 58.7,169.0 61.2,166.9 63.6,164.8 66.1,162.6 68.5,160.4 71.0,158.3 73.5,156.1 75.9,153.9 78.4,151.7 80.8,149.6 83.3,147.4 85.7,145.3 88.2,143.2 90.6,141.1 93.1,139.1 95.5,137.0 98.0,135.0 100.5,133.0 102.9,131.0 105.4,129.1 107.8,127.2 110.3,125.3 112.7,123.4 115.2,121.6 117.6,119.8 120.1,118.0 122.5,116.2 125.0,114.5 127.5,112.8 129.9,111.1 132.4,109.5 134.8,107.9 137.3,106.3 139.7,104.8 142.2,103.3 144.6,101.8 147.1,100.3 149.5,98.9 152.0,97.4 154.5,96.1 156.9,94.7 159.4,93.4 161.8,92.1 164.3,90.8 166.7,89.6 169.2,88.3 171.6,87.2 174.1,86.0 176.5,84.8 179.0,83.7 181.5,82.6 183.9,81.5 186.4,80.5 188.8,79.5 191.3,78.5 193.7,77.5 196.2,76.5 198.6,75.6 201.1,74.7 203.5,73.8 206.0,72.9 208.5,72.0 210.9,71.2 213.4,70.4 215.8,69.6 218.3,68.8 220.7,68.1 223.2,67.3 225.6,66.6 228.1,65.9 230.5,65.2 233.0,64.5 235.5,63.9 237.9,63.2 240.4,62.6 242.8,62.0 245.3,61.4 247.7,60.8 250.2,60.3 252.6,59.7 255.1,59.2 257.5,58.6 260.0,58.1 262.5,57.6 264.9,57.2 267.4,56.7 269.8,56.2 272.3,55.8 274.7,55.3 277.2,54.9 279.6,54.5 282.1,54.1 284.5,53.7 287.0,53.3 289.5,52.9 291.9,52.6 294.4,52.2 296.8,51.9 299.3,51.6 301.7,51.2 304.2,50.9 306.6,50.6 309.1,50.3 311.5,50.0 314.0,49.7" fill="none" stroke="rgba(255,180,60,0.95)" stroke-width="1.2"/>
-<text x="50" y="46.0" font-family="DM Mono,monospace" font-size="6.5" fill="rgba(255,180,60,0.95)" text-anchor="start">dry season</text>
-</svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Coastal & Estuarine Science: Dynamics</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <p>Estuary conditions change continuously. <strong>Tidal range</strong> varies with the lunar cycle, <strong>river discharge</strong> rises after rain and falls in dry periods, and <strong>storms</strong> can flood an estuary and push salt water far upstream.</p>
-      <p>Spring tides, when the sun and moon align, have larger ranges and stronger currents than neap tides. Their larger tidal prism flushes more of the estuary per cycle.</p>
-      <p>High discharge pushes the salinity front seaward and lowers the salinity across the estuary. Drought allows salt water to move far upstream, which can stress freshwater plants and animals.</p>
-      <p>Storm surge and flooding deliver sediment and pollutants in pulses. These events can dominate the annual budget of an estuary, even though they last only days.</p>
-    </div>
-
-    <table class="data-table">
-      <thead>
-        <tr><th>Concept / Concepto</th><th>Value / Valor</th><th>Why it matters / Por qué importa</th><th>GROAN Module</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Tidal range · Rango de marea</td><td>Varies with lunar cycle</td><td>Spring tides larger · Mareas vivas mayores</td><td>Chronology</td></tr>
-        <tr><td>River discharge · Caudal</td><td>Rises after rain</td><td>Pushes salinity seaward · Empuja la salinidad al mar</td><td>Fluids</td></tr>
-        <tr><td>Storms · Tormentas</td><td>Flooding and surge</td><td>Pulses of sediment · Pulsos de sedimento</td><td>Sediments</td></tr>
-        <tr><td>Drought · Sequía</td><td>Salt moves upstream</td><td>Stresses freshwater biota · Estresa la biota de agua dulce</td><td>Measurements</td></tr>
-      </tbody>
-    </table>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <p>Las condiciones del estuario cambian de forma continua. El <strong>rango de marea</strong> varía con el ciclo lunar, el <strong>caudal del río</strong> sube después de la lluvia y baja en periodos secos, y las <strong>tormentas</strong> pueden inundar un estuario y empujar el agua salada muy aguas arriba.</p>
-      <p>Las mareas vivas, cuando sol y luna se alinean, tienen rangos mayores y corrientes más fuertes que las mareas muertas. Su mayor prisma de marea renueva más del estuario en cada ciclo.</p>
-      <p>Un caudal alto empuja el frente de salinidad hacia el mar y baja la salinidad en todo el estuario. La sequía permite que el agua salada se mueva muy aguas arriba, lo que puede estresar a plantas y animales de agua dulce.</p>
-      <p>La marejada y las inundaciones aportan sedimento y contaminantes en pulsos. Estos eventos pueden dominar el balance anual de un estuario, aunque duren solo días.</p>
-    </div>
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Application — GROAN Field Protocol &amp; Data Labeling</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li><strong>Record discharge and tidal stage together with every salinity profile:</strong> Give the values.</li>
-        <li><strong>Separate event-driven sediment from seasonal supply:</strong> State how each was identified.</li>
-        <li><strong>Log storm dates and surge height for each estuary:</strong> Name the source of the data.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li><strong>Registre el caudal y el estado de marea junto con cada perfil de salinidad:</strong> Dé los valores.</li>
-        <li><strong>Separe el sedimento de eventos del aporte estacional:</strong> Indique cómo se identificó cada uno.</li>
-        <li><strong>Registre las fechas de tormentas y la altura de marejada de cada estuario:</strong> Nombre la fuente de los datos.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01</div>
-        <div class="mcq-q">What does high river discharge do to salinity?</div>
-        <div class="mcq-q-es">¿Qué hace un caudal alto de río a la salinidad?</div>
-        <ul class="mcq-options">
-          <li class="correct">A. Lowers it and pushes the salinity front seaward</li>
-          <li>B. Raises it upstream</li>
-          <li>C. Has no effect</li>
-          <li>D. Freezes the water</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: A · A · RESPUESTA: A</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02</div>
-        <div class="mcq-q">Why do spring tides flush more of an estuary?</div>
-        <div class="mcq-q-es">¿Por qué las mareas vivas renuevan más del estuario?</div>
-        <ul class="mcq-options">
-          <li class="correct">A. Their larger tidal prism moves more water</li>
-          <li>B. They are colder</li>
-          <li>C. They are shorter</li>
-          <li>D. They stop flow</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: A · A · RESPUESTA: A</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03</div>
-        <div class="mcq-q">What can dominate an estuary's annual sediment budget?</div>
-        <div class="mcq-q-es">¿Qué puede dominar el balance anual de sedimento de un estuario?</div>
-        <ul class="mcq-options">
-          <li class="correct">A. Storm and flood events</li>
-          <li>B. Quiet days</li>
-          <li>C. Ship paint</li>
-          <li>D. Sunlight</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: A · A · RESPUESTA: A</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S09·L05 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" style="width:37.07%"></div>
-    </div>
-    <div class="progress-pct">37.07%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
-
+<ul>
+<li><strong>Registre el caudal y el estado de marea junto con cada perfil de salinidad:</strong> Dé los valores.</li>
+<li><strong>Separe el sedimento de eventos del aporte estacional:</strong> Indique cómo se identificó cada uno.</li>
+<li><strong>Registre las fechas de tormentas y la altura de marejada de cada estuario:</strong> Nombre la fuente de los datos.</li>
+</ul>
+</div></div></div></section><section class="lesson-section"><details class="reference-card"><summary>Formula &amp; reference / Fórmula y referencia</summary><div class="bilingual "><div lang="en"><p>REFERENCE</p><p>Freshwater influence is generally strongest toward the river end.</p><p>Ocean exchange usually raises salinity toward the mouth.</p><p>Discharge, tides and stratification change the gradient.</p><p>Some arid estuaries have inverse or hypersaline patterns; this is not a universal curve.</p><p class="reference-note">Illustrative reference. Numerical examples are not observations from a named site.</p></div><div lang="es"><p>REFERENCIA</p><p>La influencia del agua dulce suele ser mayor cerca del extremo fluvial</p><p>El intercambio con el océano suele aumentar la salinidad hacia la desembocadura</p><p>El caudal, las mareas y la estratificación modifican el gradiente</p><p>Algunos estuarios áridos presentan patrones inversos o hipersalinos; no es una curva universal</p><p class="reference-note">Referencia ilustrativa. Los ejemplos numéricos no son observaciones de un sitio determinado.</p></div></div></details></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">What does high river discharge do to salinity?</div><div lang="es">¿Qué hace un caudal alto de río a la salinidad?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Raises it upstream</span><span lang="es">Lo eleva río arriba.</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Freezes the water</span><span lang="es">Se congela el agua</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Has no effect</span><span lang="es">No tiene efecto</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Generally lowers salinity and pushes the salinity front seaward</span><span lang="es">Por lo general reduce la salinidad y desplaza el frente salino hacia el mar</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual "><div lang="en"><p>Generally lowers salinity and pushes the salinity front seaward</p></div><div lang="es"><p>Por lo general reduce la salinidad y desplaza el frente salino hacia el mar</p></div></div></div></details></div><div class="mcq-card" data-correct="A"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">Why do spring tides flush more of an estuary?</div><div lang="es">¿Por qué las mareas vivas renuevan más del estuario?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Their larger tidal prism moves more water</span><span lang="es">Su prisma de mareas más grande mueve más agua</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">They are colder</span><span lang="es">Son más fríos.</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">They stop flow</span><span lang="es">Dejan de fluir.</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">They are shorter</span><span lang="es">Son más cortas.</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">A</span></p><div class="bilingual "><div lang="en"><p>Their larger tidal prism moves more water</p></div><div lang="es"><p>Su prisma de mareas más grande mueve más agua</p></div></div></div></details></div><div class="mcq-card" data-correct="B"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">What can dominate an estuary&#x27;s annual sediment budget?</div><div lang="es">¿Qué puede dominar el balance anual de sedimento de un estuario?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Ship paint</span><span lang="es">Pintura de buques</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Storm and flood events</span><span lang="es">Eventos de tormenta e inundación</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Quiet days</span><span lang="es">Días tranquilos</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Sunlight</span><span lang="es">La luz del sol</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">B</span></p><div class="bilingual "><div lang="en"><p>Storm and flood events</p></div><div lang="es"><p>Eventos de tormenta e inundación</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://oceanservice.noaa.gov/education/tutorial_estuaries/est10_monitor.html" target="_blank" rel="noopener noreferrer">NOAA: Estuary monitoring</a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s09-l04.html">← Previous / Anterior</a><a href="s09-l06.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 09 · Lesson / Lección 05 of / de 32</footer></main></body></html>

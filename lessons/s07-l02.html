@@ -1,408 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S07·L02 Marine Acoustics — Core Principles</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --green:      #3ecf8e;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .lang-block .hl { color: var(--gold); font-weight: 500; }
-  .lang-block .cr { color: var(--coral); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
-  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
-  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
-  .app-panel .cr { color: var(--coral); font-weight: 500; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S07·L02 Marine Acoustics — Core Principles / Principios fundamentales</title><meta name="description" content="Marine Acoustics: Core Principles. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s07-l02.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 07 · Lesson / Lección 02 / 32</div><h1 lang="en">Core Principles</h1><p class="title-es" lang="es">Principios fundamentales</p><p class="subject"><span lang="en">Marine Acoustics</span> · <span lang="es">Acústica marina</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=7">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block">
 
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
+<p>Every acoustic quantity in the ocean rests on a small set of relations. The most fundamental is the wave equation, which links speed , frequency , and wavelength : c = f × λ . In seawater, where c is about 1500 m/s, a 1 kHz tone has a wavelength of about 1.5 m, and a 10 kHz tone has a wavelength of about 15 cm. Wavelength affects scattering and angular resolution; range resolution also depends on pulse duration or bandwidth, and angular resolution depends on aperture. A fish much smaller than the wavelength scatters sound weakly, so the choice of frequency determines what the instrument can see.</p>
+<p>Sound <strong>intensity</strong> is power per unit area, and it falls as the wave spreads. For a point source radiating equally in all directions, the wavefront grows with the square of distance, so intensity drops in proportion to 1/r². In decibels this is a loss of 20 log₁₀ r. In a shallow channel between surface and bottom the wave is confined, so the spreading becomes closer to cylindrical, with a loss of 10 log₁₀ r. Real measurements sit between these two idealizations, and the actual spreading law depends on the depth and bottom of the site.</p>
+<p>The second loss is absorption , a frequency-dependent decay expressed in decibels per kilometer. Its value rises steeply with frequency: it is small at 1 kHz and about 1 dB per km at 10 kHz, so high-frequency signals lose strength over much shorter distances. Total transmission loss combines both effects. A simple working form is TL = 20 log₁₀(r/r₀) + α(r − r₀), where r is range, r₀ is the reference range, and α is the absorption coefficient expressed per the same distance unit as r (for example, dB/m with meters). Predicting how far a signal will carry requires both terms, and the absorption term dominates at long range.</p>
+<p>Sound received at a hydrophone is not only the signal of interest. The surrounding <strong>ambient noise</strong> has several sources: surface agitation from wind and breaking waves, rain, distant shipping, seismic activity, and biology. On reefs, <strong>snapping shrimp</strong> produce a loud, broadband crackle, and many reef fish produce sounds that form daily choruses. The biological part of the soundscape is often the loudest and most informative component in shallow water, and it changes with the time of day and season.</p>
+<p>Because noise sets the floor against which any signal must be detected, every acoustic measurement is a ratio of signal to noise. Detection performance depends on bandwidth, signal structure, integration time, and the detector as well as signal-to-noise ratio; no single SNR threshold guarantees detection. This is why deployment time, depth, and weather must be logged with each recording: they change the noise floor, and the same animal call can be detected on a quiet morning and missed in a storm.</p>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block">
+<p>Cada cantidad acústica en el océano se basa en un pequeño conjunto de relaciones. La más fundamental es la ecuación de onda , que une velocidad , frecuencia y longitud de onda: c = f × λ . En aguas marinas, donde c es de unos 1500 m/s, un tono de 1 kHz tiene una longitud de onda de unos 1,5 m, y un tono de 10 kHz tiene una longitud de onda de unos 15 cm. La longitud de onda afecta la dispersión y la resolución angular; la resolución del rango también depende de la duración del pulso o del ancho de banda, y la resolución angular depende de la apertura. Un pez mucho más pequeño que la longitud de onda puede dispersar débilmente el sonido, por lo que la elección de frecuencia determina lo que el instrumento puede ver.</p>
+<p>La intensidad sonora es la potencia por unidad de área, y cae a medida que la onda se extiende. Para una fuente puntual que irradia igualmente en todas las direcciones, el frente de onda crece con el cuadrado de la distancia, por lo que la intensidad disminuye en proporción a 1/r2. En decibelios esto es una pérdida de 20 log10(r/r0). En un canal poco profundo entre la superficie y el fondo la onda está confinada, por lo que la propagación se acerca más a la cilíndrica, con una pérdida de 10 log10(r/r0). Las mediciones reales se sitúan entre estas dos idealizaciones, y la ley de propagación real depende de la profundidad y el fondo del sitio.</p>
+<p>La segunda pérdida es la absorción , una desintegración dependiente de la frecuencia expresada en decibelios por kilómetro. Su valor aumenta fuertemente con la frecuencia: es pequeño a 1 kHz y aproximadamente 1 dB por km a 10 kHz, por lo que las señales de alta frecuencia pierden fuerza en distancias mucho más cortas. La pérdida total de transmisión combina ambos efectos. Una forma de trabajo simple es TL = 20 log10(r/r0) + α(r − r0), donde r es el rango, r0 es el rango de referencia y α es el coeficiente de absorción expresado por la misma unidad de distancia que r (por ejemplo, dB/m con metros). La predicción de la distancia que llevará una señal requiere ambos términos, y el término de absorción domina a largo alcance.</p>
+<p>El sonido recibido en un hidrófono no es sólo la señal de interés. El ruido circundante tiene varias fuentes: agitación de la superficie por el viento y las olas rompientes, lluvia, navegación distante, actividad sísmica y biología. En los arrecifes, los camarones chasqueadores producen un ruido fuerte y de banda ancha, y muchos peces de arrecifes producen sonidos que forman coros diarios. La parte biológica del paisaje sonoro es a menudo el componente más ruidoso e informativo en aguas poco profundas, y cambia con la hora del día y la temporada.</p>
+<p>Debido a que el ruido establece el piso contra el que debe detectarse cualquier señal, cada medición acústica es una relación de señal con ruido. El rendimiento de la detección depende del ancho de banda, la estructura de la señal, el tiempo de integración y el detector, así como de la relación señal-ruido; ningún umbral SNR único garantiza la detección. Esta es la razón por la que el tiempo de despliegue, la profundidad y el clima deben registrarse con cada grabación: cambian el piso de ruido, y la misma llamada animal puede ser detectada en una mañana tranquila y perdida en una tormenta.</p>
+</div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block">
 
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
-
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 07 · Lesson 02 · Marine Acoustics · Lesson 194 of 704</div>
-        <div class="lesson-title">Core Principles</div>
-        <div class="lesson-subtitle">Wave relations · frequency and wavelength · intensity · transmission loss · ambient noise · Principios centrales</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">c = f × λ</span>
-        <span class="tag tag-gold">Transmission Loss</span>
-        <span class="tag tag-coral">Ambient Noise</span>
-        <span class="tag tag-green">Snapping Shrimp</span>
-      </div>
-    </div>
-    <div class="header-svg">
-<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
-<rect width="340" height="220" fill="url(#colG)"/>
-<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">WAVE RELATION</text>
-<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
-<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
-<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">c = f × λ</text>
-<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">c  sound speed, about 1500 m/s in seawater</text>
-<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">f  frequency (Hz) ·   λ  wavelength (m)</text>
-<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">example: 1 kHz  →  λ = 1500 / 1000 = 1.5 m</text>
-</svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Marine Acoustics: Core Principles</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <p>Every acoustic quantity in the ocean rests on a small set of relations. The most fundamental is the wave equation, which links <strong>speed</strong>, <strong>frequency</strong>, and <strong>wavelength</strong>: <span class="hl">c = f × λ</span>. In seawater, where c is about 1500 m/s, a 1 kHz tone has a wavelength of about 1.5 m, and a 10 kHz tone has a wavelength of about 15 cm. Wavelength sets the smallest object a sound can resolve. A fish much smaller than the wavelength scatters sound weakly, so the choice of frequency determines what the instrument can see.</p>
-      <p>Sound <strong>intensity</strong> is power per unit area, and it falls as the wave spreads. For a point source radiating equally in all directions, the wavefront grows with the square of distance, so intensity drops in proportion to 1/r². In decibels this is a loss of 20 log₁₀ r. In a shallow channel between surface and bottom the wave is confined, so the spreading becomes closer to cylindrical, with a loss of 10 log₁₀ r. Real measurements sit between these two idealizations, and the actual spreading law depends on the depth and bottom of the site.</p>
-      <p>The second loss is <strong>absorption</strong>, a frequency-dependent decay expressed in decibels per kilometer. Its value rises steeply with frequency: it is small at 1 kHz and about 1 dB per km at 10 kHz, so high-frequency signals lose strength over much shorter distances. Total <strong>transmission loss</strong> combines both effects. A simple working form is TL = 20 log₁₀ r + α r, where r is range and α is the absorption coefficient. Predicting how far a signal will carry requires both terms, and the absorption term dominates at long range.</p>
-      <p>Sound received at a hydrophone is not only the signal of interest. The surrounding <strong>ambient noise</strong> has several sources: surface agitation from wind and breaking waves, rain, distant shipping, seismic activity, and biology. On reefs, <strong>snapping shrimp</strong> produce a loud, broadband crackle, and many reef fish produce sounds that form daily choruses. The biological part of the soundscape is often the loudest and most informative component in shallow water, and it changes with the time of day and season.</p>
-      <p>Because noise sets the floor against which any signal must be detected, every acoustic measurement is a ratio of signal to noise. A signal that is 10 dB above ambient noise is easy to detect, while one that is 1 dB above it is barely distinguishable. This is why deployment time, depth, and weather must be logged with each recording: they change the noise floor, and the same animal call can be detected on a quiet morning and missed in a storm.</p>
-    </div>
-
-    <table class="data-table">
-      <thead>
-        <tr><th>Concept / Concepto</th><th>Value / Valor</th><th>Why it matters / Por qué importa</th><th>GROAN Module</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Wave relation · Relación de onda</td><td>c = f × λ</td><td>Sets resolution and scattering · Fija la resolución</td><td>GSIN</td></tr>
-        <tr><td>Spherical spreading · Expansión esférica</td><td>20 log₁₀ r</td><td>Dominant near the source · Dominante cerca de la fuente</td><td>GSIN</td></tr>
-        <tr><td>Absorption · Absorción</td><td>~1 dB/km at 10 kHz</td><td>Dominant at long range · Dominante a gran distancia</td><td>GRIN</td></tr>
-        <tr><td>Ambient noise · Ruido ambiental</td><td>Biological and physical</td><td>Sets the detection floor · Fija el umbral de detección</td><td>GRIN · CMIE</td></tr>
-      </tbody>
-    </table>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <p>Toda magnitud acústica en el océano se apoya en un pequeño conjunto de relaciones. La más fundamental es la ecuación de onda, que vincula <strong>velocidad</strong>, <strong>frecuencia</strong> y <strong>longitud de onda</strong>: <span class="hl">c = f × λ</span>. En agua de mar, donde c es de unos 1500 m/s, un tono de 1 kHz tiene una longitud de onda de unos 1,5 m, y uno de 10 kHz de unos 15 cm. La longitud de onda fija el objeto más pequeño que el sonido puede resolver.</p>
-      <p>La <strong>intensidad</strong> del sonido es la potencia por unidad de área, y disminuye a medida que la onda se expande. Para una fuente puntual que irradia en todas direcciones, la intensidad cae con 1/r², lo que en decibelios equivale a una pérdida de 20 log₁₀ r. En un canal somero, entre superficie y fondo, la onda queda confinada y la expansión se acerca a la cilíndrica, con una pérdida de 10 log₁₀ r. Las mediciones reales quedan entre estos dos casos ideales.</p>
-      <p>La segunda pérdida es la <strong>absorción</strong>, un decaimiento que depende de la frecuencia y se expresa en decibelios por kilómetro. Aumenta con rapidez: es pequeña a 1 kHz y de unos 1 dB por km a 10 kHz. La <strong>pérdida de transmisión</strong> total combina ambos efectos: TL = 20 log₁₀ r + α r, donde r es la distancia y α el coeficiente de absorción. A larga distancia domina el término de absorción.</p>
-      <p>El sonido que recibe un hidrófono no es solo la señal de interés. El <strong>ruido ambiental</strong> proviene del oleaje y el viento, la lluvia, el tráfico marítimo lejano, la actividad sísmica y la biología. En los arrecifes, los <strong>camarones chasqueadores</strong> producen un crujido intenso de banda ancha, y muchos peces de arrecife emiten sonidos que forman coros diarios. La parte biológica del paisaje sonoro suele ser la más fuerte e informativa en aguas someras.</p>
-      <p>Como el ruido fija el piso frente al cual debe detectarse cualquier señal, toda medición acústica es una razón entre señal y ruido. Una señal 10 dB por encima del ruido ambiental es fácil de detectar; una 1 dB por encima apenas se distingue. Por eso el tiempo de despliegue, la profundidad y el clima deben registrarse con cada grabación.</p>
-    </div>
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Application — GROAN Field Protocol &amp; Data Labeling</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li><strong>Log the noise floor with every recording:</strong> Record deployment depth, wind or sea state, and time of day with each hydrophone file. A detection count means little without the ambient level that produced it.</li>
-        <li><strong>Choose frequency for the target:</strong> Use lower frequencies for long-range detection and higher frequencies for small or close targets. Do not compare detection counts across bands with different absorption, because the same source is detectable at very different ranges.</li>
-        <li><strong>Report signal-to-noise, not raw level:</strong> State how far a signal sits above ambient noise in each band. A call that is 3 dB above background is not a reliable detection, and it should be flagged as uncertain in the CMIE record.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li><strong>Registre el piso de ruido con cada grabación:</strong> Anote la profundidad de despliegue, el estado del mar y la hora del día con cada archivo. Un conteo de detecciones significa poco sin el nivel ambiental que lo produjo.</li>
-        <li><strong>Elija la frecuencia según el objetivo:</strong> Use frecuencias bajas para detección a larga distancia y altas para objetivos pequeños o cercanos. No compare conteos de bandas con absorción distinta.</li>
-        <li><strong>Informe la relación señal-ruido, no solo el nivel bruto:</strong> Indique cuánto supera la señal al ruido ambiental en cada banda. Una señal 3 dB por encima del fondo no es una detección confiable y debe marcarse como incierta en el registro del CMIE.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01</div>
-        <div class="mcq-q">A hydrophone records a 10 kHz tone at 1 km and at 4 km from the same source. Why is the level at 4 km much lower than spherical spreading alone would predict?</div>
-        <div class="mcq-q-es">Un hidrófono registra un tono de 10 kHz a 1 km y a 4 km de la misma fuente. ¿Por qué el nivel a 4 km es mucho menor de lo que predice solo la expansión esférica?</div>
-        <ul class="mcq-options">
-          <li>A. Sound speed increases with distance from the source</li>
-          <li class="correct">B. Absorption adds a loss that grows with range and is large at 10 kHz</li>
-          <li>C. Wavelength shortens, so the wave cannot be detected</li>
-          <li>D. The hydrophone has a fixed upper range limit</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · B · RESPUESTA: B</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02</div>
-        <div class="mcq-q">A signal sits only 2 dB above ambient noise in a shallow reef recording. What is the most defensible conclusion?</div>
-        <div class="mcq-q-es">Una señal está solo 2 dB por encima del ruido ambiental en una grabación somera de arrecife. ¿Cuál es la conclusión más defendible?</div>
-        <ul class="mcq-options">
-          <li>A. The animal definitely called, because any positive level is a detection</li>
-          <li class="correct">B. The detection is uncertain and should be flagged, since the signal barely exceeds the noise floor</li>
-          <li>C. The recording should be discarded because noise always masks signals</li>
-          <li>D. Absorption has removed the signal, so the animal must be far away</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · B · RESPUESTA: B</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03</div>
-        <div class="mcq-q">Snapping shrimp dominate many reef recordings. Why does this matter for the study of fish sounds?</div>
-        <div class="mcq-q-es">Los camarones chasqueadores dominan muchas grabaciones de arrecife. ¿Por qué importa esto para el estudio de los sonidos de peces?</div>
-        <ul class="mcq-options">
-          <li>A. Shrimp sounds are narrow-band, so they never overlap with fish sounds</li>
-          <li class="correct">B. Their broadband crackle can mask fish calls in overlapping frequencies, so the noise floor must be measured</li>
-          <li>C. Shrimp produce sound only at night, so daytime fish data are unaffected</li>
-          <li>D. Fish cannot detect sound at the frequencies shrimp use</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · B · RESPUESTA: B</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S07·L02 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" style="width:27.56%"></div>
-    </div>
-    <div class="progress-pct">27.56%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
-
+<ul>
+<li><strong>Log the noise floor with every recording:</strong> Record deployment depth, wind or sea state, and time of day with each hydrophone file. A detection count means little without the ambient level that produced it.</li>
+<li><strong>Choose frequency for the target:</strong> Use lower frequencies for long-range detection and higher frequencies for small or close targets. Do not compare detection counts across bands with different absorption, because the same source is detectable at very different ranges.</li>
+<li>Report signal-to-noise, not raw level: State how far a signal sits above ambient noise in each band. Validate the detector and report its uncertainty; a 3 dB SNR is not a universal pass/fail threshold.</li>
+</ul>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block">
+<ul>
+<li>Registrar el piso de ruido con cada grabación: Registrar la profundidad de despliegue, el estado del viento o del mar, y la hora del día con cada archivo de hidrófono. Un recuento de detección significa poco sin el nivel ambiental que lo produjo.</li>
+<li>Seleccione la frecuencia para el objetivo: Utilice frecuencias más bajas para la detección a largo alcance y frecuencias más altas para objetivos pequeños o cercanos. No comparar los recuentos de detección entre bandas con absorción diferente, ya que la misma fuente es detectable en rangos muy diferentes.</li>
+<li>Informa la relación señal-ruido, no solo el nivel bruto: Indique en qué medida una señal se encuentra por encima del ruido ambiente en cada banda. Valida el detector e informe su incertidumbre; un SNR de 3 dB no es un umbral universal de paso/fallo.</li>
+</ul>
+</div></div></div></section><section class="lesson-section"><details class="reference-card"><summary>Formula &amp; reference / Fórmula y referencia</summary><div class="bilingual "><div lang="en"><p>REFERENCE</p><p>c = f × λ</p><p>c  sound speed, about 1500 m/s in seawater</p><p>f  frequency (Hz) ·   λ  wavelength (m)</p><p>example: 1 kHz  →  λ = 1500 / 1000 = 1.5 m</p><p class="reference-note">Illustrative reference. Numerical examples are not observations from a named site.</p></div><div lang="es"><p>REFERENCIA</p><p>c = f × λ</p><p>c: velocidad del sonido, aproximadamente 1.500 m/s en agua de mar</p><p>f: frecuencia (Hz); λ: longitud de onda (m)</p><p>Ejemplo: 1 kHz → λ = 1.500 / 1.000 = 1,5 m</p><p class="reference-note">Referencia ilustrativa. Los ejemplos numéricos no son observaciones de un sitio determinado.</p></div></div></details></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="C"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">A hydrophone records a 10 kHz tone at 1 km and at 4 km from the same source. Why is the level at 4 km much lower than spherical spreading alone would predict?</div><div lang="es">Un hidrófono registra un tono de 10 kHz a 1 km y a 4 km de la misma fuente. ¿Por qué el nivel a 4 km es mucho menor de lo que predice solo la expansión esférica?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">The hydrophone has a fixed upper range limit</span><span lang="es">El hidrófono tiene un límite de alcance superior fijo</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Wavelength shortens, so the wave cannot be detected</span><span lang="es">La longitud de onda se acorta, por lo que la onda no se puede detectar</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Absorption adds a loss that grows with range and is large at 10 kHz</span><span lang="es">La absorción añade una pérdida que crece con el rango y es grande a 10 kHz</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Sound speed increases with distance from the source</span><span lang="es">La velocidad del sonido aumenta con la distancia de la fuente</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">C</span></p><div class="bilingual "><div lang="en"><p>Absorption adds a loss that grows with range and is large at 10 kHz</p></div><div lang="es"><p>La absorción añade una pérdida que crece con el rango y es grande a 10 kHz</p></div></div></div></details></div><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">A signal sits only 2 dB above ambient noise in a shallow reef recording. What is the most defensible conclusion?</div><div lang="es">Una señal está solo 2 dB por encima del ruido ambiental en una grabación somera de arrecife. ¿Cuál es la conclusión más defendible?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">The animal definitely called, because any positive level is a detection</span><span lang="es">El animal definitivamente llamó, porque cualquier nivel positivo es una detección</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Absorption has removed the signal, so the animal must be far away</span><span lang="es">La absorción ha eliminado la señal, por lo que el animal debe estar lejos</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">The recording should be discarded because noise always masks signals</span><span lang="es">La grabación debe descartarse porque el ruido siempre enmascara las señales</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Report the low SNR and assess detection confidence using the validated detector; SNR alone does not determine reliability</span><span lang="es">Informar de la baja SNR y evaluar la confianza en la detección utilizando el detector validado; solo la SNR no determina la fiabilidad.</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual "><div lang="en"><p>Report the low SNR and assess detection confidence using the validated detector; SNR alone does not determine reliability</p></div><div lang="es"><p>Informar de la baja SNR y evaluar la confianza en la detección utilizando el detector validado; solo la SNR no determina la fiabilidad.</p></div></div></div></details></div><div class="mcq-card" data-correct="B"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">Snapping shrimp dominate many reef recordings. Why does this matter for the study of fish sounds?</div><div lang="es">Los camarones chasqueadores dominan muchas grabaciones de arrecife. ¿Por qué importa esto para el estudio de los sonidos de peces?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Fish cannot detect sound at the frequencies shrimp use</span><span lang="es">Los peces no pueden detectar el sonido en las frecuencias de uso de camarones</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Their broadband crackle can mask fish calls in overlapping frequencies, so the noise floor must be measured</span><span lang="es">Sus chasquidos de banda ancha pueden enmascarar las vocalizaciones de peces en frecuencias superpuestas; hay que medir el ruido de fondo</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Shrimp sounds are narrow-band, so they never overlap with fish sounds</span><span lang="es">Los sonidos de los camarones son de banda estrecha, así que nunca se superponen con los sonidos de los peces</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Shrimp produce sound only at night, so daytime fish data are unaffected</span><span lang="es">Los camarones producen sonido solo de noche, por lo que los datos de peces durante el día no se ven afectados</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">B</span></p><div class="bilingual "><div lang="en"><p>Their broadband crackle can mask fish calls in overlapping frequencies, so the noise floor must be measured</p></div><div lang="es"><p>Sus chasquidos de banda ancha pueden enmascarar las vocalizaciones de peces en frecuencias superpuestas; hay que medir el ruido de fondo</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://resource.npl.co.uk/acoustics/techguides/concepts/siunits.html" target="_blank" rel="noopener noreferrer">NPL: Units and decibels in underwater acoustics</a></li><li><a href="https://dosits.org/" target="_blank" rel="noopener noreferrer">DOSITS: Underwater sound</a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s07-l01.html">← Previous / Anterior</a><a href="s07-l03.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 07 · Lesson / Lección 02 of / de 32</footer></main></body></html>

@@ -1,452 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S07·L01 Marine Acoustics — Foundations</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --green:      #3ecf8e;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .lang-block .hl { color: var(--gold); font-weight: 500; }
-  .lang-block .cr { color: var(--coral); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
-  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
-  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
-  .app-panel .cr { color: var(--coral); font-weight: 500; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S07·L01 Marine Acoustics — Foundations / Fundamentos</title><meta name="description" content="Marine Acoustics: Foundations. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s07-l01.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 07 · Lesson / Lección 01 / 32</div><h1 lang="en">Foundations</h1><p class="title-es" lang="es">Fundamentos</p><p class="subject"><span lang="en">Marine Acoustics</span> · <span lang="es">Acústica marina</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=7">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block">
 
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
+<p><strong>Marine acoustics</strong> is the study of how sound is produced, transmitted, received, and interpreted in the ocean. Sound is the most effective means of long-distance communication and sensing underwater. Light is absorbed within tens of meters in most coastal water, and radio waves barely penetrate it. Sound, by contrast, can travel across ocean basins. For a reef-focused program, this matters because <span>the acoustic environment of a reef is a measurable signal of its biology</span>, and because much of the ocean's ambient noise is produced by living things and by human activity.</p>
+<p>Sound is a pressure wave. In seawater it travels at roughly <strong>1500 meters per second</strong>, about four and a half times its speed in air. The exact value depends on three variables: <span>temperature</span>, <span>salinity</span>, and <span>depth</span> (pressure). Warmer water transmits sound faster, and so does saltier water and deeper water under greater pressure. Because these variables change with depth, sound speed is rarely uniform. It is described by a <strong>sound speed profile</strong>, and that profile determines how sound bends. Sound travels along paths that curve toward regions of lower speed, which is why a source placed in the right depth band can carry signals across hundreds of kilometers.</p>
+<p>The clearest example is the <strong>deep sound channel</strong>, which lies where sound speed reaches a minimum, typically around 1000 meters in mid-latitude oceans. Sound that starts near this axis is refracted back toward it from above and below, so it is trapped and can travel very long distances with little loss. Near the surface, a warm layer often creates a shallower channel. Near the seafloor, the pattern changes again. In shallow reef water, sound behaves differently: it reflects off the surface and bottom many times, so propagation is shorter and more complex.</p>
+<p>Frequency controls range. <strong>Absorption</strong>, the conversion of acoustic energy into heat, increases strongly with frequency. Low-frequency sound (below a few hundred hertz) can travel very far, which is why whales and seismic sources use it. High-frequency sound, above about 10 kilohertz, loses energy much faster with distance and is used for short-range sensing, such as fish-finding and acoustic mapping. A system designer always trades range for resolution: higher frequency gives finer detail and shorter reach.</p>
+<p>Sound pressure is measured on a <strong>decibel</strong> scale. In water the reference pressure is <span>1 micropascal (dB re 1 µPa)</span>, while in air the reference is 20 micropascals. The two scales are not interchangeable. A level quoted in dB re 1 µPa is roughly 26 dB higher than the same pressure quoted against the air reference, so a comparison that mixes them produces a large, false error. Every reef recording in the GROAN record is therefore labeled with its reference level, frequency band, and hydrophone calibration.</p>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block">
 
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
+<p>La <strong>acústica marina</strong> estudia cómo se produce, transmite, recibe e interpreta el sonido en el océano. El sonido es el medio más eficaz para comunicarse y detectar a larga distancia bajo el agua. La luz se absorbe en decenas de metros en la mayoría de las aguas costeras, y las ondas de radio apenas penetran. El sonido, en cambio, puede cruzar cuencas oceánicas enteras. Para un programa centrado en arrecifes, esto importa porque <span>el ambiente acústico de un arrecife es una señal medible de su biología</span>, y porque gran parte del ruido ambiental del océano lo producen los seres vivos y la actividad humana.</p>
+<p>El sonido es una onda de presión. En agua de mar viaja a unos <strong>1500 metros por segundo</strong>, unas cuatro veces y media su velocidad en el aire. El valor exacto depende de tres variables: <span>temperatura</span>, <span>salinidad</span> y <span>profundidad</span> (presión). Como estas variables cambian con la profundidad, la velocidad rara vez es uniforme. Se describe con un <strong>perfil de velocidad del sonido</strong>, y ese perfil determina cómo se curva el sonido: viaja por trayectorias que se desvían hacia zonas de menor velocidad.</p>
+<p>El ejemplo más claro es el <strong>canal sonoro profundo</strong>, donde la velocidad alcanza un mínimo, típicamente alrededor de 1000 metros en océanos de latitudes medias. El sonido que parte cerca de este eje se refracta de vuelta hacia él desde arriba y desde abajo, queda atrapado y puede viajar distancias muy largas con poca pérdida. En aguas someras, como las de un arrecife, el sonido se refleja muchas veces en la superficie y el fondo, así que la propagación es más corta y compleja.</p>
+<p>La frecuencia controla el alcance. La <strong>absorción</strong>, la conversión de energía acústica en calor, aumenta fuertemente con la frecuencia. El sonido de baja frecuencia (por debajo de unos cientos de hercios) viaja muy lejos; por eso lo usan las ballenas y las fuentes sísmicas. El sonido de alta frecuencia, por encima de unos 10 kilohercios, pierde energía mucho más rápido con la distancia y se usa para detección de corto alcance, como la ecolocalización de peces y el mapeo acústico. Todo diseño cambia alcance por resolución.</p>
+<p>La presión sonora se mide en escala de <strong>decibelios</strong>. En agua el nivel de referencia es <span>1 micropascal (dB re 1 µPa)</span>, mientras que en aire es 20 micropascales. Las dos escalas no son intercambiables: un nivel expresado en dB re 1 µPa es unos 26 dB mayor que la misma presión referida a la escala del aire, así que comparar ambas produce un error grande y falso. Por eso cada grabación arrecifal de GROAN se etiqueta con su nivel de referencia, banda de frecuencia y calibración del hidrófono.</p>
+</div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block">
 
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
-
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 07 · Lesson 01 · Marine Acoustics · Lesson 193 of 704</div>
-        <div class="lesson-title">Foundations</div>
-        <div class="lesson-subtitle">Sound in water · propagation · frequency and absorption · the sound channel · decibels · Fundamentos</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">~1500 m/s</span>
-        <span class="tag tag-gold">Absorption · Frequency</span>
-        <span class="tag tag-coral">dB re 1 µPa</span>
-        <span class="tag tag-green">Passive · Active</span>
-      </div>
-    </div>
-    <div class="header-svg">
-<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
-<rect width="340" height="220" fill="url(#colG)"/>
-<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">DECIBEL REFERENCE</text>
-<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
-<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
-<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">26 dB = 20 log10(20)</text>
-<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">water reference 1 µPa · air reference 20 µPa</text>
-<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">the same pressure reads 26 dB lower in air</text>
-<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">why water and air levels are not comparable</text>
-</svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Marine Acoustics: Foundations</div>
-
-    <!-- EN -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-
-      <p><strong>Marine acoustics</strong> is the study of how sound is produced, transmitted, received, and interpreted in the ocean. Sound is the most effective means of long-distance communication and sensing underwater. Light is absorbed within tens of meters in most coastal water, and radio waves barely penetrate it. Sound, by contrast, can travel across ocean basins. For a reef-focused program, this matters because <span class="hl">the acoustic environment of a reef is a measurable signal of its biology</span>, and because much of the ocean's ambient noise is produced by living things and by human activity.</p>
-
-      <p>Sound is a pressure wave. In seawater it travels at roughly <strong>1500 meters per second</strong>, about four and a half times its speed in air. The exact value depends on three variables: <span class="hl">temperature</span>, <span class="hl">salinity</span>, and <span class="hl">depth</span> (pressure). Warmer water transmits sound faster, and so does saltier water and deeper water under greater pressure. Because these variables change with depth, sound speed is rarely uniform. It is described by a <strong>sound speed profile</strong>, and that profile determines how sound bends. Sound travels along paths that curve toward regions of lower speed, which is why a source placed in the right depth band can carry signals across hundreds of kilometers.</p>
-
-      <p>The clearest example is the <strong>deep sound channel</strong>, which lies where sound speed reaches a minimum, typically around 1000 meters in mid-latitude oceans. Sound that starts near this axis is refracted back toward it from above and below, so it is trapped and can travel very long distances with little loss. Near the surface, a warm layer often creates a shallower channel. Near the seafloor, the pattern changes again. In shallow reef water, sound behaves differently: it reflects off the surface and bottom many times, so propagation is shorter and more complex.</p>
-
-      <p>Frequency controls range. <strong>Absorption</strong>, the conversion of acoustic energy into heat, increases strongly with frequency. Low-frequency sound (below a few hundred hertz) can travel very far, which is why whales and seismic sources use it. High-frequency sound, above about 10 kilohertz, loses energy much faster with distance and is used for short-range sensing, such as fish-finding and acoustic mapping. A system designer always trades range for resolution: higher frequency gives finer detail and shorter reach.</p>
-
-      <p>Sound pressure is measured on a <strong>decibel</strong> scale. In water the reference pressure is <span class="hl">1 micropascal (dB re 1 µPa)</span>, while in air the reference is 20 micropascals. The two scales are not interchangeable. A level quoted in dB re 1 µPa is roughly 26 dB higher than the same pressure quoted against the air reference, so a comparison that mixes them produces a large, false error. Every reef recording in the GROAN record is therefore labeled with its reference level, frequency band, and hydrophone calibration.</p>
-    </div>
-
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Concept / Concepto</th>
-          <th>Value / Valor</th>
-          <th>Why it matters / Por qué importa</th>
-          <th>GROAN Module</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Sound speed in seawater · Velocidad del sonido</td>
-          <td>~1500 m/s</td>
-          <td>Sets travel time and refraction · Fija el tiempo de viaje y la refracción</td>
-          <td>GSIN</td>
-        </tr>
-        <tr>
-          <td>Sound channel axis · Eje del canal sonoro</td>
-          <td>~1000 m (mid-latitude)</td>
-          <td>Enables long-range propagation · Permite propagación de largo alcance</td>
-          <td>GSIN · CMIE</td>
-        </tr>
-        <tr>
-          <td>Absorption · Absorción</td>
-          <td>Rises with frequency</td>
-          <td>Trades range for resolution · Cambia alcance por resolución</td>
-          <td>GRIN</td>
-        </tr>
-        <tr>
-          <td>Reference level · Nivel de referencia</td>
-          <td>1 µPa (water)</td>
-          <td>Prevents a ~26 dB comparison error · Evita un error de comparación de ~26 dB</td>
-          <td>GRIN · GSIN</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <hr class="divider">
-
-    <!-- ES -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-
-      <p>La <strong>acústica marina</strong> estudia cómo se produce, transmite, recibe e interpreta el sonido en el océano. El sonido es el medio más eficaz para comunicarse y detectar a larga distancia bajo el agua. La luz se absorbe en decenas de metros en la mayoría de las aguas costeras, y las ondas de radio apenas penetran. El sonido, en cambio, puede cruzar cuencas oceánicas enteras. Para un programa centrado en arrecifes, esto importa porque <span class="hl">el ambiente acústico de un arrecife es una señal medible de su biología</span>, y porque gran parte del ruido ambiental del océano lo producen los seres vivos y la actividad humana.</p>
-
-      <p>El sonido es una onda de presión. En agua de mar viaja a unos <strong>1500 metros por segundo</strong>, unas cuatro veces y media su velocidad en el aire. El valor exacto depende de tres variables: <span class="hl">temperatura</span>, <span class="hl">salinidad</span> y <span class="hl">profundidad</span> (presión). Como estas variables cambian con la profundidad, la velocidad rara vez es uniforme. Se describe con un <strong>perfil de velocidad del sonido</strong>, y ese perfil determina cómo se curva el sonido: viaja por trayectorias que se desvían hacia zonas de menor velocidad.</p>
-
-      <p>El ejemplo más claro es el <strong>canal sonoro profundo</strong>, donde la velocidad alcanza un mínimo, típicamente alrededor de 1000 metros en océanos de latitudes medias. El sonido que parte cerca de este eje se refracta de vuelta hacia él desde arriba y desde abajo, queda atrapado y puede viajar distancias muy largas con poca pérdida. En aguas someras, como las de un arrecife, el sonido se refleja muchas veces en la superficie y el fondo, así que la propagación es más corta y compleja.</p>
-
-      <p>La frecuencia controla el alcance. La <strong>absorción</strong>, la conversión de energía acústica en calor, aumenta fuertemente con la frecuencia. El sonido de baja frecuencia (por debajo de unos cientos de hercios) viaja muy lejos; por eso lo usan las ballenas y las fuentes sísmicas. El sonido de alta frecuencia, por encima de unos 10 kilohercios, pierde energía mucho más rápido con la distancia y se usa para detección de corto alcance, como la ecolocalización de peces y el mapeo acústico. Todo diseño cambia alcance por resolución.</p>
-
-      <p>La presión sonora se mide en escala de <strong>decibelios</strong>. En agua el nivel de referencia es <span class="hl">1 micropascal (dB re 1 µPa)</span>, mientras que en aire es 20 micropascales. Las dos escalas no son intercambiables: un nivel expresado en dB re 1 µPa es unos 26 dB mayor que la misma presión referida a la escala del aire, así que comparar ambas produce un error grande y falso. Por eso cada grabación arrecifal de GROAN se etiqueta con su nivel de referencia, banda de frecuencia y calibración del hidrófono.</p>
-    </div>
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Application — GROAN Field Protocol &amp; Data Labeling</div>
-
-    <!-- EN -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li><strong>Always record sound speed with acoustic data:</strong> Any acoustic measurement, from a hydrophone or an echosounder, depends on the sound speed at the time of recording. Log the temperature and salinity profile alongside each deployment. Without it, range and depth estimates from acoustic data cannot be corrected later.</li>
-        <li><strong>Label every level with its reference:</strong> Record each sound pressure level as dB re 1 µPa for water recordings. Never combine it with air-referenced values in the same table. A mismatch of about 26 dB is a pressure ratio of about 20, enough to reverse a conclusion about whether a site is noisy.</li>
-        <li><strong>Match frequency to question:</strong> Use low-frequency recorders to detect distant vessels or whales, and higher-frequency recorders for reef-scale soundscapes. Do not compare recordings made in different frequency bands as if they measured the same thing. Attenuation differs across bands, so the same source sounds different at different distances.</li>
-        <li><strong>Treat shallow reef water as a reflective environment:</strong> Surface and bottom reflections in reef-depth water add echoes and multipath effects. Place hydrophones with this in mind, and do not interpret short-range echoes as separate sound sources without checking the geometry.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <!-- ES -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li><strong>Registre siempre la velocidad del sonido con los datos acústicos:</strong> Cualquier medición acústica depende de la velocidad del sonido en el momento del registro. Anote el perfil de temperatura y salinidad junto a cada despliegue.</li>
-        <li><strong>Etiquete cada nivel con su referencia:</strong> Registre cada nivel de presión sonora como dB re 1 µPa en grabaciones de agua. Nunca lo combine con valores referidos al aire en la misma tabla.</li>
-        <li><strong>Relacione la frecuencia con la pregunta:</strong> Use grabadores de baja frecuencia para detectar embarcaciones o ballenas lejanas, y de mayor frecuencia para paisajes sonoros a escala arrecifal. No compare grabaciones de bandas de frecuencia distintas como si midieran lo mismo.</li>
-        <li><strong>Trate el agua somera del arrecife como un medio reflectante:</strong> Las reflexiones de la superficie y del fondo añaden ecos y efectos de trayectorias múltiples. No interprete ecos de corto alcance como fuentes separadas sin revisar la geometría.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <!-- Q1 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01</div>
-        <div class="mcq-q">Why can low-frequency sound travel across an ocean basin while high-frequency sound from the same source cannot?</div>
-        <div class="mcq-q-es">¿Por qué el sonido de baja frecuencia puede cruzar una cuenca oceánica mientras el sonido de alta frecuencia de la misma fuente no puede?</div>
-        <ul class="mcq-options">
-          <li>A. Low frequencies travel faster in seawater than high frequencies</li>
-          <li class="correct">B. Absorption of acoustic energy increases strongly with frequency, so low-frequency energy is lost far more slowly</li>
-          <li>C. High-frequency sound is reflected back to the source by the surface</li>
-          <li>D. Low frequencies are unaffected by temperature and salinity</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · RESPUESTA: B</div>
-      </div>
-
-      <!-- Q2 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02</div>
-        <div class="mcq-q">A reef recording reports a sound level of 60 dB, and a colleague's air-referenced measurement of the same pressure reads 34 dB. Which explanation is correct?</div>
-        <div class="mcq-q-es">Una grabación arrecifal reporta un nivel de 60 dB, y una medición de un colega referida al aire del mismo nivel de presión da 34 dB. ¿Qué explicación es correcta?</div>
-        <ul class="mcq-options">
-          <li>A. The recording is faulty and should be discarded</li>
-          <li class="correct">B. The two values use different reference pressures (1 µPa in water versus 20 µPa in air), so the numbers cannot be compared directly without conversion</li>
-          <li>C. Reef water absorbs sound, so the recording is always lower than air measurements</li>
-          <li>D. Decibels are the same in water and air, so one reading must be a miscalculation</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · RESPUESTA: B</div>
-      </div>
-
-      <!-- Q3 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03</div>
-        <div class="mcq-q">A team deploys a hydrophone at 15 m in a warm surface layer and records echoes arriving shortly after each sound. What is the most likely cause, and what should the team do?</div>
-        <div class="mcq-q-es">Un equipo despliega un hidrófono a 15 m en una capa superficial cálida y registra ecos que llegan poco después de cada sonido. ¿Cuál es la causa más probable y qué debe hacer el equipo?</div>
-        <ul class="mcq-options">
-          <li>A. Fish are echoing the sounds back, so the echoes should be counted as biological signals</li>
-          <li class="correct">B. Surface and bottom reflections create multipath arrivals in shallow water; the team should check the geometry and sound speed profile before interpreting echoes as separate sources</li>
-          <li>C. The hydrophone is measuring air-borne sound, so the data should be discarded</li>
-          <li>D. The echoes come from the deep sound channel, so the depth should be increased</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · RESPUESTA: B</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S07·L01 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill"></div>
-    </div>
-    <div class="progress-pct">27.42%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
+<ul>
+<li><strong>Always record sound speed with acoustic data:</strong> Any acoustic measurement, from a hydrophone or an echosounder, depends on the sound speed at the time of recording. Log the temperature and salinity profile alongside each deployment. Without it, range and depth estimates from acoustic data cannot be corrected later.</li>
+<li><strong>Label every level with its reference:</strong> Record each sound pressure level as dB re 1 µPa for water recordings. Never combine it with air-referenced values in the same table. A mismatch of about 26 dB is a pressure ratio of about 20, enough to reverse a conclusion about whether a site is noisy.</li>
+<li><strong>Match frequency to question:</strong> Use low-frequency recorders to detect distant vessels or whales, and higher-frequency recorders for reef-scale soundscapes. Do not compare recordings made in different frequency bands as if they measured the same thing. Attenuation differs across bands, so the same source sounds different at different distances.</li>
+<li><strong>Treat shallow reef water as a reflective environment:</strong> Surface and bottom reflections in reef-depth water add echoes and multipath effects. Place hydrophones with this in mind, and do not interpret short-range echoes as separate sound sources without checking the geometry.</li>
+</ul>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block">
+<ul>
+<li>Registra siempre la velocidad del sonido con datos acústicos: Cualquier medición acústica, desde un hidrófono o un ecosonda, depende de la velocidad del sonido en el momento de la grabación. Registre el perfil de temperatura y salinidad junto a cada despliegue. Sin él, las estimaciones de alcance y profundidad de los datos acústicos no pueden corregirse más tarde.</li>
+<li>Seleccione cada nivel con su referencia: Registre cada nivel de presión sonora como dB re 1 μPa para las grabaciones de agua. Nunca se combine con valores referidos al aire en la misma tabla. Una discrepancia de unos 26 dB es una relación de presión de unos 20, suficiente para invertir una conclusión sobre si un sitio es ruidoso.</li>
+<li>Compare frecuencia a la pregunta: Utilice grabadores de baja frecuencia para detectar buques o ballenas lejanos, y grabadores de mayor frecuencia para paisajes sonoros a escala de arrecifes. No comparan las grabaciones realizadas en diferentes bandas de frecuencia como si midieran lo mismo. La atenuación difiere entre las bandas, por lo que la misma fuente suena diferente a diferentes distancias.</li>
+<li>Tratar las aguas poco profundas de los arrecifes como un entorno reflectante: los reflejos de superficie y fondo en aguas profundas de los arrecifes añaden ecos y efectos multipath. Tenga esto en cuenta en los hidrófonos, y no interprete los ecos de corto alcance como fuentes de sonido separadas sin comprobar la geometría.</li>
+</ul>
+</div></div></div></section><section class="lesson-section"><details class="reference-card"><summary>Formula &amp; reference / Fórmula y referencia</summary><div class="bilingual "><div lang="en"><p>REFERENCE</p><p>26 dB = 20 log10(20)</p><p>water reference 1 µPa · air reference 20 µPa</p><p>the same pressure reads 26 dB lower in air</p><p>why water and air levels are not comparable</p><p class="reference-note">Illustrative reference. Numerical examples are not observations from a named site.</p></div><div lang="es"><p>REFERENCIA</p><p>26 dB = 20 log10(20)</p><p>Referencia en agua: 1 µPa; en aire: 20 µPa</p><p>La misma presión da un nivel numérico 26 dB menor con la referencia del aire</p><p>Las referencias y las propiedades del medio impiden comparar directamente ambos niveles</p><p class="reference-note">Referencia ilustrativa. Los ejemplos numéricos no son observaciones de un sitio determinado.</p></div></div></details></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">Why can low-frequency sound travel across an ocean basin while high-frequency sound from the same source cannot?</div><div lang="es">¿Por qué el sonido de baja frecuencia puede cruzar una cuenca oceánica mientras el sonido de alta frecuencia de la misma fuente no puede?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Low frequencies travel faster in seawater than high frequencies</span><span lang="es">Las frecuencias bajas viajan más rápido en el agua de mar que las frecuencias altas</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Low frequencies are unaffected by temperature and salinity</span><span lang="es">Las frecuencias bajas no se ven afectadas por la temperatura y la salinidad</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">High-frequency sound is reflected back to the source by the surface</span><span lang="es">El sonido de alta frecuencia se refleja de nuevo a la fuente por la superficie</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Absorption of acoustic energy increases strongly with frequency, so low-frequency energy is lost far more slowly</span><span lang="es">La absorción de la energía acústica aumenta fuertemente con la frecuencia, por lo que la energía de baja frecuencia se pierde mucho más lentamente</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual "><div lang="en"><p>Absorption of acoustic energy increases strongly with frequency, so low-frequency energy is lost far more slowly</p></div><div lang="es"><p>La absorción de la energía acústica aumenta fuertemente con la frecuencia, por lo que la energía de baja frecuencia se pierde mucho más lentamente</p></div></div></div></details></div><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">A reef recording reports a sound level of 60 dB, and a colleague&#x27;s air-referenced measurement of the same pressure reads 34 dB. Which explanation is correct?</div><div lang="es">Una grabación arrecifal reporta un nivel de 60 dB, y una medición de un colega referida al aire del mismo nivel de presión da 34 dB. ¿Qué explicación es correcta?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Reef water absorbs sound, so the recording is always lower than air measurements</span><span lang="es">El agua de arrecifes absorbe el sonido, por lo que la grabación es siempre inferior a las mediciones de aire</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">The recording is faulty and should be discarded</span><span lang="es">La grabación es defectuosa y debe descartarse</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Decibels are the same in water and air, so one reading must be a miscalculation</span><span lang="es">Los decibelios son los mismos en agua y aire, por lo que una lectura debe ser un error de cálculo</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">The two values use different reference pressures (1 µPa in water versus 20 µPa in air), so the numbers cannot be compared directly without conversion</span><span lang="es">Los dos valores utilizan diferentes presiones de referencia (1 μPa en agua versus 20 μPa en aire), por lo que los números no se pueden comparar directamente sin conversión</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual "><div lang="en"><p>The two values use different reference pressures (1 µPa in water versus 20 µPa in air), so the numbers cannot be compared directly without conversion</p></div><div lang="es"><p>Los dos valores utilizan diferentes presiones de referencia (1 μPa en agua versus 20 μPa en aire), por lo que los números no se pueden comparar directamente sin conversión</p></div></div></div></details></div><div class="mcq-card" data-correct="A"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">A team deploys a hydrophone at 15 m in a warm surface layer and records echoes arriving shortly after each sound. What is the most likely cause, and what should the team do?</div><div lang="es">Un equipo despliega un hidrófono a 15 m en una capa superficial cálida y registra ecos que llegan poco después de cada sonido. ¿Cuál es la causa más probable y qué debe hacer el equipo?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Surface and bottom reflections create multipath arrivals in shallow water; the team should check the geometry and sound speed profile before interpreting echoes as separate sources</span><span lang="es">Los reflejos superficiales y inferiores crean múltiples vías de llegada en aguas poco profundas; el equipo debe comprobar la geometría y el perfil de velocidad del sonido antes de interpretar los ecos como fuentes separadas</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">The echoes come from the deep sound channel, so the depth should be increased</span><span lang="es">Los ecos provienen del canal de sonido profundo, por lo que la profundidad debe aumentarse</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">The hydrophone is measuring air-borne sound, so the data should be discarded</span><span lang="es">El hidrófono mide el sonido transmitido por el aire, por lo que los datos deben descartarse</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Fish are echoing the sounds back, so the echoes should be counted as biological signals</span><span lang="es">Los peces están haciendo eco de los sonidos, por lo que los ecos deben ser contados como señales biológicas</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">A</span></p><div class="bilingual "><div lang="en"><p>Surface and bottom reflections create multipath arrivals in shallow water; the team should check the geometry and sound speed profile before interpreting echoes as separate sources</p></div><div lang="es"><p>Los reflejos superficiales y inferiores crean múltiples vías de llegada en aguas poco profundas; el equipo debe comprobar la geometría y el perfil de velocidad del sonido antes de interpretar los ecos como fuentes separadas</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://resource.npl.co.uk/acoustics/techguides/concepts/siunits.html" target="_blank" rel="noopener noreferrer">NPL: Units and decibels in underwater acoustics</a></li><li><a href="https://dosits.org/" target="_blank" rel="noopener noreferrer">DOSITS: Underwater sound</a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s06-l32.html">← Previous / Anterior</a><a href="s07-l02.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 07 · Lesson / Lección 01 of / de 32</footer></main></body></html>

@@ -1,484 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S02·L04 Chemical Oceanography — Processes</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15); color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);  color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 4.97%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
-
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
-
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
-
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 02 · Lesson 04 · Chemical Oceanography</div>
-        <div class="lesson-title">Processes</div>
-        <div class="lesson-subtitle">Biogeochemical Cycling, Air-Sea Exchange, and Chemical Transport in Reef Systems</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">Biogeochemical Cycles</span>
-        <span class="tag tag-gold">Air-Sea Exchange</span>
-        <span class="tag tag-coral">GROAN GRIN · CMIE</span>
-      </div>
-    </div>
-    <div class="header-svg">
-      <!-- SVG: four coupled biogeochemical cycles (C, N, P, S) shown as interlocking loops with reef system at center -->
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-        <defs>
-          <linearGradient id="seaG_s02l04" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#04294a"/>
-            <stop offset="100%" stop-color="#020f1e"/>
-          </linearGradient>
-        </defs>
-
-        <rect width="340" height="220" fill="url(#seaG_s02l04)"/>
-
-        <!-- Central reef node -->
-        <circle cx="170" cy="110" r="26" fill="rgba(10,110,138,0.35)" stroke="#1ac8c8" stroke-width="1.2" opacity="0.9"/>
-        <text x="170" y="106" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8">REEF</text>
-        <text x="170" y="116" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#1ac8c8">SYSTEM</text>
-
-        <!-- C cycle (top) -->
-        <ellipse cx="170" cy="44" rx="38" ry="18" fill="none" stroke="#f0b429" stroke-width="1.2" stroke-dasharray="5,3" opacity="0.7"/>
-        <text x="170" y="40" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#f0b429" opacity="0.9">CARBON</text>
-        <text x="170" y="51" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#f0b429" opacity="0.7">CO₂ ⇌ HCO₃⁻ ⇌ CaCO₃</text>
-        <!-- C connector -->
-        <line x1="170" y1="62" x2="170" y2="84" stroke="#f0b429" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
-        <polygon points="170,84 165,77 175,77" fill="#f0b429" opacity="0.5"/>
-
-        <!-- N cycle (right) -->
-        <ellipse cx="280" cy="110" rx="46" ry="18" fill="none" stroke="#1ac8c8" stroke-width="1.2" stroke-dasharray="5,3" opacity="0.7"/>
-        <text x="280" y="106" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#1ac8c8" opacity="0.9">NITROGEN</text>
-        <text x="280" y="117" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#1ac8c8" opacity="0.7">N₂→NH₄⁺→NO₃⁻→N₂</text>
-        <!-- N connector -->
-        <line x1="234" y1="110" x2="196" y2="110" stroke="#1ac8c8" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
-        <polygon points="196,110 203,105 203,115" fill="#1ac8c8" opacity="0.5"/>
-
-        <!-- P cycle (bottom) -->
-        <ellipse cx="170" cy="178" rx="44" ry="18" fill="none" stroke="#e86040" stroke-width="1.2" stroke-dasharray="5,3" opacity="0.7"/>
-        <text x="170" y="174" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#e86040" opacity="0.9">PHOSPHORUS</text>
-        <text x="170" y="185" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#e86040" opacity="0.7">PO₄³⁻ ⇌ org-P ⇌ sediment</text>
-        <!-- P connector -->
-        <line x1="170" y1="160" x2="170" y2="136" stroke="#e86040" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
-        <polygon points="170,136 165,143 175,143" fill="#e86040" opacity="0.5"/>
-
-        <!-- S cycle (left) -->
-        <ellipse cx="60" cy="110" rx="46" ry="18" fill="none" stroke="#8ab8cc" stroke-width="1.2" stroke-dasharray="5,3" opacity="0.6"/>
-        <text x="60" y="106" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#8ab8cc" opacity="0.85">SULFUR</text>
-        <text x="60" y="117" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#8ab8cc" opacity="0.65">SO₄²⁻ ⇌ H₂S ⇌ DMS</text>
-        <!-- S connector -->
-        <line x1="106" y1="110" x2="144" y2="110" stroke="#8ab8cc" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
-        <polygon points="144,110 137,105 137,115" fill="#8ab8cc" opacity="0.5"/>
-
-        <!-- Air-sea exchange arrow (top right) -->
-        <line x1="248" y1="28" x2="200" y2="58" stroke="rgba(240,180,41,0.5)" stroke-width="1" stroke-dasharray="3,2"/>
-        <polygon points="200,58 202,47 210,54" fill="rgba(240,180,41,0.5)"/>
-        <text x="265" y="22" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#f0b429" opacity="0.7">AIR-SEA</text>
-        <text x="265" y="31" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#f0b429" opacity="0.7">CO₂ flux</text>
-
-        <!-- GROAN box -->
-        <rect x="224" y="168" width="108" height="34" rx="2" fill="rgba(2,15,30,0.75)" stroke="rgba(26,200,200,0.25)" stroke-width="0.8"/>
-        <text x="278" y="181" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#f0b429">GROAN CMIE</text>
-        <text x="278" y="191" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#1ac8c8">cross-cycle signals</text>
-        <text x="278" y="199" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#8ab8cc" opacity="0.7">C · N · P · S → DS</text>
-      </svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Chemical Oceanography: Processes</div>
-
-    <!-- EN -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-
-      <p>Chemical oceanography processes are the active transformations that move elements and compounds through the ocean system — converting them between dissolved, particulate, gaseous, and solid phases; transferring them across the air-sea interface; and cycling them through biological uptake and remineralization. For reef systems, four biogeochemical cycles dominate: carbon (C), nitrogen (N), phosphorus (P), and sulfur (S). Understanding these processes — not just their equilibrium states — is what allows GROAN's CMIE to detect chemical signals that indicate ecosystem trajectory, not just current status.</p>
-
-      <p><strong>The carbon cycle at the reef scale</strong> involves three coupled processes operating simultaneously. <em>Primary production</em> draws CO₂ from the water column via photosynthesis, converting it to organic carbon in algal and zooxanthellae biomass. <em>Calcification</em> removes dissolved carbonate ion (CO₃²⁻) from solution to build CaCO₃ skeletons — but simultaneously releases CO₂ as a byproduct (the calcification reaction net: Ca²⁺ + 2HCO₃⁻ → CaCO₃ + CO₂ + H₂O), making reefs net carbon sources, not sinks. <em>Respiration and decomposition</em> return organic carbon to CO₂, completing the loop. The balance of these three processes determines whether a reef node is a net carbon source or sink at any given moment — a signal detectable from the diel pH cycle measured by GRIN.</p>
-
-      <p><strong>Air-sea gas exchange</strong> is the process governing CO₂ transfer between atmosphere and ocean surface. The flux is driven by the partial pressure difference: when seawater pCO₂ exceeds atmospheric pCO₂ (~420 μatm currently), CO₂ outgasses to the atmosphere (reef is a source); when seawater pCO₂ is lower, CO₂ absorbs from the atmosphere (reef is a sink). Wind speed controls the gas transfer velocity — higher winds create more surface turbulence, thinner the diffusive sublayer, and accelerate exchange in both directions. In enclosed reef lagoons with low wind exposure, gas exchange is suppressed, allowing biologically-driven pCO₂ anomalies to accumulate to levels that would be rapidly equilibrated in open-water settings — amplifying both the photosynthetic pH peak and the respiratory pH trough.</p>
-
-      <p><strong>The nitrogen cycle</strong> in reef environments involves five microbially-mediated transformations that collectively regulate the supply of bioavailable nitrogen. <em>Nitrogen fixation</em> (N₂ → NH₄⁺) by cyanobacteria and heterotrophic bacteria converts atmospheric dinitrogen — biologically inert — into ammonium, the primary form of new nitrogen entering the reef food web. <em>Nitrification</em> (NH₄⁺ → NO₂⁻ → NO₃⁻) oxidizes ammonium to nitrate, the form most readily assimilated by phytoplankton and macroalgae. <em>Denitrification</em> (NO₃⁻ → N₂) returns fixed nitrogen to the atmosphere, occurring in low-oxygen sediment zones and balancing fixation over long timescales. <em>Anammox</em> (NH₄⁺ + NO₂⁻ → N₂) is a recently discovered anaerobic pathway that short-circuits nitrification-denitrification in reef sediments. <em>Assimilation</em> by phytoplankton and macroalgae removes inorganic nitrogen from solution into organic form. External nitrogen loading from rivers and sewage short-circuits this tightly regulated cycle — flooding the system with nitrate that bypasses fixation regulation and directly stimulates macroalgae growth.</p>
-
-      <p><strong>The phosphorus cycle</strong> differs fundamentally from nitrogen in one critical respect: there is no atmospheric reservoir. Phosphorus enters the ocean exclusively from terrestrial weathering (rivers carrying dissolved and particulate phosphate) and from sediment recycling. In oligotrophic reef waters, phosphate concentrations approach zero at the surface — every phosphorus atom is rapidly assimilated and recycled through the food web. Phosphorus is adsorbed onto and released from iron oxyhydroxide particles in sediments in a pH-dependent equilibrium: as sediment pH drops (from decomposition), iron-bound phosphate dissolves back into solution — a process called <em>internal loading</em> that can sustain macroalgae blooms long after the original external phosphorus input has ceased.</p>
-
-      <p><strong>The sulfur cycle</strong> is less discussed in reef management but carries two important consequences. Dimethylsulfoniopropionate (DMSP) — the chemical that produces the characteristic "smell of the sea" — is produced in large quantities by coral zooxanthellae and is the same compound that planula larvae use as a settlement cue to locate CCA biofilms. When zooxanthellae are expelled during bleaching, DMSP production collapses — removing the chemical signal that guides larval settlement back to the reef. This is a chemical mechanism linking thermal stress (bleaching → zooxanthellae expulsion → DMSP loss → settlement failure) that crosses from S02 chemistry into S03 biology and directly into the GRIN recruitment index.</p>
-
-      <p><strong>Chemical transport across the reef-lagoon-mangrove continuum</strong> is the process-level foundation of GROAN's cross-module architecture. Dissolved nutrients move from mangrove decomposition zones (GMIN) through lagoon water columns (GMAIN) to reef surfaces (GRIN). Organic carbon exported from seagrass beds (GSIN) fuels microbial decomposition in adjacent reef sediments, affecting local O₂ demand and pH. Tidal and wave-driven advection — the physical transport mechanism from S01 — carries these chemical signals across ecosystem boundaries. The CMIE detects when chemical signals from one module appear as anomalies in another — the process-level expression of cross-ecosystem causal intelligence.</p>
-    </div>
-
-    <hr class="divider">
-
-    <!-- ES -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-
-      <p>Los procesos de oceanografía química son las transformaciones activas que mueven elementos y compuestos a través del sistema oceánico. Para los sistemas arrecifales, cuatro ciclos biogeoquímicos dominan: carbono (C), nitrógeno (N), fósforo (P) y azufre (S).</p>
-
-      <p>El <strong>ciclo del carbono a escala arrecifal</strong> involucra tres procesos acoplados que operan simultáneamente. La <em>producción primaria</em> extrae CO₂ de la columna de agua mediante fotosíntesis. La <em>calcificación</em> elimina el ion carbonato disuelto para construir esqueletos de CaCO₃ — pero simultáneamente libera CO₂ como subproducto, haciendo de los arrecifes fuentes netas de carbono. La <em>respiración y descomposición</em> devuelven el carbono orgánico a CO₂, completando el ciclo.</p>
-
-      <p>El <strong>intercambio gas aire-mar</strong> es el proceso que gobierna la transferencia de CO₂ entre la atmósfera y la superficie oceánica. El flujo es impulsado por la diferencia de presión parcial. En lagunas arrecifales cerradas con baja exposición al viento, el intercambio de gases es suprimido, permitiendo que las anomalías de pCO₂ impulsadas biológicamente se acumulen a niveles que serían rápidamente equilibrados en entornos de agua abierta.</p>
-
-      <p>El <strong>ciclo del nitrógeno</strong> en entornos arrecifales involucra cinco transformaciones mediadas microbiológicamente: fijación de nitrógeno (N₂ → NH₄⁺), nitrificación (NH₄⁺ → NO₃⁻), desnitrificación (NO₃⁻ → N₂), anammox, y asimilación por fitoplancton y macroalgas. La carga externa de nitrógeno de ríos y aguas residuales cortocircuita este ciclo estrechamente regulado — inundando el sistema con nitrato que estimula directamente el crecimiento de macroalgas.</p>
-
-      <p>El <strong>ciclo del fósforo</strong> difiere fundamentalmente del nitrógeno en un aspecto crítico: no hay reservorio atmosférico. El fósforo unido al hierro en los sedimentos se disuelve de vuelta a la solución a medida que el pH del sedimento cae — un proceso llamado <em>carga interna</em> que puede sostener floraciones de macroalgas mucho después de que haya cesado el aporte externo original de fósforo.</p>
-
-      <p>El <strong>ciclo del azufre</strong> lleva dos consecuencias importantes para los arrecifes. El dimetilsulfoniopropionato (DMSP) — producido por las zooxantelas del coral — es el mismo compuesto que las larvas planula usan como señal de asentamiento para localizar biofilms de CCA. Cuando las zooxantelas son expulsadas durante el blanqueamiento, la producción de DMSP colapsa — eliminando la señal química que guía el asentamiento larval de vuelta al arrecife.</p>
-
-      <p>El <strong>transporte químico a través del continuo arrecife-laguna-manglar</strong> es el fundamento a nivel de proceso de la arquitectura multi-módulo de GROAN. Los nutrientes disueltos se mueven desde las zonas de descomposición de manglares (GMIN) a través de las columnas de agua de la laguna (GMAIN) hasta las superficies arrecifales (GRIN). El CMIE detecta cuando las señales químicas de un módulo aparecen como anomalías en otro — la expresión a nivel de proceso de la inteligencia causal entre ecosistemas.</p>
-    </div>
-
-    <!-- Data Table -->
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Process / Proceso</th>
-          <th>Cycle / Ciclo</th>
-          <th>Transformation / Transformación</th>
-          <th>Reef Consequence / Consecuencia</th>
-          <th>GROAN Signal</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Calcification / Calcificación</td><td>Carbon</td><td>Ca²⁺ + 2HCO₃⁻ → CaCO₃ + CO₂</td><td>Reef net CO₂ source; Ω-dependent rate</td><td>GRIN OA sub-index</td></tr>
-        <tr><td>Air-sea CO₂ exchange</td><td>Carbon</td><td>pCO₂ gradient drives flux</td><td>Lagoon pCO₂ amplification</td><td>GRIN diel pH cycle</td></tr>
-        <tr><td>Nitrogen fixation / Fijación N</td><td>Nitrogen</td><td>N₂ → NH₄⁺ (cyanobacteria)</td><td>Internal N supply; self-fertilization</td><td>GRIN nutrient sub-index</td></tr>
-        <tr><td>Denitrification / Desnitrificación</td><td>Nitrogen</td><td>NO₃⁻ → N₂ (sediment anaerobes)</td><td>N removal; buffer against loading</td><td>GRIN sediment O₂ flag</td></tr>
-        <tr><td>Internal P loading / Carga interna P</td><td>Phosphorus</td><td>Fe-PO₄ → PO₄³⁻ at low pH</td><td>Sustained bloom after source removed</td><td>CMIE persistence flag</td></tr>
-        <tr><td>DMSP production / Producción DMSP</td><td>Sulfur</td><td>Zooxanthellae → DMSP → settlement cue</td><td>Bleaching → DMSP loss → recruit failure</td><td>GRIN recruitment index</td></tr>
-        <tr><td>Cross-ecosystem chemical transport</td><td>All</td><td>Tidal/wave advection across boundaries</td><td>GMIN→GMAIN→GRIN nutrient signals</td><td>CMIE cross-module detection</td></tr>
-      </tbody>
-    </table>
-
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Western Caribbean Application — MAR &amp; Rim Run™ Circuit</div>
-
-    <!-- EN -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li>Internal phosphorus loading from reef sediments is the chemical mechanism that explains why MAR macroalgae blooms persist long after a sewage discharge event has ended: iron-bound phosphate in anaerobic sediment zones dissolves at low pH, sustaining dissolved phosphate concentrations at the sediment-water interface for weeks to months. GROAN's CMIE persistence flag — triggered when GRIN nutrient sub-index remains elevated after the identified source event has ceased — is the operational detection of this process, pointing management toward sediment remediation rather than continued source control.</li>
-        <li>The DMSP-bleaching-recruitment chain is directly observable during Rim Run™ circuit timing: the October launch follows the August–September Caribbean spawning events (planula in dispersal phase), and MOOP surface water sampling during Honduras and Nicaragua transit legs can detect DMSP concentration anomalies using colorimetric enzyme assay kits — low DMSP at a reef node that experienced bleaching in the prior thermal season is a chemical early-warning indicator of impending recruitment failure, feeding the GRIN recruitment index before the settlement failure becomes visible in coral cover surveys.</li>
-        <li>Air-sea CO₂ flux measurements using underway pCO₂ sensors are beyond the current MOOP instrument suite, but the diel pH cycle logged at each anchor node provides a functional proxy: a large diel pH amplitude (>0.3 units) indicates high biological activity and efficient internal carbon cycling; a compressed amplitude (<0.1 units) indicates suppressed photosynthesis, elevated turbidity, or biological community degradation — a chemical process signal that tracks ecosystem health independently of visual survey methods.</li>
-        <li>The nitrogen cycle disruption at Belizean and Honduran reef nodes from agricultural runoff follows a predictable seasonal pattern: peak nitrate loading occurs during the wet season (June–October, overlapping with Rim Run™ circuit transit), when river discharge maximizes and the nitrogen-limited reef system is most vulnerable to N loading events. MOOP nitrate strip tests at affected nodes during the October transit directly capture peak-loading conditions — the chemically most informative sampling window in the annual cycle.</li>
-        <li>GROAN's CMIE cross-ecosystem chemical transport detection: when GMIN mangrove biomass index declines (mangrove clearing or storm damage), the organic matter input to adjacent lagoon sediments decreases, reducing sediment oxygen demand — paradoxically improving lagoon DO but eliminating the organic matter that drives microbial nitrogen fixation that sustains the lagoon's internal nitrogen supply. The CMIE detects this lagged chemical consequence (GMIN decline → reduced N fixation → GMAIN nutrient depletion → GRIN trophic stress) across a 6–18 month timescale that single-module monitoring cannot identify.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <!-- ES -->
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li>La carga interna de fósforo desde los sedimentos arrecifales es el mecanismo químico que explica por qué las floraciones de macroalgas del MAR persisten mucho después de que ha terminado un evento de descarga de aguas residuales. La bandera de persistencia del CMIE de GROAN — activada cuando el subíndice de nutrientes de GRIN permanece elevado después de que el evento de fuente identificado ha cesado — es la detección operacional de este proceso.</li>
-        <li>La cadena DMSP-blanqueamiento-reclutamiento es directamente observable durante el tiempo del circuito Rim Run™: el muestreo de agua superficial MOOP durante los tramos de tránsito de Honduras y Nicaragua puede detectar anomalías de concentración de DMSP — el DMSP bajo en un nodo arrecifal que experimentó blanqueamiento en la temporada térmica previa es un indicador químico de advertencia temprana de fallo de reclutamiento inminente.</li>
-        <li>El ciclo diel de pH registrado en cada nodo de anclaje proporciona un proxy funcional del intercambio CO₂ aire-mar: una gran amplitud diel de pH (&gt;0.3 unidades) indica alta actividad biológica y ciclado interno eficiente del carbono; una amplitud comprimida (&lt;0.1 unidades) indica fotosíntesis suprimida o degradación de la comunidad biológica.</li>
-        <li>La interrupción del ciclo del nitrógeno en los nodos arrecifales beliceños y hondureños sigue un patrón estacional predecible: la carga máxima de nitrato ocurre durante la temporada húmeda (junio–octubre, superponiéndose con el tránsito del circuito Rim Run™). Las pruebas de nitrato MOOP durante el tránsito de octubre capturan directamente las condiciones de carga máxima.</li>
-        <li>Detección de transporte químico entre ecosistemas del CMIE de GROAN: cuando el índice de biomasa de manglares GMIN disminuye, la aportación de materia orgánica a los sedimentos de la laguna adyacente disminuye, eliminando la materia orgánica que impulsa la fijación microbiana de nitrógeno. El CMIE detecta esta consecuencia química retardada (declive GMIN → reducción de fijación de N → depleción de nutrientes GMAIN → estrés trófico GRIN) a través de una escala de tiempo de 6 a 18 meses.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <!-- Q1 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01</div>
-        <div class="mcq-q">Why does coral calcification make reef systems net carbon sources rather than sinks, and what chemical reaction produces this counterintuitive result?</div>
-        <div class="mcq-q-es">¿Por qué la calcificación del coral hace que los sistemas arrecifales sean fuentes netas de carbono en lugar de sumideros, y qué reacción química produce este resultado contraintuitivo?</div>
-        <ul class="mcq-options">
-          <li>A. Coral respiration releases more CO₂ than zooxanthellae photosynthesis absorbs</li>
-          <li class="correct">B. The calcification reaction (Ca²⁺ + 2HCO₃⁻ → CaCO₃ + CO₂ + H₂O) releases one CO₂ molecule for every unit of CaCO₃ precipitated — meaning skeleton building is itself a CO₂ source that partially offsets the CO₂ drawdown from zooxanthellae photosynthesis, making the reef a net carbon source at ecosystem scale</li>
-          <li>C. Reef carbonate rocks dissolve at night, releasing stored CO₂ accumulated during daytime calcification</li>
-          <li>D. Reef fish respiration produces more CO₂ than all photosynthetic organisms combined can absorb</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · RESPUESTA: B</div>
-      </div>
-
-      <!-- Q2 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02</div>
-        <div class="mcq-q">Why does DMSP loss during bleaching create a chemical early-warning signal for recruitment failure — and why does this cross the boundary from S02 chemistry into S03 biology and the GRIN recruitment index?</div>
-        <div class="mcq-q-es">¿Por qué la pérdida de DMSP durante el blanqueamiento crea una señal química de advertencia temprana de fallo de reclutamiento — y por qué cruza el límite de la química S02 hacia la biología S03 y el índice de reclutamiento de GRIN?</div>
-        <ul class="mcq-options">
-          <li>A. DMSP is toxic to coral planula larvae, so its absence allows larvae to settle safely</li>
-          <li class="correct">B. Coral zooxanthellae produce DMSP which planula larvae use as a chemical settlement cue to locate CCA biofilms — bleaching expels zooxanthellae, collapsing DMSP production, removing the settlement signal, and causing larvae to bypass suitable substrate; the chemical loss (S02) directly produces a biological recruitment failure (S03) trackable in the GRIN recruitment index</li>
-          <li>C. DMSP regulates zooplankton feeding behavior, so its loss reduces prey availability for planula</li>
-          <li>D. DMSP is a pH buffer — its loss allows acidification to dissolve CCA settlement substrate</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · RESPUESTA: B</div>
-      </div>
-
-      <!-- Q3 -->
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03</div>
-        <div class="mcq-q">When GROAN's CMIE detects a lagged GMIN→GMAIN→GRIN nitrogen depletion signal over 6–18 months following mangrove loss, what chemical process explains the delay — and why can no single-module framework identify this?</div>
-        <div class="mcq-q-es">Cuando el CMIE de GROAN detecta una señal retardada de depleción de nitrógeno GMIN→GMAIN→GRIN durante 6–18 meses tras la pérdida de manglares, ¿qué proceso químico explica el retraso — y por qué ningún marco de módulo único puede identificarlo?</div>
-        <ul class="mcq-options">
-          <li>A. Mangrove roots physically block nitrogen transport to the reef; their removal accelerates delivery</li>
-          <li class="correct">B. Mangrove organic matter drives sediment microbial nitrogen fixation in adjacent lagoons — its removal reduces the organic substrate for fixation, depleting the internal nitrogen supply over months as existing fixed-N reserves are consumed; no single module sees both the mangrove biomass change (GMIN) and the resulting lagoon nutrient anomaly (GMAIN) that eventually stresses the reef (GRIN)</li>
-          <li>C. Mangroves release nitrogen during growth season only; their removal eliminates seasonal pulses</li>
-          <li>D. The 6–18 month delay is caused by tidal transport time from mangrove zones to reef surfaces</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · RESPUESTA: B</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S02·L04 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill"></div>
-    </div>
-    <div class="progress-pct">4.97%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S02·L04 Chemical Oceanography — Processes / Procesos</title><meta name="description" content="Chemical Oceanography: Processes. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s02-l04.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 02 · Lesson / Lección 04 / 32</div><h1 lang="en">Processes</h1><p class="title-es" lang="es">Procesos</p><p class="subject"><span lang="en">Chemical Oceanography</span> · <span lang="es">Oceanografía química</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=2">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Biogeochemical cycles move elements among chemical forms. Nitrogen fixation converts N₂ into biologically available nitrogen. Nitrification oxidizes ammonium through nitrite to nitrate. Assimilation incorporates inorganic nitrogen into biomass; denitrification and anammox can remove fixed nitrogen as N₂ under suitable low-oxygen conditions.</p><p>Many producers can use ammonium as well as nitrate, and preference varies with species and conditions. The Redfield molar ratio C:N:P = 106:16:1 is a useful broad reference, not a universal requirement or a direct diagnosis of the limiting nutrient. Nutrient-addition experiments and other evidence strengthen a limitation diagnosis.</p><p>Phosphorus arrives through weathering, rivers, dust and other transport and is recycled within organisms and sediments. Its availability can be affected by sorption onto minerals and by redox conditions. Low-oxygen reduction of iron minerals can release associated phosphate. The direction and magnitude depend on sediment composition and conditions.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Los ciclos biogeoquímicos mueven elementos entre formas químicas. La fijación de nitrógeno convierte a N₂ en nitrógeno biológicamente disponible. La nitrificación oxida el amonio a través del nitrito a nitrato. La asimilación incorpora nitrógeno inorgánico en la biomasa; la desnitrificación y la oxidación anaerobia del amonio (anammox) pueden eliminar el nitrógeno fijo como N₂ en condiciones adecuadas de bajo oxígeno.</p><p>Muchos productores pueden utilizar amonio y nitrato, y la preferencia varía según las especies y las condiciones. La relación molar de Redfield C:N:P = 106:16:1 es una referencia amplia útil, no un requisito universal o un diagnóstico directo del nutriente limitante. Los experimentos de adición de nutrientes y otras pruebas refuerzan el diagnóstico de limitación.</p><p>El fósforo llega a través de la meteorización, los ríos, el polvo y otros medios de transporte y se recicla dentro de los organismos y los sedimentos. Su disponibilidad puede verse afectada por la adsorción sobre minerales y por las condiciones redox. La reducción de los minerales de hierro en condiciones de poco oxígeno puede liberar fosfato asociado. La dirección y la magnitud dependen de la composición y las condiciones de los sedimentos.</p></div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Investigate nutrient inputs to the Gulf of Honduras with dissolved and particulate measurements and discharge information. A high dissolved N:P ratio can have several causes; it does not alone prove agricultural pollution or prescribe adding another nutrient.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Investigar las entradas de nutrientes en el Golfo de Honduras con mediciones de nutrientes disueltos y particulados e información de descarga. Una alta proporción de N:P disuelta puede tener varias causas; no demuestra por sí sola la contaminación agrícola o prescribe la adición de otro nutriente.</p></div></div></div></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="A"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">What does nitrogen fixation do?</div><div lang="es">¿Qué hace la fijación de nitrógeno?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Converts N₂ into biologically available nitrogen</span><span lang="es">Convertir N₂ en nitrógeno biológicamente disponible</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Produces carbonate rock</span><span lang="es">Produce roca de carbonato</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Converts all nitrate into oxygen</span><span lang="es">Convierte todo el nitrato en oxígeno</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Removes every nutrient</span><span lang="es">Elimina todos los nutrientes</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">A</span></p><div class="bilingual "><div lang="en"><p>Converts N₂ into biologically available nitrogen</p></div><div lang="es"><p>Convertir N₂ en nitrógeno biológicamente disponible</p></div></div></div></details></div><div class="mcq-card" data-correct="C"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">What is the Redfield ratio best treated as?</div><div lang="es">¿Cómo debe interpretarse la relación de Redfield?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">A guaranteed growth threshold</span><span lang="es">Un umbral de crecimiento garantizado</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">A mass ratio for test-strip readings</span><span lang="es">Una relación de masa para las lecturas de la tira de ensayo</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">A broad molar reference for elemental composition</span><span lang="es">Una amplia referencia molar para la composición elemental</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">A universal pollution diagnostic</span><span lang="es">Un diagnóstico universal de la contaminación</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">C</span></p><div class="bilingual "><div lang="en"><p>A broad molar reference for elemental composition</p><p>broad molar reference for elemental composition</p></div><div lang="es"><p>Una amplia referencia molar para la composición elemental</p></div></div></div></details></div><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">Why can low-oxygen sediments release phosphate?</div><div lang="es">¿Por qué los sedimentos con poco oxígeno pueden liberar fosfato?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Salinity alone produces phosphate</span><span lang="es">Sólo la salinidad produce fosfato</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Phosphorus becomes a noble gas</span><span lang="es">El fósforo se convierte en un gas noble</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">All phosphate disappears in oxygen</span><span lang="es">Todo el fosfato desaparece en el oxígeno</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Reduction of iron minerals can release associated phosphorus</span><span lang="es">La reducción de los minerales de hierro puede liberar fósforo asociado</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual "><div lang="en"><p>Reduction of iron minerals can release associated phosphorus</p></div><div lang="es"><p>La reducción de los minerales de hierro puede liberar fósforo asociado</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/" target="_blank" rel="noopener noreferrer">NOAA: Ocean acidification</a></li><li><a href="https://water.usgs.gov/water-resources/software/DOTABLES/" target="_blank" rel="noopener noreferrer">USGS: Dissolved oxygen calculations</a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s02-l03.html">← Previous / Anterior</a><a href="s02-l05.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 02 · Lesson / Lección 04 of / de 32</footer></main></body></html>

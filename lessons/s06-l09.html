@@ -1,420 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S06·L09 Marine Climatology — Tools</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --green:      #3ecf8e;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .lang-block .hl { color: var(--gold); font-weight: 500; }
-  .lang-block .cr { color: var(--coral); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
-  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
-  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
-  .app-panel .cr { color: var(--coral); font-weight: 500; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S06·L09 Marine Climatology — Tools / Herramientas</title><meta name="description" content="Marine Climatology: Tools. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s06-l09.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 06 · Lesson / Lección 09 / 32</div><h1 lang="en">Tools</h1><p class="title-es" lang="es">Herramientas</p><p class="subject"><span lang="en">Marine Climatology</span> · <span lang="es">Climatología marina</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=6">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block">
 
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
+<p>Marine climatology relies on a toolbox, and each tool has a characteristic strength. <strong>Satellites</strong> provide near-global coverage of sea surface temperature, height, color, and wind, but they observe only the surface and are limited by clouds for thermal sensors.</p>
+<p><strong>Moored buoys</strong> record at a fixed location and depth over long periods, which makes them the reference for temporal change. <strong>Drifting buoys</strong> follow currents and sample the ocean along tracks, filling gaps that moorings leave.</p>
+<p><strong>Ships of opportunity</strong> built the historical record for much of the twentieth century. Their coverage is uneven and their methods changed over time, so corrections are needed before combining them with modern data.</p>
+<p><strong>Reanalysis products</strong> combine observations with numerical models to produce gridded fields. They provide consistent coverage but inherit the biases of their underlying model, and users should report which product they used.</p>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block">
 
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
+<p>La climatología marina usa un conjunto de herramientas, y cada una tiene una fortaleza característica. Los <strong>satélites</strong> ofrecen cobertura casi global de temperatura superficial, altura, color y viento, pero solo observan la superficie y las nubes limitan los sensores térmicos.</p>
+<p>Las <strong>boyas fondeadas</strong> registran en un punto y profundidad fijos durante largos periodos, por eso son la referencia del cambio temporal. Las <strong>boyas a la deriva</strong> siguen las corrientes y muestrean el océano a lo largo de trayectorias, cubriendo huecos que dejan los fondeos.</p>
+<p>Los <strong>barcos de oportunidad</strong> construyeron gran parte del registro histórico del siglo veinte. Su cobertura es desigual y sus métodos cambiaron, así que requieren correcciones antes de combinarse con datos modernos.</p>
+<p>Los productos de <strong>reanálisis</strong> combinan observaciones con modelos numéricos para producir campos en malla. Dan cobertura coherente pero heredan los sesgos del modelo, y el usuario debe indicar cuál usó.</p>
+</div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual "><div lang="en"><div class="language-label">English</div><div class="lang-block">
 
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
+<ul>
+<li><strong>Name the tool or product for every series:</strong> Write it beside the figure.</li>
+<li><strong>Correct historical ship data before merging:</strong> Note the method and bias correction applied.</li>
+<li><strong>Check reanalysis against in-situ records at the site:</strong> Report the agreement.</li>
+</ul>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block">
 
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 06 · Lesson 09 · Marine Climatology · Lesson 169 of 704</div>
-        <div class="lesson-title">Tools</div>
-        <div class="lesson-subtitle">Satellites · moored and drifting buoys · ships of opportunity · reanalysis products · Herramientas</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">Satellites</span>
-        <span class="tag tag-gold">Buoys</span>
-        <span class="tag tag-coral">Reanalysis</span>
-        <span class="tag tag-green">Ships</span>
-      </div>
-    </div>
-    <div class="header-svg">
-<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
-<rect width="340" height="220" fill="url(#colG)"/>
-<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">CLIMATE DATA SOURCES</text>
-<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
-<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
-<rect x="20" y="40.0" width="300" height="30" rx="2" fill="rgba(26,200,200,0.06)" stroke="rgba(26,200,200,0.35)" stroke-width="0.8"/>
-<text x="30" y="59.0" font-family="DM Mono,monospace" font-size="9" fill="rgba(26,200,200,0.85)" text-anchor="start">1  Ships</text>
-<text x="310" y="59.0" font-family="DM Mono,monospace" font-size="7" fill="rgba(240,180,41,0.95)" text-anchor="end">historical archive</text>
-<path d="M170,70.0 L170,85.7" stroke="rgba(240,180,41,0.7)" stroke-width="1"/>
-<path d="M166,82.7 L170,86.7 L174,82.7" stroke="rgba(240,180,41,0.7)" stroke-width="1" fill="none"/>
-<rect x="20" y="88.7" width="300" height="30" rx="2" fill="rgba(26,200,200,0.06)" stroke="rgba(26,200,200,0.35)" stroke-width="0.8"/>
-<text x="30" y="107.7" font-family="DM Mono,monospace" font-size="9" fill="rgba(26,200,200,0.85)" text-anchor="start">2  Moored buoys</text>
-<text x="310" y="107.7" font-family="DM Mono,monospace" font-size="7" fill="rgba(240,180,41,0.95)" text-anchor="end">fixed, long records</text>
-<path d="M170,118.7 L170,134.3" stroke="rgba(240,180,41,0.7)" stroke-width="1"/>
-<path d="M166,131.3 L170,135.3 L174,131.3" stroke="rgba(240,180,41,0.7)" stroke-width="1" fill="none"/>
-<rect x="20" y="137.3" width="300" height="30" rx="2" fill="rgba(26,200,200,0.06)" stroke="rgba(26,200,200,0.35)" stroke-width="0.8"/>
-<text x="30" y="156.3" font-family="DM Mono,monospace" font-size="9" fill="rgba(26,200,200,0.85)" text-anchor="start">3  Drifters</text>
-<text x="310" y="156.3" font-family="DM Mono,monospace" font-size="7" fill="rgba(240,180,41,0.95)" text-anchor="end">Lagrangian tracks</text>
-<path d="M170,167.3 L170,183.0" stroke="rgba(240,180,41,0.7)" stroke-width="1"/>
-<path d="M166,180.0 L170,184.0 L174,180.0" stroke="rgba(240,180,41,0.7)" stroke-width="1" fill="none"/>
-<rect x="20" y="186.0" width="300" height="30" rx="2" fill="rgba(26,200,200,0.06)" stroke="rgba(26,200,200,0.35)" stroke-width="0.8"/>
-<text x="30" y="205.0" font-family="DM Mono,monospace" font-size="9" fill="rgba(26,200,200,0.85)" text-anchor="start">4  Satellites and reanalysis</text>
-<text x="310" y="205.0" font-family="DM Mono,monospace" font-size="7" fill="rgba(240,180,41,0.95)" text-anchor="end">broad coverage, model fields</text>
-</svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Marine Climatology: Tools</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <p>Marine climatology relies on a toolbox, and each tool has a characteristic strength. <strong>Satellites</strong> provide near-global coverage of sea surface temperature, height, color, and wind, but they observe only the surface and are limited by clouds for thermal sensors.</p>
-      <p><strong>Moored buoys</strong> record at a fixed location and depth over long periods, which makes them the reference for temporal change. <strong>Drifting buoys</strong> follow currents and sample the ocean along tracks, filling gaps that moorings leave.</p>
-      <p><strong>Ships of opportunity</strong> built the historical record for much of the twentieth century. Their coverage is uneven and their methods changed over time, so corrections are needed before combining them with modern data.</p>
-      <p><strong>Reanalysis products</strong> combine observations with numerical models to produce gridded fields. They provide consistent coverage but inherit the biases of their underlying model, and users should report which product they used.</p>
-    </div>
-
-    <table class="data-table">
-      <thead>
-        <tr><th>Concept / Concepto</th><th>Value / Valor</th><th>Why it matters / Por qué importa</th><th>GROAN Module</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Satellites · Satélites</td><td>Near-global surface</td><td>Limited by clouds · Limitados por nubes</td><td>CMIE</td></tr>
-        <tr><td>Moored buoys · Boyas fondeadas</td><td>Fixed point, long record</td><td>Reference for change · Referencia del cambio</td><td>GRIN</td></tr>
-        <tr><td>Drifters · Boyas a la deriva</td><td>Lagrangian tracks</td><td>Fill gaps · Llenan huecos</td><td>CMIE</td></tr>
-        <tr><td>Reanalysis · Reanálisis</td><td>Gridded model fields</td><td>Inherit model bias · Heredan sesgo del modelo</td><td>GSIN</td></tr>
-      </tbody>
-    </table>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <p>La climatología marina usa un conjunto de herramientas, y cada una tiene una fortaleza característica. Los <strong>satélites</strong> ofrecen cobertura casi global de temperatura superficial, altura, color y viento, pero solo observan la superficie y las nubes limitan los sensores térmicos.</p>
-      <p>Las <strong>boyas fondeadas</strong> registran en un punto y profundidad fijos durante largos periodos, por eso son la referencia del cambio temporal. Las <strong>boyas a la deriva</strong> siguen las corrientes y muestrean el océano a lo largo de trayectorias, cubriendo huecos que dejan los fondeos.</p>
-      <p>Los <strong>barcos de oportunidad</strong> construyeron gran parte del registro histórico del siglo veinte. Su cobertura es desigual y sus métodos cambiaron, así que requieren correcciones antes de combinarse con datos modernos.</p>
-      <p>Los productos de <strong>reanálisis</strong> combinan observaciones con modelos numéricos para producir campos en malla. Dan cobertura coherente pero heredan los sesgos del modelo, y el usuario debe indicar cuál usó.</p>
-    </div>
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Application — GROAN Field Protocol &amp; Data Labeling</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li><strong>Name the tool or product for every series:</strong> Write it beside the figure.</li>
-        <li><strong>Correct historical ship data before merging:</strong> Note the method and bias correction applied.</li>
-        <li><strong>Check reanalysis against in-situ records at the site:</strong> Report the agreement.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li><strong>Indique la herramienta o producto de cada serie:</strong> Escríbalo junto a la figura.</li>
-        <li><strong>Corrija los datos históricos de barcos antes de combinar:</strong> Anote el método y la corrección de sesgo aplicada.</li>
-        <li><strong>Compare el reanálisis con registros in situ del sitio:</strong> Informe el grado de acuerdo.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01</div>
-        <div class="mcq-q">Why do satellites struggle with thermal sea surface measurements in some periods?</div>
-        <div class="mcq-q-es">¿Por qué los satélites tienen dificultades con mediciones térmicas superficiales en algunos periodos?</div>
-        <ul class="mcq-options">
-          <li>A. Because the sea is invisible from orbit</li>
-          <li class="correct">B. Because clouds block infrared observations</li>
-          <li>C. Because satellites cannot measure temperature</li>
-          <li>D. Because the ocean is always dark</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · B · RESPUESTA: B</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02</div>
-        <div class="mcq-q">What is the main strength of moored buoys?</div>
-        <div class="mcq-q-es">¿Cuál es la principal fortaleza de las boyas fondeadas?</div>
-        <ul class="mcq-options">
-          <li>A. Global coverage in a single day</li>
-          <li class="correct">B. Long, consistent records at a fixed point</li>
-          <li>C. Measuring wind only</li>
-          <li>D. No need for calibration</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · B · RESPUESTA: B</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03</div>
-        <div class="mcq-q">Why should reanalysis users report which product they used?</div>
-        <div class="mcq-q-es">¿Por qué los usuarios de reanálisis deben indicar qué producto usaron?</div>
-        <ul class="mcq-options">
-          <li>A. Because products are identical</li>
-          <li class="correct">B. Because each inherits different model biases</li>
-          <li>C. Because reanalysis contains no data</li>
-          <li>D. Because reanalysis cannot be cited</li>
-        </ul>
-        <div class="mcq-answer">ANSWER: B · B · RESPUESTA: B</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S06·L09 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" style="width:24.01%"></div>
-    </div>
-    <div class="progress-pct">24.01%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
-
+<ul>
+<li><strong>Indique la herramienta o producto de cada serie:</strong> Escríbalo junto a la figura.</li>
+<li><strong>Corrija los datos históricos de barcos antes de combinar:</strong> Anote el método y la corrección de sesgo aplicada.</li>
+<li><strong>Compare el reanálisis con registros in situ del sitio:</strong> Informe el grado de acuerdo.</li>
+</ul>
+</div></div></div></section><section class="lesson-section"><details class="reference-card"><summary>Formula &amp; reference / Fórmula y referencia</summary><div class="bilingual "><div lang="en"><p>REFERENCE</p><p>1  Ships</p><p>historical archive</p><p>2  Moored buoys</p><p>fixed, long records</p><p>3  Drifters</p><p>Lagrangian tracks</p><p>4  Satellites and reanalysis</p><p>broad coverage, model fields</p><p class="reference-note">Illustrative reference. Numerical examples are not observations from a named site.</p></div><div lang="es"><p>REFERENCIA</p><p>1 Buques</p><p>Archivo histórico</p><p>2 Boyas fondeadas</p><p>Registros prolongados en posiciones fijas</p><p>3 Boyas de deriva</p><p>Trayectorias lagrangianas</p><p>4 Satélites y reanálisis</p><p>Amplia cobertura y campos de modelos</p><p class="reference-note">Referencia ilustrativa. Los ejemplos numéricos no son observaciones de un sitio determinado.</p></div></div></details></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="B"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">Why do satellites struggle with thermal sea surface measurements in some periods?</div><div lang="es">¿Por qué los satélites tienen dificultades con mediciones térmicas superficiales en algunos periodos?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Because satellites cannot measure temperature</span><span lang="es">Porque los satélites no pueden medir la temperatura</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Because clouds block infrared observations</span><span lang="es">Porque las nubes bloquean las observaciones infrarrojas</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Because the ocean is always dark</span><span lang="es">Porque el océano es siempre oscuro</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Because the sea is invisible from orbit</span><span lang="es">Porque el mar es invisible desde la órbita</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">B</span></p><div class="bilingual "><div lang="en"><p>Because clouds block infrared observations</p></div><div lang="es"><p>Porque las nubes bloquean las observaciones infrarrojas</p></div></div></div></details></div><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">What is the main strength of moored buoys?</div><div lang="es">¿Cuál es la principal fortaleza de las boyas fondeadas?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">No need for calibration</span><span lang="es">Sin necesidad de calibración</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Global coverage in a single day</span><span lang="es">Cobertura global en un solo día</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Measuring wind only</span><span lang="es">Sólo para medir el viento</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Long, consistent records at a fixed point</span><span lang="es">Registros largos y consistentes en un punto fijo</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual "><div lang="en"><p>Long, consistent records at a fixed point</p></div><div lang="es"><p>Registros largos y consistentes en un punto fijo</p></div></div></div></details></div><div class="mcq-card" data-correct="C"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">Why should reanalysis users report which product they used?</div><div lang="es">¿Por qué los usuarios de reanálisis deben indicar qué producto usaron?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Because reanalysis cannot be cited</span><span lang="es">Porque el reanálisis no puede ser citado</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Because products are identical</span><span lang="es">Porque los productos son idénticos</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Because each inherits different model biases</span><span lang="es">Porque cada uno hereda sesgos de modelo diferentes</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Because reanalysis contains no data</span><span lang="es">Porque el reanálisis no contiene datos</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">C</span></p><div class="bilingual "><div lang="en"><p>Because each inherits different model biases</p></div><div lang="es"><p>Porque cada uno hereda sesgos de modelo diferentes</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/climate-services/wmo-climatological-normals" target="_blank" rel="noopener noreferrer">WMO: Climatological normals</a></li><li><a href="https://coralreefwatch.noaa.gov/product/5km/methodology.php" target="_blank" rel="noopener noreferrer">NOAA Coral Reef Watch: methods</a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s06-l08.html">← Previous / Anterior</a><a href="s06-l10.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 06 · Lesson / Lección 09 of / de 32</footer></main></body></html>
