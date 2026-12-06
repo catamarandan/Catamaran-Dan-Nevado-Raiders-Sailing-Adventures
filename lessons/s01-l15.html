@@ -15,279 +15,83 @@
     --sand:       #f5e9d0;
     --coral:      #e86040;
     --gold:       #f0b429;
+    --green:      #3ecf8e;
     --text-light: #e8f4f8;
     --text-dim:   #8ab8cc;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     background: #0d1a2a;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px 20px;
-    font-family: 'DM Sans', sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
   }
-
   .card {
-    width: 100%;
-    max-width: 960px;
+    width: 100%; max-width: 960px;
     background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2);
-    border-radius: 4px;
-    overflow: hidden;
+    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
     box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
   }
-
-  .header {
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    min-height: 260px;
-    border-bottom: 1px solid rgba(26,200,200,0.15);
-  }
-
-  .header-text {
-    padding: 36px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #020f1e 0%, #04294a 100%);
-  }
-
-  .breadcrumb {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--ocean-cyan);
-    text-transform: uppercase;
-    opacity: 0.8;
-  }
-
-  .lesson-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--text-light);
-    line-height: 1.15;
-    margin: 8px 0 4px;
-  }
-
-  .lesson-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--ocean-foam);
-    opacity: 0.7;
-  }
-
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-    border: 1px solid rgba(26,200,200,0.3);
-    color: var(--ocean-cyan);
-    background: rgba(26,200,200,0.06);
-  }
-
-  .tag.coral { border-color: rgba(232,96,64,0.4); color: #f08060; background: rgba(232,96,64,0.06); }
-  .tag.gold  { border-color: rgba(240,180,41,0.4); color: var(--gold); background: rgba(240,180,41,0.06); }
-
-  .header-visual { background: #020c17; position: relative; overflow: hidden; }
-  .header-visual svg { width: 100%; height: 100%; display: block; }
-
-  .body { display: grid; grid-template-columns: 1fr 1fr; }
-
-  .lecture-panel { padding: 32px 36px; border-right: 1px solid rgba(26,200,200,0.1); }
-
-  .panel-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--ocean-cyan);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .panel-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(26,200,200,0.3), transparent);
-  }
-
-  .lang-block { margin-bottom: 24px; }
-
-  .lang-flag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  .lecture-text {
-    font-size: 12.5px;
-    font-weight: 300;
-    line-height: 1.75;
-    color: rgba(232,244,248,0.82);
-  }
-
-  .lang-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(26,200,200,0.2), transparent);
-    margin: 20px 0;
-  }
-
-  .caribbean-panel { padding: 32px 36px; background: rgba(10,110,138,0.05); }
-
-  .caribbean-highlight {
-    background: linear-gradient(135deg, rgba(10,110,138,0.18), rgba(4,41,74,0.3));
-    border-left: 3px solid var(--ocean-cyan);
-    border-radius: 0 3px 3px 0;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-  }
-
-  .caribbean-highlight p {
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--ocean-foam);
-    font-weight: 300;
-  }
-
-  .region-list { list-style: none; margin-top: 10px; }
-
-  .region-list li {
-    font-size: 11.5px;
-    color: var(--text-dim);
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(26,200,200,0.07);
-    display: flex;
-    gap: 10px;
-    line-height: 1.5;
-  }
-
-  .region-list li::before {
-    content: '›';
-    color: var(--ocean-cyan);
-    font-size: 14px;
-    line-height: 1.3;
-    flex-shrink: 0;
-  }
-
-  .mcq-section {
-    grid-column: 1 / -1;
-    padding: 28px 36px 36px;
-    background: rgba(2,15,30,0.6);
-    border-top: 1px solid rgba(26,200,200,0.1);
-  }
-
-  .mcq-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 16px;
-  }
-
-  .mcq-card {
-    background: rgba(4,41,74,0.25);
-    border: 1px solid rgba(26,200,200,0.1);
-    border-radius: 3px;
-    padding: 18px;
-  }
-
-  .mcq-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    color: var(--ocean-cyan);
-    margin-bottom: 10px;
-  }
-
-  .mcq-q {
-    font-size: 12px;
-    color: var(--text-light);
-    line-height: 1.55;
-    margin-bottom: 12px;
-    font-weight: 500;
-    min-height: 50px;
-  }
-
-  .mcq-options { list-style: none; margin-bottom: 12px; }
-
-  .mcq-options li {
-    font-size: 11px;
-    color: rgba(232,244,248,0.65);
-    padding: 4px 0;
-    display: flex;
-    gap: 8px;
-    line-height: 1.4;
-  }
-
-  .opt-letter {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--text-dim);
-    flex-shrink: 0;
-  }
-
-  .mcq-answer {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    padding: 6px 10px;
-    background: rgba(26,200,200,0.1);
-    border-left: 2px solid var(--ocean-cyan);
-    color: var(--ocean-cyan);
-    letter-spacing: 0.05em;
-  }
-
-  .footer {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 36px;
-    background: rgba(2,15,30,0.8);
-    border-top: 1px solid rgba(26,200,200,0.08);
-  }
-
-  .footer-left {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(138,184,204,0.4);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  .progress-bar { width: 200px; height: 2px; background: rgba(26,200,200,0.1); border-radius: 1px; overflow: hidden; }
-  .progress-fill { width: 2.13%; height: 100%; background: var(--ocean-cyan); border-radius: 1px; }
-
-  .footer-right {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(138,184,204,0.4);
-    letter-spacing: 0.1em;
-  }
-
-  @media (max-width: 900px) {
-    body { padding: 16px 10px; }
+  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
+  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
+  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
+  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
+  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
+  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
+  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
+  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
+  .lang-block { margin-bottom: 28px; }
+  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
+  .flag-label span { font-size: 14px; }
+  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
+  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
+  .lang-block .hl { color: var(--gold); font-weight: 500; }
+  .lang-block .cr { color: var(--coral); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
+  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
+  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
+  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
+  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
+  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .app-panel .panel-label { color: var(--gold); }
+  .app-panel ul { list-style: none; padding: 0; }
+  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
+  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
+  .app-panel ul li:last-child { border-bottom: none; }
+  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
+  .app-panel .cr { color: var(--coral); font-weight: 500; }
+  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
+  .mcq-section .panel-label { margin-bottom: 24px; }
+  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
+  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
+  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
+  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
+  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
+  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
+  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
+  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
+  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
+  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
+  @media(max-width:700px){
     .header { grid-template-columns: 1fr; }
-    .body { display: block; }
-    .lecture-panel { border-right: none; border-bottom: 1px solid rgba(26,200,200,0.1); }
-    .caribbean-panel { border-top: 2px solid rgba(26,200,200,0.3); margin-top: 20px; padding-top: 24px; }
+    .header-svg { display: none; }
     .mcq-grid { grid-template-columns: 1fr; }
-    .footer { flex-direction: column; gap: 10px; align-items: flex-start; }
-    .progress-bar { width: 100%; }
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -398,292 +202,141 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
   </div>
 </nav>
 
+
 <div class="card">
 
-  <!-- ═══ HEADER ═══ -->
+  <!-- HEADER -->
   <div class="header">
     <div class="header-text">
       <div>
-        <div class="breadcrumb">Section 01 · Lesson 15 · Physical Oceanography</div>
-        <h1 class="lesson-title">Variability</h1>
-        <div class="lesson-subtitle">Variabilidad en Oceanografía Física — El Niño &amp; ENSO</div>
+        <div class="breadcrumb">Section 01 · Sección 01 · Lesson 15 · Lección 15 · Physical Oceanography · Oceanografía Física · Lesson 15 of 704</div>
+        <div class="lesson-title">Variability <span class="title-es">/ Variabilidad</span></div>
+        <div class="lesson-subtitle">Variability in Physical Oceanography — El Niño & ENSO / Variabilidad en Oceanografía Física — El Niño & ENSO</div>
       </div>
       <div class="tag-row">
-        <span class="tag">Intermediate</span>
-        <span class="tag coral">Western Caribbean</span>
-        <span class="tag gold">Bilingual EN · ES</span>
-        <span class="tag">3 MCQs</span>
+        <span class="tag tag-blue">Intermediate / Intermedio</span>
+        <span class="tag tag-gold">Western Caribbean / Caribe Occidental</span>
+        <span class="tag tag-coral">Bilingual EN · ES / Bilingüe EN · ES</span>
+        <span class="tag tag-green">3 MCQs / 3 preguntas</span>
       </div>
     </div>
-
-    <!-- SVG: Normal vs El Niño Pacific cross-section -->
-    <div class="header-visual">
-      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#041828"/>
-            <stop offset="100%" stop-color="#020c14"/>
-          </linearGradient>
-        </defs>
-
-        <rect width="380" height="260" fill="url(#bgGrad)"/>
-
-        <!-- Grid -->
-        <g stroke="rgba(26,200,200,0.05)" stroke-width="0.5">
-          <line x1="0" y1="130" x2="380" y2="130"/>
-          <line x1="190" y1="0" x2="190" y2="260"/>
-        </g>
-
-        <!-- ══ TOP HALF: NORMAL CONDITIONS ══ -->
-        <rect x="8" y="8" width="116" height="14" rx="2" fill="rgba(26,200,200,0.12)"/>
-        <text x="66" y="18" fill="rgba(26,200,200,0.85)" font-family="monospace" font-size="7.5" text-anchor="middle" letter-spacing="0.1em">NORMAL / NEUTRAL</text>
-
-        <!-- Ocean surface -->
-        <rect x="8" y="24" width="364" height="5" fill="rgba(13,48,96,0.7)"/>
-
-        <!-- Warm pool (west) -->
-        <rect x="8" y="29" width="148" height="38" fill="rgba(181,69,27,0.35)" rx="1"/>
-        <!-- Cool upwelling (east) -->
-        <rect x="240" y="29" width="132" height="20" fill="rgba(0,119,182,0.4)" rx="1"/>
-
-        <!-- Thermocline tilted deep west, shallow east -->
-        <path d="M8,67 Q80,65 156,55 Q220,47 310,38 Q340,35 372,32"
-              fill="none" stroke="rgba(144,224,239,0.7)" stroke-width="1.5" stroke-dasharray="4,2"/>
-        <text x="12" y="76" fill="rgba(144,224,239,0.65)" font-family="monospace" font-size="6.5">thermocline</text>
-
-        <!-- Trade winds arrow E→W -->
-        <line x1="340" y1="34" x2="290" y2="34" stroke="rgba(240,180,41,0.8)" stroke-width="1.4"/>
-        <polygon points="290,31 290,37 283,34" fill="rgba(240,180,41,0.8)"/>
-        <line x1="355" y1="38" x2="305" y2="38" stroke="rgba(240,180,41,0.7)" stroke-width="1.2"/>
-        <polygon points="305,35 305,41 298,38" fill="rgba(240,180,41,0.7)"/>
-        <text x="348" y="30" fill="rgba(240,180,41,0.7)" font-family="monospace" font-size="6.5" text-anchor="middle">trades</text>
-
-        <!-- Walker cell loop -->
-        <path d="M82,24 Q78,16 82,10 Q86,16 90,24" fill="none" stroke="rgba(244,162,97,0.6)" stroke-width="1" stroke-dasharray="2,1.5"/>
-        <path d="M90,11 Q180,8 300,11" fill="none" stroke="rgba(244,162,97,0.5)" stroke-width="1" stroke-dasharray="2,1.5"/>
-        <line x1="298" y1="11" x2="298" y2="24" stroke="rgba(244,162,97,0.5)" stroke-width="1" stroke-dasharray="2,1.5"/>
-
-        <!-- Labels -->
-        <text x="55" y="96" fill="rgba(244,162,97,0.75)" font-family="monospace" font-size="6.5" text-anchor="middle">WARM POOL</text>
-        <text x="295" y="55" fill="rgba(144,224,239,0.7)" font-family="monospace" font-size="6.5" text-anchor="middle">UPWELLING</text>
-        <text x="14" y="27" fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6">W. Pacific</text>
-        <text x="330" y="27" fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6">E. Pacific</text>
-
-        <!-- Divider -->
-        <line x1="0" y1="112" x2="380" y2="112" stroke="rgba(26,200,200,0.3)" stroke-width="0.6" stroke-dasharray="6,3"/>
-
-        <!-- ══ BOTTOM HALF: EL NIÑO ══ -->
-        <rect x="8" y="118" width="80" height="14" rx="2" fill="rgba(244,162,97,0.18)"/>
-        <text x="48" y="128" fill="rgba(244,162,97,0.9)" font-family="monospace" font-size="7.5" text-anchor="middle" letter-spacing="0.1em">EL NIÑO</text>
-
-        <!-- Ocean surface -->
-        <rect x="8" y="134" width="364" height="5" fill="rgba(13,48,96,0.7)"/>
-
-        <!-- Warm pool spread east -->
-        <rect x="8" y="139" width="264" height="28" fill="rgba(181,69,27,0.38)" rx="1"/>
-
-        <!-- Thermocline flattened -->
-        <path d="M8,167 Q100,166 200,165 Q290,164 372,163"
-              fill="none" stroke="rgba(144,224,239,0.7)" stroke-width="1.5" stroke-dasharray="4,2"/>
-
-        <!-- Weak/reversed winds -->
-        <line x1="110" y1="144" x2="145" y2="144" stroke="rgba(240,180,41,0.6)" stroke-width="1.1" stroke-dasharray="3,2"/>
-        <polygon points="145,141 145,147 152,144" fill="rgba(240,180,41,0.6)"/>
-        <text x="95" y="141" fill="rgba(240,180,41,0.6)" font-family="monospace" font-size="6">weak winds</text>
-
-        <!-- Convection shifts east -->
-        <path d="M230,134 Q226,124 230,118 Q234,124 238,134" fill="none" stroke="rgba(244,162,97,0.7)" stroke-width="1" stroke-dasharray="2,1.5"/>
-        <text x="230" y="116" fill="rgba(244,162,97,0.7)" font-family="monospace" font-size="6.5" text-anchor="middle">convection →</text>
-
-        <!-- SST anomaly label -->
-        <text x="160" y="157" fill="rgba(244,162,97,0.85)" font-family="monospace" font-size="8" text-anchor="middle">SST  +2–5 °C</text>
-
-        <!-- Warm anomaly east -->
-        <text x="318" y="155" fill="rgba(244,162,97,0.7)" font-family="monospace" font-size="6.5" text-anchor="middle">WARM</text>
-        <text x="318" y="164" fill="rgba(244,162,97,0.7)" font-family="monospace" font-size="6.5" text-anchor="middle">ANOMALY</text>
-
-        <!-- ONI label -->
-        <rect x="8" y="180" width="364" height="22" rx="2" fill="rgba(26,200,200,0.07)" stroke="rgba(26,200,200,0.2)" stroke-width="0.6"/>
-        <text x="190" y="190" fill="rgba(26,200,200,0.75)" font-family="monospace" font-size="7" text-anchor="middle" letter-spacing="0.1em">ONI ≥ +0.5°C × 5 seasons = El Niño declared</text>
-        <text x="190" y="199" fill="rgba(138,184,204,0.55)" font-family="monospace" font-size="6.5" text-anchor="middle">Niño 3.4 region  ·  2–7 yr cycle  ·  Bjerknes feedback</text>
-
-        <!-- Caribbean effect box -->
-        <rect x="8" y="210" width="174" height="38" rx="2" fill="rgba(232,96,64,0.08)" stroke="rgba(232,96,64,0.2)" stroke-width="0.6"/>
-        <text x="95" y="222" fill="rgba(232,96,64,0.75)" font-family="monospace" font-size="7" text-anchor="middle">El Niño → Caribbean</text>
-        <text x="95" y="232" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">↑ wind shear → fewer hurricanes</text>
-        <text x="95" y="241" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">drought risk · warmer SST</text>
-
-        <rect x="198" y="210" width="174" height="38" rx="2" fill="rgba(26,200,200,0.08)" stroke="rgba(26,200,200,0.2)" stroke-width="0.6"/>
-        <text x="285" y="222" fill="rgba(26,200,200,0.75)" font-family="monospace" font-size="7" text-anchor="middle">La Niña → Caribbean</text>
-        <text x="285" y="232" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">↓ wind shear → more hurricanes</text>
-        <text x="285" y="241" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">wetter · enhanced MAR risk</text>
-
-        <!-- TITLE BADGE -->
-        <rect x="8" y="0" width="195" height="0" fill="rgba(2,15,30,0.7)"/>
-
-        <!-- Decorative corners -->
-        <g stroke="rgba(26,200,200,0.3)" stroke-width="1" fill="none">
-          <path d="M0,0 L12,0 L12,6"/>
-          <path d="M380,0 L368,0 L368,6"/>
-          <path d="M0,260 L12,260 L12,254"/>
-          <path d="M380,260 L368,260 L368,254"/>
-        </g>
-      </svg>
+    <div class="header-svg">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
+<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
+<rect width="340" height="220" fill="url(#colG)"/>
+<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">SST ANOMALY</text>
+<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
+<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
+<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">A = T − T̄</text>
+<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">T  observed sea surface temperature (°C)</text>
+<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">T̄  climatological mean for the same month (°C)</text>
+<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">T = 29.5 °C, T̄ = 28.0 °C  →  A = +1.5 °C</text>
+</svg>
     </div>
   </div><!-- /header -->
 
-  <!-- ═══ BODY ═══ -->
-  <div class="body">
-
-    <!-- ── LECTURE TEXT ── -->
-    <div class="lecture-panel">
-      <div class="panel-label">Lecture Text</div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇺🇸 English</div>
-        <p class="lecture-text">
-          The El Niño–Southern Oscillation (ENSO) is the single most powerful year-to-year climate signal on Earth, arising from a coupled feedback between the tropical Pacific Ocean and the overlying atmosphere. It oscillates irregularly between three states — El Niño (warm phase), La Niña (cool phase), and neutral — on a timescale of roughly 2–7 years, and its impacts ripple across the entire globe through atmospheric teleconnections.
-          <br><br>
-          Under neutral conditions, the Walker Circulation dominates: easterly trade winds push warm surface water westward across the Pacific, piling it into a deep warm pool in the western Pacific while exposing the cold thermocline near South America through coastal upwelling. During El Niño, this breaks down through the Bjerknes feedback: trade winds weaken; the warm pool sloshes eastward; the thermocline flattens; eastern Pacific SSTs rise 2–5°C above normal. El Niño is officially declared when the Oceanic Niño Index (ONI) — a 3-month running average SST anomaly in the Niño 3.4 region — exceeds +0.5°C for five consecutive overlapping seasons.
-          <br><br>
-          La Niña is the opposite phase: intensified trade winds, a deeper western warm pool, steeper thermocline tilt, and below-average eastern Pacific SSTs. La Niña enhances Atlantic hurricane activity by reducing upper-level wind shear over the Caribbean and Gulf of Mexico. The atmospheric component of ENSO is tracked by the Southern Oscillation Index (SOI) — the sea-level pressure difference between Tahiti and Darwin, Australia. Negative SOI signals El Niño; positive SOI signals La Niña.
-        </p>
-      </div>
-
-      <div class="lang-divider"></div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇲🇽 Español</div>
-        <p class="lecture-text">
-          El El Niño–Oscilación del Sur (ENOS) es la señal climática interanual más poderosa de la Tierra, surgiendo de una retroalimentación acoplada entre el Océano Pacífico tropical y la atmósfera suprayacente. Oscila irregularmente entre tres estados — El Niño (fase cálida), La Niña (fase fría) y neutro — en un intervalo de 2–7 años, y sus impactos se propagan por todo el globo a través de teleconexiones atmosféricas.
-          <br><br>
-          En condiciones neutras, la Circulación de Walker domina: los vientos alisios del este empujan el agua cálida hacia el oeste, acumulándola en una piscina cálida profunda en el Pacífico occidental mientras exponen la termoclina fría cerca de América del Sur. Durante El Niño, esto colapsa mediante la retroalimentación de Bjerknes: los vientos alisios se debilitan; la piscina cálida se desplaza hacia el este; la termoclina se aplana; las TSM del Pacífico oriental suben 2–5°C. El Niño se declara oficialmente cuando el ONI supera +0.5°C durante cinco temporadas consecutivas en la región Niño 3.4.
-          <br><br>
-          La Niña es la fase opuesta: vientos alisios intensificados, piscina cálida más profunda en el oeste, termoclina más inclinada y TSM del Pacífico oriental por debajo del promedio. La Niña potencia la actividad de huracanes en el Atlántico al reducir la cizalladura del viento en niveles altos sobre el Caribe y el Golfo de México. El componente atmosférico del ENOS se rastrea mediante el Índice de Oscilación del Sur (IOS) — la diferencia de presión al nivel del mar entre Tahití y Darwin, Australia.
-        </p>
-      </div>
+  <!-- LECTURE PANEL -->
+  <div class="panel">
+    <div class="panel-label">▸ Lecture — Physical Oceanography: Variability / Lectura — Oceanografía Física: Variabilidad</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <p>The El Niño–Southern Oscillation (ENSO) is the single most powerful year-to-year climate signal on Earth, arising from a coupled feedback between the tropical Pacific Ocean and the overlying atmosphere. It oscillates irregularly between three states — El Niño (warm phase), La Niña (cool phase), and neutral — on a timescale of roughly 2–7 years, and its impacts ripple across the entire globe through atmospheric teleconnections. Under neutral conditions, the Walker Circulation dominates: easterly trade winds push warm surface water westward across the Pacific, piling it into a deep warm pool in the western Pacific while exposing the cold thermocline near South America through coastal upwelling. During El Niño, this breaks down through the Bjerknes feedback: trade winds weaken; the warm pool sloshes eastward; the thermocline flattens; eastern Pacific SSTs rise 2–5°C above normal. El Niño is officially declared when the Oceanic Niño Index (ONI) — a 3-month running average SST anomaly in the Niño 3.4 region — exceeds +0.5°C for five consecutive overlapping seasons. La Niña is the opposite phase: intensified trade winds, a deeper western warm pool, steeper thermocline tilt, and below-average eastern Pacific SSTs. La Niña enhances Atlantic hurricane activity by reducing upper-level wind shear over the Caribbean and Gulf of Mexico. The atmospheric component of ENSO is tracked by the Southern Oscillation Index (SOI) — the sea-level pressure difference between Tahiti and Darwin, Australia. Negative SOI signals El Niño; positive SOI signals La Niña.</p>
     </div>
 
-    <!-- ── WESTERN CARIBBEAN APPLICATION ── -->
-    <div class="caribbean-panel">
-      <div class="panel-label">Western Caribbean Application · Aplicación en el Caribe Occidental</div>
 
-      <!-- ENGLISH -->
-      <div class="lang-flag" style="margin-bottom:10px;">🇺🇸 English</div>
-      <div class="caribbean-highlight">
-        <p>
-          Of all the physical oceanography concepts in this section, ENSO has the most direct, observable impact on the Rim Run™ route — controlling Atlantic hurricane season intensity, Caribbean rainfall, coral bleaching risk, and marine productivity across the entire MAR corridor.
-        </p>
-      </div>
-      <ul class="region-list" style="margin-bottom:20px;">
-        <li>During <strong>El Niño years</strong>, anomalously strong upper-tropospheric westerlies increase wind shear over the Caribbean, suppressing Atlantic hurricane formation. The 1997–98 Super El Niño produced one of the quietest Atlantic seasons on record. For sailors this means calmer passages — but also drought risk across Central America, Mexico, and Caribbean islands, affecting provisioning and freshwater availability in Rim Run™ communities.</li>
-        <li>During <strong>La Niña years</strong>, reduced wind shear and enhanced Atlantic warm SSTs create optimal conditions for hurricane development. The 2020–2021–2022 triple-dip La Niña coincided with three consecutive record Atlantic seasons; Eta and Iota (2020) struck Honduras as back-to-back Category 4 storms within two weeks — making La Niña awareness mission-critical for MAR corridor route planning.</li>
-        <li><strong>Caribbean SST patterns</strong> are independently affected: during El Niño the Caribbean runs slightly warmer than average, increasing coral bleaching risk on the Mesoamerican Reef even while suppressing hurricanes — a compounding stress pattern for reef managers.</li>
-        <li>The <strong>NOAA Climate Prediction Center (CPC)</strong> ENSO forecast (updated monthly) and the Atlantic hurricane season outlook (issued May and August) both explicitly reference the prevailing ENSO state as the primary seasonal predictor — the Rim Run™ crew monitors these before committing to passage windows.</li>
-        <li><strong>Practical monitoring tools</strong>: the ONI index, the SOI, and the CPC's ENSO probability forecast at 1–3 month lead time provide the crew with the physical oceanographic context needed to assess whether a given passage season is likely to be active or suppressed for Atlantic storms.</li>
-      </ul>
+    <hr class="divider">
 
-      <div class="lang-divider"></div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <p>El El Niño–Oscilación del Sur (ENOS) es la señal climática interanual más poderosa de la Tierra, surgiendo de una retroalimentación acoplada entre el Océano Pacífico tropical y la atmósfera suprayacente. Oscila irregularmente entre tres estados — El Niño (fase cálida), La Niña (fase fría) y neutro — en un intervalo de 2–7 años, y sus impactos se propagan por todo el globo a través de teleconexiones atmosféricas. En condiciones neutras, la Circulación de Walker domina: los vientos alisios del este empujan el agua cálida hacia el oeste, acumulándola en una piscina cálida profunda en el Pacífico occidental mientras exponen la termoclina fría cerca de América del Sur. Durante El Niño, esto colapsa mediante la retroalimentación de Bjerknes: los vientos alisios se debilitan; la piscina cálida se desplaza hacia el este; la termoclina se aplana; las TSM del Pacífico oriental suben 2–5°C. El Niño se declara oficialmente cuando el ONI supera +0.5°C durante cinco temporadas consecutivas en la región Niño 3.4. La Niña es la fase opuesta: vientos alisios intensificados, piscina cálida más profunda en el oeste, termoclina más inclinada y TSM del Pacífico oriental por debajo del promedio. La Niña potencia la actividad de huracanes en el Atlántico al reducir la cizalladura del viento en niveles altos sobre el Caribe y el Golfo de México. El componente atmosférico del ENOS se rastrea mediante el Índice de Oscilación del Sur (IOS) — la diferencia de presión al nivel del mar entre Tahití y Darwin, Australia.</p>
+    </div>
+  </div><!-- /lecture panel -->
 
-      <!-- SPANISH -->
-      <div class="lang-flag" style="margin: 12px 0 10px;">🇲🇽 Español</div>
-      <div class="caribbean-highlight">
-        <p>
-          De todos los conceptos de oceanografía física de esta sección, el ENOS tiene el impacto más directo y observable en la ruta Rim Run™ — controlando la intensidad de la temporada de huracanes del Atlántico, las lluvias en el Caribe, el riesgo de blanqueamiento de coral y la productividad marina en todo el corredor del SAM.
-        </p>
-      </div>
-      <ul class="region-list">
-        <li>Durante los <strong>años de El Niño</strong>, los vientos del oeste en la tropoposfera superior anormalmente fuertes aumentan la cizalladura sobre el Caribe, suprimiendo la formación de huracanes en el Atlántico. El Super El Niño de 1997–98 produjo una de las temporadas más tranquilas registradas. Para los navegantes significa condiciones más calmadas, pero también riesgo de sequía en América Central y las islas del Caribe.</li>
-        <li>Durante los <strong>años de La Niña</strong>, la cizalladura reducida y las TSM cálidas del Atlántico crean condiciones óptimas para el desarrollo de huracanes. La triple La Niña 2020–2021–2022 coincidió con tres temporadas récord consecutivas; Eta e Iota (2020) golpearon Honduras como tormentas de Categoría 4 consecutivas en dos semanas.</li>
-        <li>Las <strong>TSM del Caribe</strong> se ven afectadas independientemente: durante El Niño el Caribe tiende a ser más cálido, aumentando el riesgo de blanqueamiento en el SAM incluso mientras suprime los huracanes — un patrón de estrés compuesto para los gestores arrecifales.</li>
-        <li>El pronóstico ENOS del <strong>Centro de Predicción Climática (CPC) de NOAA</strong> y el pronóstico de la temporada de huracanes del Atlántico (emitido en mayo y agosto) referencian explícitamente el estado del ENOS como el predictor estacional principal que monitorea la tripulación del Rim Run™.</li>
-        <li>Las <strong>herramientas de monitoreo práctico</strong> incluyen el índice ONI, el IOS y el pronóstico de probabilidad ENOS del CPC a 1–3 meses de antelación — proporcionando el contexto oceanográfico físico necesario para evaluar si una temporada de pasaje será activa o suprimida para tormentas atlánticas.</li>
+  <!-- APPLICATION PANEL -->
+  <div class="app-panel">
+    <div class="panel-label">▸ Application — Field Protocol / Aplicación — Protocolo de campo</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <ul>
+        <li>Of all the physical oceanography concepts in this section, ENSO has the most direct, observable impact on the Rim Run™ route — controlling Atlantic hurricane season intensity, Caribbean rainfall, coral bleaching risk, and marine productivity across the entire MAR corridor.</li>
+        <li>During El Niño years, anomalously strong upper-tropospheric westerlies increase wind shear over the Caribbean, suppressing Atlantic hurricane formation. The 1997–98 Super El Niño produced one of the quietest Atlantic seasons on record. For sailors this means calmer passages — but also drought risk across Central America, Mexico, and Caribbean islands, affecting provisioning and freshwater availability in Rim Run™ communities.</li>
+        <li>During La Niña years, reduced wind shear and enhanced Atlantic warm SSTs create optimal conditions for hurricane development. The 2020–2021–2022 triple-dip La Niña coincided with three consecutive record Atlantic seasons; Eta and Iota (2020) struck Honduras as back-to-back Category 4 storms within two weeks — making La Niña awareness mission-critical for MAR corridor route planning.</li>
+        <li>Caribbean SST patterns are independently affected: during El Niño the Caribbean runs slightly warmer than average, increasing coral bleaching risk on the Mesoamerican Reef even while suppressing hurricanes — a compounding stress pattern for reef managers.</li>
+        <li>The NOAA Climate Prediction Center (CPC) ENSO forecast (updated monthly) and the Atlantic hurricane season outlook (issued May and August) both explicitly reference the prevailing ENSO state as the primary seasonal predictor — the Rim Run™ crew monitors these before committing to passage windows.</li>
+        <li>Practical monitoring tools: the ONI index, the SOI, and the CPC's ENSO probability forecast at 1–3 month lead time provide the crew with the physical oceanographic context needed to assess whether a given passage season is likely to be active or suppressed for Atlantic storms.</li>
       </ul>
     </div>
 
-    <!-- ── MCQ SECTION ── -->
-    <div class="mcq-section">
-      <div class="panel-label">Assessment — Multiple Choice Questions</div>
+    <hr class="divider">
 
-      <div class="mcq-grid">
-
-        <!-- Q1 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  01 / 03</div>
-          <div class="mcq-q">🇺🇸 During El Niño, Atlantic hurricane activity typically changes in which way, and what physical mechanism drives this?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Increases dramatically — warmer Caribbean SSTs fuel more storms</li>
-            <li><span class="opt-letter">B.</span> Decreases — increased upper-level wind shear over the Caribbean disrupts storm organization</li>
-            <li><span class="opt-letter">C.</span> Increases — trade wind weakening creates more favorable development conditions</li>
-            <li><span class="opt-letter">D.</span> Is unaffected — ENSO only influences Pacific weather patterns</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: B — El Niño's anomalous upper-tropospheric westerlies increase wind shear over the Atlantic development region, tearing apart the organized convection that hurricanes require.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 Durante El Niño, la actividad de huracanes en el Atlántico cambia de qué manera, y qué mecanismo físico lo impulsa?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Aumenta drásticamente — las TSM más cálidas del Caribe alimentan más tormentas</li>
-            <li><span class="opt-letter">B.</span> Disminuye — el aumento de la cizalladura del viento en niveles altos sobre el Caribe interrumpe la organización de las tormentas</li>
-            <li><span class="opt-letter">C.</span> Aumenta — el debilitamiento de los vientos alisios crea condiciones de desarrollo más favorables</li>
-            <li><span class="opt-letter">D.</span> No se ve afectada — el ENOS solo influye en los patrones climáticos del Pacífico</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: B — Los vientos del oeste anómalos en la tropoposfera superior de El Niño aumentan la cizalladura sobre la región de desarrollo del Atlántico, destruyendo la convección organizada que los huracanes requieren.</div>
-        </div>
-
-        <!-- Q2 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  02 / 03</div>
-          <div class="mcq-q">🇺🇸 The Oceanic Niño Index (ONI) officially declares El Niño when which threshold is met?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> A single month of SST anomaly above +0.5°C in the Niño 3.4 region</li>
-            <li><span class="opt-letter">B.</span> Trade wind reversal lasting more than 30 days across the equatorial Pacific</li>
-            <li><span class="opt-letter">C.</span> A 3-month running average SST anomaly ≥ +0.5°C in Niño 3.4 for five consecutive overlapping seasons</li>
-            <li><span class="opt-letter">D.</span> Sea surface temperatures exceeding 30°C anywhere in the eastern Pacific</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: C — The five-season persistence requirement filters out short-lived warm anomalies, ensuring only a sustained ENSO warm event triggers the official El Niño declaration.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 El Índice Oceánico de El Niño (ONI) declara oficialmente El Niño cuando se cumple qué umbral?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Un solo mes de anomalía de TSM por encima de +0.5°C en la región Niño 3.4</li>
-            <li><span class="opt-letter">B.</span> Inversión de los vientos alisios que dura más de 30 días en el Pacífico ecuatorial</li>
-            <li><span class="opt-letter">C.</span> Un promedio móvil de 3 meses de anomalía de TSM ≥ +0.5°C en Niño 3.4 durante cinco temporadas superpuestas consecutivas</li>
-            <li><span class="opt-letter">D.</span> Temperaturas superficiales del mar que superan los 30°C en cualquier punto del Pacífico oriental</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: C — El requisito de persistencia de cinco temporadas filtra las anomalías cálidas de corta duración, asegurando que solo un evento cálido ENOS sostenido desencadene la declaración oficial de El Niño.</div>
-        </div>
-
-        <!-- Q3 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  03 / 03</div>
-          <div class="mcq-q">🇺🇸 The Bjerknes feedback explains why ENSO events are self-reinforcing. Which sequence correctly describes this feedback during El Niño?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Warmer SSTs → stronger trade winds → deeper thermocline in east → more upwelling</li>
-            <li><span class="opt-letter">B.</span> Weaker trade winds → warm pool spreads east → thermocline flattens → eastern SSTs rise → trades weaken further</li>
-            <li><span class="opt-letter">C.</span> Stronger trades → warm pool deepens west → thermocline steepens → eastern SSTs cool → trades strengthen</li>
-            <li><span class="opt-letter">D.</span> Cold upwelling → weakened convection → reduced rainfall → drought → trade wind reversal</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: B — The Bjerknes feedback is a positive (self-amplifying) loop: weaker trades allow warm water to spread east, which warms the eastern Pacific, which further weakens the trades, and so on.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 La retroalimentación de Bjerknes explica por qué los eventos ENOS se autorrrefuerzan. ¿Qué secuencia describe correctamente esta retroalimentación durante El Niño?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> TSM más cálidas → vientos alisios más fuertes → termoclina más profunda en el este → más surgencia</li>
-            <li><span class="opt-letter">B.</span> Vientos alisios más débiles → piscina cálida se extiende al este → termoclina se aplana → TSM del este suben → alisios se debilitan más</li>
-            <li><span class="opt-letter">C.</span> Alisios más fuertes → piscina cálida más profunda en el oeste → termoclina más inclinada → TSM del este se enfrían → alisios se fortalecen</li>
-            <li><span class="opt-letter">D.</span> Surgencia fría → convección debilitada → lluvias reducidas → sequía → inversión de los vientos alisios</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: B — La retroalimentación de Bjerknes es un bucle positivo (autoamplificante): los alisios más débiles permiten que el agua cálida se extienda hacia el este, lo que calienta el Pacífico oriental, lo que debilita aún más los alisios, y así sucesivamente.</div>
-        </div>
-
-      </div><!-- /mcq-grid -->
-    </div><!-- /mcq-section -->
-
-    <!-- ── FOOTER ── -->
-    <div class="footer">
-      <div class="footer-left">Mesoamerican Reef Curriculum · Section 01 · Lesson 15 of 704</div>
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-      <div class="footer-right">S01 · L15 · EN/ES · MCQ ×3</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <ul>
+        <li>De todos los conceptos de oceanografía física de esta sección, el ENOS tiene el impacto más directo y observable en la ruta Rim Run™ — controlando la intensidad de la temporada de huracanes del Atlántico, las lluvias en el Caribe, el riesgo de blanqueamiento de coral y la productividad marina en todo el corredor del SAM.</li>
+        <li>Durante los años de El Niño, los vientos del oeste en la tropoposfera superior anormalmente fuertes aumentan la cizalladura sobre el Caribe, suprimiendo la formación de huracanes en el Atlántico. El Super El Niño de 1997–98 produjo una de las temporadas más tranquilas registradas. Para los navegantes significa condiciones más calmadas, pero también riesgo de sequía en América Central y las islas del Caribe.</li>
+        <li>Durante los años de La Niña, la cizalladura reducida y las TSM cálidas del Atlántico crean condiciones óptimas para el desarrollo de huracanes. La triple La Niña 2020–2021–2022 coincidió con tres temporadas récord consecutivas; Eta e Iota (2020) golpearon Honduras como tormentas de Categoría 4 consecutivas en dos semanas.</li>
+        <li>Las TSM del Caribe se ven afectadas independientemente: durante El Niño el Caribe tiende a ser más cálido, aumentando el riesgo de blanqueamiento en el SAM incluso mientras suprime los huracanes — un patrón de estrés compuesto para los gestores arrecifales.</li>
+        <li>El pronóstico ENOS del Centro de Predicción Climática (CPC) de NOAA y el pronóstico de la temporada de huracanes del Atlántico (emitido en mayo y agosto) referencian explícitamente el estado del ENOS como el predictor estacional principal que monitorea la tripulación del Rim Run™.</li>
+        <li>Las herramientas de monitoreo práctico incluyen el índice ONI, el IOS y el pronóstico de probabilidad ENOS del CPC a 1–3 meses de antelación — proporcionando el contexto oceanográfico físico necesario para evaluar si una temporada de pasaje será activa o suprimida para tormentas atlánticas.</li>
+      </ul>
     </div>
+  </div><!-- /app panel -->
 
-  </div><!-- /body -->
+  <!-- MCQ SECTION -->
+  <div class="mcq-section">
+    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
+    <div class="mcq-grid">
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
+        <div class="mcq-q">During El Niño, Atlantic hurricane activity typically changes in which way, and what physical mechanism drives this?</div>
+        <div class="mcq-q-es">Durante El Niño, la actividad de huracanes en el Atlántico cambia de qué manera, y qué mecanismo físico lo impulsa?</div>
+        <ul class="mcq-options">
+          <li>A. Increases dramatically — warmer Caribbean SSTs fuel more storms / Aumenta drásticamente — las TSM más cálidas del Caribe alimentan más tormentas</li>
+          <li>B. Increases — trade wind weakening creates more favorable development conditions / Aumenta — el debilitamiento de los vientos alisios crea condiciones de desarrollo más favorables</li>
+          <li>C. Is unaffected — ENSO only influences Pacific weather patterns / No se ve afectada — el ENOS solo influye en los patrones climáticos del Pacífico</li>
+          <li class="correct">D. Decreases — increased upper-level wind shear over the Caribbean disrupts storm organization / Disminuye — el aumento de la cizalladura del viento en niveles altos sobre el Caribe interrumpe la organización de las tormentas</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: D</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
+        <div class="mcq-q">The Oceanic Niño Index (ONI) officially declares El Niño when which threshold is met?</div>
+        <div class="mcq-q-es">El Índice Oceánico de El Niño (ONI) declara oficialmente El Niño cuando se cumple qué umbral?</div>
+        <ul class="mcq-options">
+          <li class="correct">A. A 3-month running average SST anomaly ≥ +0.5°C in Niño 3.4 for five consecutive overlapping seasons / Un promedio móvil de 3 meses de anomalía de TSM ≥ +0.5°C en Niño 3.4 durante cinco temporadas superpuestas consecutivas</li>
+          <li>B. A single month of SST anomaly above +0.5°C in the Niño 3.4 region / Un solo mes de anomalía de TSM por encima de +0.5°C en la región Niño 3.4</li>
+          <li>C. Trade wind reversal lasting more than 30 days across the equatorial Pacific / Inversión de los vientos alisios que dura más de 30 días en el Pacífico ecuatorial</li>
+          <li>D. Sea surface temperatures exceeding 30°C anywhere in the eastern Pacific / Temperaturas superficiales del mar que superan los 30°C en cualquier punto del Pacífico oriental</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: A</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
+        <div class="mcq-q">The Bjerknes feedback explains why ENSO events are self-reinforcing. Which sequence correctly describes this feedback during El Niño?</div>
+        <div class="mcq-q-es">La retroalimentación de Bjerknes explica por qué los eventos ENOS se autorrrefuerzan. ¿Qué secuencia describe correctamente esta retroalimentación durante El Niño?</div>
+        <ul class="mcq-options">
+          <li>A. Warmer SSTs → stronger trade winds → deeper thermocline in east → more upwelling / TSM más cálidas → vientos alisios más fuertes → termoclina más profunda en el este → más surgencia</li>
+          <li class="correct">B. Weaker trade winds → warm pool spreads east → thermocline flattens → eastern SSTs rise → trades weaken further / Vientos alisios más débiles → piscina cálida se extiende al este → termoclina se aplana → TSM del este suben → alisios se debilitan más</li>
+          <li>C. Stronger trades → warm pool deepens west → thermocline steepens → eastern SSTs cool → trades strengthen / Alisios más fuertes → piscina cálida más profunda en el oeste → termoclina más inclinada → TSM del este se enfrían → alisios se fortalecen</li>
+          <li>D. Cold upwelling → weakened convection → reduced rainfall → drought → trade wind reversal / Surgencia fría → convección debilitada → lluvias reducidas → sequía → inversión de los vientos alisios</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: B</div>
+      </div>
+
+    </div>
+  </div><!-- /mcq -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="progress-label">S01·L15 of 704</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:2.13%"></div>
+    </div>
+    <div class="progress-pct">2.13%</div>
+  </div>
 
 </div><!-- /card -->
 <script id="std-nav-js">
@@ -739,3 +392,4 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
 </script>
 </body>
 </html>
+

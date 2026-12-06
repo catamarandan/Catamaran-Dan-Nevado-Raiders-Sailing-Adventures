@@ -15,279 +15,83 @@
     --sand:       #f5e9d0;
     --coral:      #e86040;
     --gold:       #f0b429;
+    --green:      #3ecf8e;
     --text-light: #e8f4f8;
     --text-dim:   #8ab8cc;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     background: #0d1a2a;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px 20px;
-    font-family: 'DM Sans', sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
   }
-
   .card {
-    width: 100%;
-    max-width: 960px;
+    width: 100%; max-width: 960px;
     background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2);
-    border-radius: 4px;
-    overflow: hidden;
+    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
     box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
   }
-
-  .header {
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    min-height: 260px;
-    border-bottom: 1px solid rgba(26,200,200,0.15);
-  }
-
-  .header-text {
-    padding: 36px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #020f1e 0%, #04294a 100%);
-  }
-
-  .breadcrumb {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--ocean-cyan);
-    text-transform: uppercase;
-    opacity: 0.8;
-  }
-
-  .lesson-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--text-light);
-    line-height: 1.15;
-    margin: 8px 0 4px;
-  }
-
-  .lesson-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--ocean-foam);
-    opacity: 0.7;
-  }
-
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-    border: 1px solid rgba(26,200,200,0.3);
-    color: var(--ocean-cyan);
-    background: rgba(26,200,200,0.06);
-  }
-
-  .tag.coral { border-color: rgba(232,96,64,0.4); color: #f08060; background: rgba(232,96,64,0.06); }
-  .tag.gold  { border-color: rgba(240,180,41,0.4); color: var(--gold); background: rgba(240,180,41,0.06); }
-
-  .header-visual { background: #020c17; position: relative; overflow: hidden; }
-  .header-visual svg { width: 100%; height: 100%; display: block; }
-
-  .body { display: grid; grid-template-columns: 1fr 1fr; }
-
-  .lecture-panel { padding: 32px 36px; border-right: 1px solid rgba(26,200,200,0.1); }
-
-  .panel-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--ocean-cyan);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .panel-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(26,200,200,0.3), transparent);
-  }
-
-  .lang-block { margin-bottom: 24px; }
-
-  .lang-flag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  .lecture-text {
-    font-size: 12.5px;
-    font-weight: 300;
-    line-height: 1.75;
-    color: rgba(232,244,248,0.82);
-  }
-
-  .lang-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(26,200,200,0.2), transparent);
-    margin: 20px 0;
-  }
-
-  .caribbean-panel { padding: 32px 36px; background: rgba(10,110,138,0.05); }
-
-  .caribbean-highlight {
-    background: linear-gradient(135deg, rgba(10,110,138,0.18), rgba(4,41,74,0.3));
-    border-left: 3px solid var(--ocean-cyan);
-    border-radius: 0 3px 3px 0;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-  }
-
-  .caribbean-highlight p {
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--ocean-foam);
-    font-weight: 300;
-  }
-
-  .region-list { list-style: none; margin-top: 10px; }
-
-  .region-list li {
-    font-size: 11.5px;
-    color: var(--text-dim);
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(26,200,200,0.07);
-    display: flex;
-    gap: 10px;
-    line-height: 1.5;
-  }
-
-  .region-list li::before {
-    content: '›';
-    color: var(--ocean-cyan);
-    font-size: 14px;
-    line-height: 1.3;
-    flex-shrink: 0;
-  }
-
-  .mcq-section {
-    grid-column: 1 / -1;
-    padding: 28px 36px 36px;
-    background: rgba(2,15,30,0.6);
-    border-top: 1px solid rgba(26,200,200,0.1);
-  }
-
-  .mcq-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 16px;
-  }
-
-  .mcq-card {
-    background: rgba(4,41,74,0.25);
-    border: 1px solid rgba(26,200,200,0.1);
-    border-radius: 3px;
-    padding: 18px;
-  }
-
-  .mcq-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    color: var(--ocean-cyan);
-    margin-bottom: 10px;
-  }
-
-  .mcq-q {
-    font-size: 12px;
-    color: var(--text-light);
-    line-height: 1.55;
-    margin-bottom: 12px;
-    font-weight: 500;
-    min-height: 50px;
-  }
-
-  .mcq-options { list-style: none; margin-bottom: 12px; }
-
-  .mcq-options li {
-    font-size: 11px;
-    color: rgba(232,244,248,0.65);
-    padding: 4px 0;
-    display: flex;
-    gap: 8px;
-    line-height: 1.4;
-  }
-
-  .opt-letter {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--text-dim);
-    flex-shrink: 0;
-  }
-
-  .mcq-answer {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    padding: 6px 10px;
-    background: rgba(26,200,200,0.1);
-    border-left: 2px solid var(--ocean-cyan);
-    color: var(--ocean-cyan);
-    letter-spacing: 0.05em;
-  }
-
-  .footer {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 36px;
-    background: rgba(2,15,30,0.8);
-    border-top: 1px solid rgba(26,200,200,0.08);
-  }
-
-  .footer-left {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(138,184,204,0.4);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  .progress-bar { width: 200px; height: 2px; background: rgba(26,200,200,0.1); border-radius: 1px; overflow: hidden; }
-  .progress-fill { width: 1.99%; height: 100%; background: var(--ocean-cyan); border-radius: 1px; }
-
-  .footer-right {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(138,184,204,0.4);
-    letter-spacing: 0.1em;
-  }
-
-  @media (max-width: 900px) {
-    body { padding: 16px 10px; }
+  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
+  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
+  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
+  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
+  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
+  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
+  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
+  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
+  .lang-block { margin-bottom: 28px; }
+  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
+  .flag-label span { font-size: 14px; }
+  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
+  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
+  .lang-block .hl { color: var(--gold); font-weight: 500; }
+  .lang-block .cr { color: var(--coral); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
+  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
+  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
+  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
+  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
+  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .app-panel .panel-label { color: var(--gold); }
+  .app-panel ul { list-style: none; padding: 0; }
+  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
+  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
+  .app-panel ul li:last-child { border-bottom: none; }
+  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
+  .app-panel .cr { color: var(--coral); font-weight: 500; }
+  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
+  .mcq-section .panel-label { margin-bottom: 24px; }
+  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
+  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
+  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
+  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
+  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
+  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
+  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
+  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
+  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
+  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
+  @media(max-width:700px){
     .header { grid-template-columns: 1fr; }
-    .body { display: block; }
-    .lecture-panel { border-right: none; border-bottom: 1px solid rgba(26,200,200,0.1); }
-    .caribbean-panel { border-top: 2px solid rgba(26,200,200,0.3); margin-top: 20px; padding-top: 24px; }
+    .header-svg { display: none; }
     .mcq-grid { grid-template-columns: 1fr; }
-    .footer { flex-direction: column; gap: 10px; align-items: flex-start; }
-    .progress-bar { width: 100%; }
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -398,294 +202,141 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
   </div>
 </nav>
 
+
 <div class="card">
 
-  <!-- ═══ HEADER ═══ -->
+  <!-- HEADER -->
   <div class="header">
     <div class="header-text">
       <div>
-        <div class="breadcrumb">Section 01 · Lesson 14 · Physical Oceanography</div>
-        <h1 class="lesson-title">Temporal Patterns</h1>
-        <div class="lesson-subtitle">Patrones Temporales — Circulación Termohalina</div>
+        <div class="breadcrumb">Section 01 · Sección 01 · Lesson 14 · Lección 14 · Physical Oceanography · Oceanografía Física · Lesson 14 of 704</div>
+        <div class="lesson-title">Temporal Patterns <span class="title-es">/ Patrones Temporales</span></div>
+        <div class="lesson-subtitle">Temporal Patterns — Thermohaline Circulation / Patrones Temporales — Circulación Termohalina</div>
       </div>
       <div class="tag-row">
-        <span class="tag">Intermediate</span>
-        <span class="tag coral">Western Caribbean</span>
-        <span class="tag gold">Bilingual EN · ES</span>
-        <span class="tag">3 MCQs</span>
+        <span class="tag tag-blue">Intermediate / Intermedio</span>
+        <span class="tag tag-gold">Western Caribbean / Caribe Occidental</span>
+        <span class="tag tag-coral">Bilingual EN · ES / Bilingüe EN · ES</span>
+        <span class="tag tag-green">3 MCQs / 3 preguntas</span>
       </div>
     </div>
-
-    <!-- SVG: Global thermohaline conveyor belt -->
-    <div class="header-visual">
-      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#041828"/>
-            <stop offset="100%" stop-color="#020c14"/>
-          </linearGradient>
-          <marker id="arrW" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0,0 L6,3 L0,6 Z" fill="rgba(244,162,97,0.9)"/>
-          </marker>
-          <marker id="arrC" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0,0 L6,3 L0,6 Z" fill="rgba(26,200,200,0.9)"/>
-          </marker>
-        </defs>
-
-        <rect width="380" height="260" fill="url(#bgGrad)"/>
-
-        <!-- Grid -->
-        <g stroke="rgba(26,200,200,0.04)" stroke-width="0.5">
-          <line x1="0" y1="65" x2="380" y2="65"/>
-          <line x1="0" y1="130" x2="380" y2="130"/>
-          <line x1="0" y1="195" x2="380" y2="195"/>
-          <line x1="95" y1="0" x2="95" y2="260"/>
-          <line x1="190" y1="0" x2="190" y2="260"/>
-          <line x1="285" y1="0" x2="285" y2="260"/>
-        </g>
-
-        <!-- Continental masses (simplified) -->
-        <!-- N. America -->
-        <path d="M14,28 Q22,18 36,20 Q48,22 52,34 Q54,48 44,58 Q34,66 22,60 Q10,52 10,40 Z" fill="#1a3a20" opacity="0.55"/>
-        <!-- S. America -->
-        <path d="M30,72 Q40,66 48,74 Q56,86 52,106 Q48,122 40,126 Q30,128 24,116 Q16,100 18,84 Z" fill="#1a3a20" opacity="0.5"/>
-        <!-- Europe/N.Africa -->
-        <path d="M140,18 Q152,12 162,18 Q168,28 164,38 Q158,46 148,48 Q138,46 134,38 Q128,28 140,18 Z" fill="#1a3a20" opacity="0.5"/>
-        <!-- Africa -->
-        <path d="M138,52 Q152,50 160,60 Q168,76 164,100 Q158,116 148,118 Q136,118 128,106 Q120,90 124,70 Q128,56 138,52 Z" fill="#1a3a20" opacity="0.45"/>
-        <!-- Asia/Europe block -->
-        <path d="M168,14 Q204,8 228,16 Q244,24 246,36 Q244,48 228,52 Q208,56 186,48 Q166,42 162,30 Q160,20 168,14 Z" fill="#1a3a20" opacity="0.45"/>
-        <!-- Australia -->
-        <path d="M272,96 Q288,90 300,96 Q310,106 306,118 Q300,128 288,130 Q274,128 268,118 Q262,106 272,96 Z" fill="#1a3a20" opacity="0.4"/>
-
-        <!-- WARM SURFACE FLOW (coral/orange) -->
-        <!-- Gulf Stream / AMOC upper limb northward -->
-        <path d="M52,100 Q58,80 62,60 Q66,40 80,30 Q96,22 112,26 Q126,30 130,42"
-              fill="none" stroke="rgba(244,162,97,0.85)" stroke-width="2.2" marker-end="url(#arrW)" stroke-linecap="round"/>
-        <!-- Atlantic surface eastward -->
-        <path d="M130,42 Q150,34 172,34 Q188,34 196,46"
-              fill="none" stroke="rgba(244,162,97,0.8)" stroke-width="2" marker-end="url(#arrW)" stroke-linecap="round"/>
-        <!-- Indo-Pacific return -->
-        <path d="M306,108 Q324,86 328,62 Q330,42 314,32 Q298,24 280,28 Q264,32 260,44 Q254,54 196,46"
-              fill="none" stroke="rgba(244,162,97,0.7)" stroke-width="1.8" stroke-linecap="round"/>
-        <!-- Southern hemisphere surface return -->
-        <path d="M42,112 Q48,126 62,134 Q88,144 120,140 Q152,138 172,130 Q196,120 208,114 Q248,112 280,118 Q294,116 306,108"
-              fill="none" stroke="rgba(244,162,97,0.65)" stroke-width="1.6" marker-end="url(#arrW)" stroke-linecap="round"/>
-        <!-- S. Atlantic close loop -->
-        <path d="M38,104 Q40,110 42,112"
-              fill="none" stroke="rgba(244,162,97,0.65)" stroke-width="1.6" stroke-linecap="round"/>
-
-        <!-- COLD DEEP FLOW (cyan, dashed) -->
-        <!-- N. Atlantic sinking site -->
-        <circle cx="130" cy="42" r="6" fill="rgba(26,200,200,0.15)" stroke="rgba(26,200,200,0.7)" stroke-width="1.2"/>
-        <text x="130" y="46" fill="rgba(26,200,200,0.8)" font-family="monospace" font-size="7" text-anchor="middle">↓</text>
-        <!-- NADW southward deep -->
-        <path d="M130,48 Q124,66 118,84 Q110,102 104,118 Q98,130 96,142"
-              fill="none" stroke="rgba(26,200,200,0.7)" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrC)" stroke-linecap="round"/>
-        <!-- Antarctic sinking -->
-        <circle cx="168" cy="156" r="5" fill="rgba(26,200,200,0.12)" stroke="rgba(26,200,200,0.55)" stroke-width="1"/>
-        <text x="168" y="160" fill="rgba(26,200,200,0.65)" font-family="monospace" font-size="6.5" text-anchor="middle">↓</text>
-        <!-- AABW eastward abyssal -->
-        <path d="M172,156 Q210,152 250,150 Q286,148 314,146"
-              fill="none" stroke="rgba(26,200,200,0.6)" stroke-width="1.6" stroke-dasharray="5,3" stroke-linecap="round"/>
-        <!-- Upwelling returns -->
-        <line x1="312" y1="146" x2="308" y2="118" stroke="rgba(26,200,200,0.5)" stroke-width="1.2" stroke-dasharray="2,2" marker-end="url(#arrC)"/>
-        <line x1="96" y1="142" x2="58" y2="112" stroke="rgba(26,200,200,0.5)" stroke-width="1.2" stroke-dasharray="2,2" marker-end="url(#arrC)"/>
-
-        <!-- Loop Current marker -->
-        <circle cx="46" cy="88" r="4" fill="none" stroke="rgba(240,180,41,0.6)" stroke-width="1" stroke-dasharray="2,1"/>
-        <text x="14" y="84" fill="rgba(240,180,41,0.65)" font-family="monospace" font-size="6">Loop</text>
-        <text x="14" y="92" fill="rgba(240,180,41,0.65)" font-family="monospace" font-size="6">Current</text>
-
-        <!-- AMOC label -->
-        <text x="80" y="48" fill="rgba(244,162,97,0.75)" font-family="monospace" font-size="6.5">AMOC</text>
-
-        <!-- Sinking label -->
-        <text x="138" y="40" fill="rgba(26,200,200,0.7)" font-family="monospace" font-size="6">sinking</text>
-
-        <!-- Legend -->
-        <rect x="192" y="168" width="180" height="52" rx="2" fill="rgba(2,15,30,0.6)" stroke="rgba(26,200,200,0.15)" stroke-width="0.6"/>
-        <line x1="200" y1="180" x2="222" y2="180" stroke="rgba(244,162,97,0.85)" stroke-width="2.2"/>
-        <text x="226" y="184" fill="rgba(244,162,97,0.8)" font-family="monospace" font-size="7">Warm surface flow</text>
-        <line x1="200" y1="194" x2="222" y2="194" stroke="rgba(26,200,200,0.7)" stroke-width="1.8" stroke-dasharray="5,3"/>
-        <text x="226" y="198" fill="rgba(26,200,200,0.7)" font-family="monospace" font-size="7">Cold deep flow</text>
-        <circle cx="207" cy="208" r="4" fill="none" stroke="rgba(26,200,200,0.6)" stroke-width="1"/>
-        <text x="226" y="212" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="7">Sinking site</text>
-
-        <!-- Cycle time + heat transport -->
-        <rect x="8" y="168" width="176" height="52" rx="2" fill="rgba(2,15,30,0.6)" stroke="rgba(26,200,200,0.15)" stroke-width="0.6"/>
-        <text x="96" y="182" fill="rgba(26,200,200,0.75)" font-family="monospace" font-size="7" text-anchor="middle">Cycle: ~500–2,000 years</text>
-        <text x="96" y="194" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">Heat transport: ~1.3 petawatts N</text>
-        <text x="96" y="206" fill="rgba(138,184,204,0.55)" font-family="monospace" font-size="6.5" text-anchor="middle">AMOC weakened ~15% since 1950</text>
-        <text x="96" y="216" fill="rgba(232,96,64,0.55)" font-family="monospace" font-size="6.5" text-anchor="middle">Greenland melt → freshwater dilution</text>
-
-        <!-- TITLE BADGE -->
-        <rect x="8" y="0" width="250" height="16" fill="rgba(2,15,30,0.7)"/>
-        <text x="16" y="11" fill="rgba(26,200,200,0.8)" font-family="monospace" font-size="8" letter-spacing="0.15em">THERMOHALINE CIRCULATION  ·  CONVEYOR</text>
-
-        <!-- Decorative corners -->
-        <g stroke="rgba(26,200,200,0.3)" stroke-width="1" fill="none">
-          <path d="M0,0 L12,0 L12,6"/>
-          <path d="M380,0 L368,0 L368,6"/>
-          <path d="M0,260 L12,260 L12,254"/>
-          <path d="M380,260 L368,260 L368,254"/>
-        </g>
-      </svg>
+    <div class="header-svg">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
+<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
+<rect width="340" height="220" fill="url(#colG)"/>
+<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">RESIDENCE TIME</text>
+<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
+<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
+<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">T_r = V / Q</text>
+<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">V  water volume of the basin (m³)</text>
+<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">Q  exchange flow rate (m³/s)  ·  T_r  residence time (s)</text>
+<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">V = 10¹² m³, Q = 10⁷ m³/s  →  T_r = 10⁵ s ≈ 1.2 days</text>
+</svg>
     </div>
   </div><!-- /header -->
 
-  <!-- ═══ BODY ═══ -->
-  <div class="body">
-
-    <!-- ── LECTURE TEXT ── -->
-    <div class="lecture-panel">
-      <div class="panel-label">Lecture Text</div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇺🇸 English</div>
-        <p class="lecture-text">
-          While wind drives surface currents, the deep ocean is set in motion by differences in water density. Because seawater density is controlled by both temperature (thermo-) and salinity (-haline), this system of slow, density-driven deep circulation is called thermohaline circulation (THC) — or more precisely, the Atlantic Meridional Overturning Circulation (AMOC) for the Atlantic component. Together these flows form the global ocean conveyor belt.
-          <br><br>
-          The process begins in the high-latitude North Atlantic — the Labrador, Norwegian, and Greenland Seas. Warm surface water carried northward by the Gulf Stream loses heat to the Arctic atmosphere. As it cools and evaporates, it becomes denser — cold, salty, heavy — and sinks in a process called deep-water formation, creating North Atlantic Deep Water (NADW) flowing southward at 1,500–4,000 m depth. A second sinking region around Antarctica produces Antarctic Bottom Water (AABW), the densest water in the ocean, which creeps northward along the abyssal seafloor of all three major ocean basins below 4,000 m.
-          <br><br>
-          The complete overturning cycle takes approximately 500–2,000 years, making thermohaline circulation one of Earth's slowest but most consequential climate regulators — transporting roughly 1.3 petawatts of heat northward in the Atlantic. Evidence suggests AMOC has weakened ~15% since the mid-20th century, likely due to freshwater input from melting Greenland ice diluting the surface salinity that drives sinking.
-        </p>
-      </div>
-
-      <div class="lang-divider"></div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇲🇽 Español</div>
-        <p class="lecture-text">
-          Mientras el viento impulsa las corrientes superficiales, el océano profundo es puesto en movimiento por diferencias de densidad del agua. Como la densidad del agua de mar está controlada por la temperatura (termo-) y la salinidad (-halina), este sistema de circulación profunda y lenta se llama circulación termohalina (CTH) — o más precisamente, Circulación Meridional de Retorno del Atlántico (AMOC) para el componente atlántico. Juntos estos flujos forman la cinta transportadora oceánica global.
-          <br><br>
-          El proceso comienza en el Atlántico Norte de altas latitudes — los mares de Labrador, Noruega y Groenlandia. El agua superficial cálida transportada hacia el norte por la Corriente del Golfo pierde calor hacia la atmósfera ártica fría. Al enfriarse y evaporarse, se vuelve más densa y se hunde en la formación de agua profunda, creando el Agua Profunda del Atlántico Norte (NADW) que fluye hacia el sur a 1,500–4,000 m. Una segunda región de hundimiento alrededor de la Antártida produce el Agua de Fondo Antártica (AABW), el agua más densa del océano, que se desplaza hacia el norte por el fondo abisal de las tres cuencas principales por debajo de 4,000 m.
-          <br><br>
-          El ciclo completo de retorno tarda aproximadamente 500–2,000 años, transportando ~1.3 petavatios de calor hacia el norte en el Atlántico. La evidencia sugiere que el AMOC se ha debilitado ~15% desde mediados del siglo XX, probablemente debido a la entrada de agua dulce del deshielo de Groenlandia que diluye la salinidad superficial que impulsa el hundimiento.
-        </p>
-      </div>
+  <!-- LECTURE PANEL -->
+  <div class="panel">
+    <div class="panel-label">▸ Lecture — Physical Oceanography: Temporal Patterns / Lectura — Oceanografía Física: Patrones Temporales</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <p>While wind drives surface currents, the deep ocean is set in motion by differences in water density. Because seawater density is controlled by both temperature (thermo-) and salinity (-haline), this system of slow, density-driven deep circulation is called thermohaline circulation (THC) — or more precisely, the Atlantic Meridional Overturning Circulation (AMOC) for the Atlantic component. Together these flows form the global ocean conveyor belt. The process begins in the high-latitude North Atlantic — the Labrador, Norwegian, and Greenland Seas. Warm surface water carried northward by the Gulf Stream loses heat to the Arctic atmosphere. As it cools and evaporates, it becomes denser — cold, salty, heavy — and sinks in a process called deep-water formation, creating North Atlantic Deep Water (NADW) flowing southward at 1,500–4,000 m depth. A second sinking region around Antarctica produces Antarctic Bottom Water (AABW), the densest water in the ocean, which creeps northward along the abyssal seafloor of all three major ocean basins below 4,000 m. The complete overturning cycle takes approximately 500–2,000 years, making thermohaline circulation one of Earth's slowest but most consequential climate regulators — transporting roughly 1.3 petawatts of heat northward in the Atlantic. Evidence suggests AMOC has weakened ~15% since the mid-20th century, likely due to freshwater input from melting Greenland ice diluting the surface salinity that drives sinking.</p>
     </div>
 
-    <!-- ── WESTERN CARIBBEAN APPLICATION ── -->
-    <div class="caribbean-panel">
-      <div class="panel-label">Western Caribbean Application · Aplicación en el Caribe Occidental</div>
 
-      <!-- ENGLISH -->
-      <div class="lang-flag" style="margin-bottom:10px;">🇺🇸 English</div>
-      <div class="caribbean-highlight">
-        <p>
-          The Western Caribbean sits at a critical node of the thermohaline conveyor — warm, salty Caribbean Surface Water flowing through the Yucatán Channel feeds the Loop Current, which feeds the Florida Current, which feeds the Gulf Stream, the Atlantic's premier warm surface limb of AMOC. Water sailed through by the Rim Run™ crew today may be contributing to North Atlantic deep-water formation decades later.
-        </p>
-      </div>
-      <ul class="region-list" style="margin-bottom:20px;">
-        <li>The <strong>Loop Current</strong> brings Atlantic-origin warm water northward through the Yucatán Channel at 1–3 knots, completing a loop through the eastern Gulf of Mexico before exiting via the Florida Straits. Its position and eddy-shedding cycle are now core inputs to Gulf of Mexico hurricane intensity forecasting.</li>
-        <li><strong>Loop Current Eddies (LCEs)</strong> shed westward from the main Loop Current and carry anomalously warm, deep water across the Gulf toward Texas and Mexico — a crucial mechanism for rapid hurricane intensification, as warm deep water prevents the cold upwelling that would otherwise weaken a storm.</li>
-        <li><strong>Caribbean Deep Water</strong> — found below ~1,800 m — is largely isolated from the global conveyor, old stagnant water that entered over Caribbean sills centuries ago. It is oxygen-poor relative to open-ocean deep water at the same depth, a consequence of long isolation and residence time.</li>
-        <li>An <strong>AMOC slowdown</strong> would have direct consequences for the Western Caribbean: reduced heat transport would cool the North Atlantic, alter the position of the Intertropical Convergence Zone, and shift Caribbean rainfall patterns — potentially increasing drought risk across Central America and the MAR corridor.</li>
-        <li>The <strong>Florida Current</strong> — the AMOC's direct downstream link from the Caribbean — is monitored continuously by an undersea cable array across the Florida Straits, providing real-time measurements of transport volume that are used as a proxy for AMOC strength.</li>
-      </ul>
+    <hr class="divider">
 
-      <div class="lang-divider"></div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <p>Mientras el viento impulsa las corrientes superficiales, el océano profundo es puesto en movimiento por diferencias de densidad del agua. Como la densidad del agua de mar está controlada por la temperatura (termo-) y la salinidad (-halina), este sistema de circulación profunda y lenta se llama circulación termohalina (CTH) — o más precisamente, Circulación Meridional de Retorno del Atlántico (AMOC) para el componente atlántico. Juntos estos flujos forman la cinta transportadora oceánica global. El proceso comienza en el Atlántico Norte de altas latitudes — los mares de Labrador, Noruega y Groenlandia. El agua superficial cálida transportada hacia el norte por la Corriente del Golfo pierde calor hacia la atmósfera ártica fría. Al enfriarse y evaporarse, se vuelve más densa y se hunde en la formación de agua profunda, creando el Agua Profunda del Atlántico Norte (NADW) que fluye hacia el sur a 1,500–4,000 m. Una segunda región de hundimiento alrededor de la Antártida produce el Agua de Fondo Antártica (AABW), el agua más densa del océano, que se desplaza hacia el norte por el fondo abisal de las tres cuencas principales por debajo de 4,000 m. El ciclo completo de retorno tarda aproximadamente 500–2,000 años, transportando ~1.3 petavatios de calor hacia el norte en el Atlántico. La evidencia sugiere que el AMOC se ha debilitado ~15% desde mediados del siglo XX, probablemente debido a la entrada de agua dulce del deshielo de Groenlandia que diluye la salinidad superficial que impulsa el hundimiento.</p>
+    </div>
+  </div><!-- /lecture panel -->
 
-      <!-- SPANISH -->
-      <div class="lang-flag" style="margin: 12px 0 10px;">🇲🇽 Español</div>
-      <div class="caribbean-highlight">
-        <p>
-          El Caribe Occidental ocupa un nodo crítico de la cinta transportadora termohalina — el Agua Superficial del Caribe cálida y salada que fluye por el Canal de Yucatán alimenta la Corriente del Lazo, que alimenta la Corriente de Florida, que alimenta la Corriente del Golfo, el principal brazo superficial cálido del AMOC en el Atlántico.
-        </p>
-      </div>
-      <ul class="region-list">
-        <li>La <strong>Corriente del Lazo</strong> transporta agua cálida de origen atlántico hacia el norte por el Canal de Yucatán a 1–3 nudos, completando un lazo por el este del Golfo de México antes de salir por el Estrecho de Florida. Su posición y ciclo de desprendimiento de remolinos son entradas fundamentales para los pronósticos de intensidad de huracanes en el Golfo.</li>
-        <li>Los <strong>remolinos de la Corriente del Lazo (LCE)</strong> se desprenden hacia el oeste llevando agua anormalmente cálida y profunda a través del Golfo — un mecanismo crucial para la intensificación rápida de huracanes, ya que el agua cálida profunda impide la surgencia fría que debilitaría una tormenta.</li>
-        <li>El <strong>Agua Profunda del Caribe</strong> — por debajo de ~1,800 m — está en gran parte aislada de la cinta transportadora global, siendo agua vieja y estancada que entró por los umbrales del Caribe hace siglos. Es pobre en oxígeno en relación con el agua profunda del océano abierto a la misma profundidad.</li>
-        <li>Un <strong>debilitamiento del AMOC</strong> tendría consecuencias directas para el Caribe Occidental: el transporte de calor reducido enfriaría el Atlántico Norte, alteraría la posición de la Zona de Convergencia Intertropical y desplazaría los patrones de lluvia del Caribe — potencialmente aumentando el riesgo de sequía en América Central y el corredor del SAM.</li>
-        <li>La <strong>Corriente de Florida</strong> — el enlace directo aguas abajo del AMOC desde el Caribe — es monitoreada continuamente por un cable submarino a través del Estrecho de Florida, proporcionando mediciones en tiempo real del volumen de transporte utilizadas como proxy de la fortaleza del AMOC.</li>
+  <!-- APPLICATION PANEL -->
+  <div class="app-panel">
+    <div class="panel-label">▸ Application — Field Protocol / Aplicación — Protocolo de campo</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <ul>
+        <li>The Western Caribbean sits at a critical node of the thermohaline conveyor — warm, salty Caribbean Surface Water flowing through the Yucatán Channel feeds the Loop Current, which feeds the Florida Current, which feeds the Gulf Stream, the Atlantic's premier warm surface limb of AMOC. Water sailed through by the Rim Run™ crew today may be contributing to North Atlantic deep-water formation decades later.</li>
+        <li>The Loop Current brings Atlantic-origin warm water northward through the Yucatán Channel at 1–3 knots, completing a loop through the eastern Gulf of Mexico before exiting via the Florida Straits. Its position and eddy-shedding cycle are now core inputs to Gulf of Mexico hurricane intensity forecasting.</li>
+        <li>Loop Current Eddies (LCEs) shed westward from the main Loop Current and carry anomalously warm, deep water across the Gulf toward Texas and Mexico — a crucial mechanism for rapid hurricane intensification, as warm deep water prevents the cold upwelling that would otherwise weaken a storm.</li>
+        <li>Caribbean Deep Water — found below ~1,800 m — is largely isolated from the global conveyor, old stagnant water that entered over Caribbean sills centuries ago. It is oxygen-poor relative to open-ocean deep water at the same depth, a consequence of long isolation and residence time.</li>
+        <li>An AMOC slowdown would have direct consequences for the Western Caribbean: reduced heat transport would cool the North Atlantic, alter the position of the Intertropical Convergence Zone, and shift Caribbean rainfall patterns — potentially increasing drought risk across Central America and the MAR corridor.</li>
+        <li>The Florida Current — the AMOC's direct downstream link from the Caribbean — is monitored continuously by an undersea cable array across the Florida Straits, providing real-time measurements of transport volume that are used as a proxy for AMOC strength.</li>
       </ul>
     </div>
 
-    <!-- ── MCQ SECTION ── -->
-    <div class="mcq-section">
-      <div class="panel-label">Assessment — Multiple Choice Questions</div>
+    <hr class="divider">
 
-      <div class="mcq-grid">
-
-        <!-- Q1 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  01 / 03</div>
-          <div class="mcq-q">🇺🇸 Thermohaline circulation is driven primarily by which physical property of seawater?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Wind stress applied at the ocean surface</li>
-            <li><span class="opt-letter">B.</span> Tidal forcing from the gravitational pull of the Moon</li>
-            <li><span class="opt-letter">C.</span> Density differences caused by variations in temperature and salinity</li>
-            <li><span class="opt-letter">D.</span> Solar radiation absorbed at the sea surface</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: C — Density = f(temperature, salinity). Cold, salty water sinks; warm, fresh water rises. This density contrast drives the entire thermohaline overturning system.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 La circulación termohalina es impulsada principalmente por qué propiedad física del agua de mar?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> El estrés del viento aplicado en la superficie del océano</li>
-            <li><span class="opt-letter">B.</span> El forzamiento mareal por la atracción gravitatoria de la Luna</li>
-            <li><span class="opt-letter">C.</span> Las diferencias de densidad causadas por variaciones en temperatura y salinidad</li>
-            <li><span class="opt-letter">D.</span> La radiación solar absorbida en la superficie del mar</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: C — Densidad = f(temperatura, salinidad). El agua fría y salada se hunde; el agua cálida y fresca sube. Este contraste de densidad impulsa todo el sistema de retorno termohalino.</div>
-        </div>
-
-        <!-- Q2 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  02 / 03</div>
-          <div class="mcq-q">🇺🇸 Antarctic Bottom Water (AABW) is considered the densest water in the ocean. Which combination of properties makes it so dense?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Very warm temperature and very high salinity</li>
-            <li><span class="opt-letter">B.</span> Near-freezing temperature and elevated salinity from sea-ice brine rejection</li>
-            <li><span class="opt-letter">C.</span> High pressure alone at abyssal depths compresses water to maximum density</li>
-            <li><span class="opt-letter">D.</span> Low salinity from Antarctic ice melt combined with cold temperature</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: B — Sea-ice formation rejects salt into the surrounding water (brine rejection), raising salinity. Combined with near-freezing temperatures (~−0.5°C), this produces AABW's maximum density.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 El Agua de Fondo Antártica (AABW) es considerada el agua más densa del océano. ¿Qué combinación de propiedades la hace tan densa?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Temperatura muy cálida y salinidad muy alta</li>
-            <li><span class="opt-letter">B.</span> Temperatura cercana al punto de congelación y salinidad elevada por el rechazo de salmuera del hielo marino</li>
-            <li><span class="opt-letter">C.</span> La alta presión por sí sola a profundidades abisales comprime el agua hasta su densidad máxima</li>
-            <li><span class="opt-letter">D.</span> Baja salinidad del deshielo antártico combinada con temperatura fría</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: B — La formación de hielo marino rechaza sal al agua circundante (rechazo de salmuera), aumentando la salinidad. Combinada con temperaturas cercanas al punto de congelación (~−0.5°C), esto produce la densidad máxima del AABW.</div>
-        </div>
-
-        <!-- Q3 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  03 / 03</div>
-          <div class="mcq-q">🇺🇸 How does the Loop Current connect the Western Caribbean to the global thermohaline conveyor?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> By forming cold, dense deep water in the Gulf of Mexico that sinks and feeds NADW</li>
-            <li><span class="opt-letter">B.</span> By upwelling Antarctic Bottom Water onto Caribbean shelves, cooling surface temperatures</li>
-            <li><span class="opt-letter">C.</span> By feeding warm Caribbean surface water into the Florida Current → Gulf Stream → AMOC upper limb</li>
-            <li><span class="opt-letter">D.</span> By blocking the outflow of Mediterranean Outflow Water into the Atlantic</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: C — Caribbean Surface Water → Yucatán Channel → Loop Current → Florida Current → Gulf Stream is the direct pathway connecting tropical Atlantic heat to the AMOC warm upper limb.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 ¿Cómo conecta la Corriente del Lazo al Caribe Occidental con la cinta transportadora termohalina global?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Formando agua profunda fría y densa en el Golfo de México que se hunde y alimenta el NADW</li>
-            <li><span class="opt-letter">B.</span> Aflorando Agua de Fondo Antártica en las plataformas del Caribe, enfriando las temperaturas superficiales</li>
-            <li><span class="opt-letter">C.</span> Alimentando agua superficial cálida del Caribe hacia la Corriente de Florida → Corriente del Golfo → brazo superior cálido del AMOC</li>
-            <li><span class="opt-letter">D.</span> Bloqueando la salida del Agua de Desbordamiento del Mediterráneo hacia el Atlántico</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: C — Agua Superficial del Caribe → Canal de Yucatán → Corriente del Lazo → Corriente de Florida → Corriente del Golfo es la vía directa que conecta el calor tropical atlántico con el brazo superior cálido del AMOC.</div>
-        </div>
-
-      </div><!-- /mcq-grid -->
-    </div><!-- /mcq-section -->
-
-    <!-- ── FOOTER ── -->
-    <div class="footer">
-      <div class="footer-left">Mesoamerican Reef Curriculum · Section 01 · Lesson 14 of 704</div>
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-      <div class="footer-right">S01 · L14 · EN/ES · MCQ ×3</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <ul>
+        <li>El Caribe Occidental ocupa un nodo crítico de la cinta transportadora termohalina — el Agua Superficial del Caribe cálida y salada que fluye por el Canal de Yucatán alimenta la Corriente del Lazo, que alimenta la Corriente de Florida, que alimenta la Corriente del Golfo, el principal brazo superficial cálido del AMOC en el Atlántico.</li>
+        <li>La Corriente del Lazo transporta agua cálida de origen atlántico hacia el norte por el Canal de Yucatán a 1–3 nudos, completando un lazo por el este del Golfo de México antes de salir por el Estrecho de Florida. Su posición y ciclo de desprendimiento de remolinos son entradas fundamentales para los pronósticos de intensidad de huracanes en el Golfo.</li>
+        <li>Los remolinos de la Corriente del Lazo (LCE) se desprenden hacia el oeste llevando agua anormalmente cálida y profunda a través del Golfo — un mecanismo crucial para la intensificación rápida de huracanes, ya que el agua cálida profunda impide la surgencia fría que debilitaría una tormenta.</li>
+        <li>El Agua Profunda del Caribe — por debajo de ~1,800 m — está en gran parte aislada de la cinta transportadora global, siendo agua vieja y estancada que entró por los umbrales del Caribe hace siglos. Es pobre en oxígeno en relación con el agua profunda del océano abierto a la misma profundidad.</li>
+        <li>Un debilitamiento del AMOC tendría consecuencias directas para el Caribe Occidental: el transporte de calor reducido enfriaría el Atlántico Norte, alteraría la posición de la Zona de Convergencia Intertropical y desplazaría los patrones de lluvia del Caribe — potencialmente aumentando el riesgo de sequía en América Central y el corredor del SAM.</li>
+        <li>La Corriente de Florida — el enlace directo aguas abajo del AMOC desde el Caribe — es monitoreada continuamente por un cable submarino a través del Estrecho de Florida, proporcionando mediciones en tiempo real del volumen de transporte utilizadas como proxy de la fortaleza del AMOC.</li>
+      </ul>
     </div>
+  </div><!-- /app panel -->
 
-  </div><!-- /body -->
+  <!-- MCQ SECTION -->
+  <div class="mcq-section">
+    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
+    <div class="mcq-grid">
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
+        <div class="mcq-q">Thermohaline circulation is driven primarily by which physical property of seawater?</div>
+        <div class="mcq-q-es">La circulación termohalina es impulsada principalmente por qué propiedad física del agua de mar?</div>
+        <ul class="mcq-options">
+          <li>A. Wind stress applied at the ocean surface / El estrés del viento aplicado en la superficie del océano</li>
+          <li>B. Tidal forcing from the gravitational pull of the Moon / El forzamiento mareal por la atracción gravitatoria de la Luna</li>
+          <li class="correct">C. Density differences caused by variations in temperature and salinity / Las diferencias de densidad causadas por variaciones en temperatura y salinidad</li>
+          <li>D. Solar radiation absorbed at the sea surface / La radiación solar absorbida en la superficie del mar</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: C</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
+        <div class="mcq-q">Antarctic Bottom Water (AABW) is considered the densest water in the ocean. Which combination of properties makes it so dense?</div>
+        <div class="mcq-q-es">El Agua de Fondo Antártica (AABW) es considerada el agua más densa del océano. ¿Qué combinación de propiedades la hace tan densa?</div>
+        <ul class="mcq-options">
+          <li>A. Very warm temperature and very high salinity / Temperatura muy cálida y salinidad muy alta</li>
+          <li>B. High pressure alone at abyssal depths compresses water to maximum density / La alta presión por sí sola a profundidades abisales comprime el agua hasta su densidad máxima</li>
+          <li>C. Low salinity from Antarctic ice melt combined with cold temperature / Baja salinidad del deshielo antártico combinada con temperatura fría</li>
+          <li class="correct">D. Near-freezing temperature and elevated salinity from sea-ice brine rejection / Temperatura cercana al punto de congelación y salinidad elevada por el rechazo de salmuera del hielo marino</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: D</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
+        <div class="mcq-q">How does the Loop Current connect the Western Caribbean to the global thermohaline conveyor?</div>
+        <div class="mcq-q-es">¿Cómo conecta la Corriente del Lazo al Caribe Occidental con la cinta transportadora termohalina global?</div>
+        <ul class="mcq-options">
+          <li class="correct">A. By feeding warm Caribbean surface water into the Florida Current → Gulf Stream → AMOC upper limb / Alimentando agua superficial cálida del Caribe hacia la Corriente de Florida → Corriente del Golfo → brazo superior cálido del AMOC</li>
+          <li>B. By forming cold, dense deep water in the Gulf of Mexico that sinks and feeds NADW / Formando agua profunda fría y densa en el Golfo de México que se hunde y alimenta el NADW</li>
+          <li>C. By upwelling Antarctic Bottom Water onto Caribbean shelves, cooling surface temperatures / Aflorando Agua de Fondo Antártica en las plataformas del Caribe, enfriando las temperaturas superficiales</li>
+          <li>D. By blocking the outflow of Mediterranean Outflow Water into the Atlantic / Bloqueando la salida del Agua de Desbordamiento del Mediterráneo hacia el Atlántico</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: A</div>
+      </div>
+
+    </div>
+  </div><!-- /mcq -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="progress-label">S01·L14 of 704</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:1.99%"></div>
+    </div>
+    <div class="progress-pct">1.99%</div>
+  </div>
 
 </div><!-- /card -->
 <script id="std-nav-js">
@@ -741,3 +392,4 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
 </script>
 </body>
 </html>
+
