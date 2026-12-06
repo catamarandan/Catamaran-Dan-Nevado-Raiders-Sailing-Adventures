@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S17·L05 Coral Health Assessment — Dynamics</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep: #020f1e;
+    --ocean-mid:  #04294a;
+    --ocean-teal: #0a6e8a;
+    --ocean-cyan: #1ac8c8;
+    --ocean-foam: #b8f0ec;
+    --sand:       #f5e9d0;
+    --coral:      #e86040;
+    --gold:       #f0b429;
+    --green:      #3ecf8e;
+    --text-light: #e8f4f8;
+    --text-dim:   #8ab8cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1a2a;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
+  }
+  .card {
+    width: 100%; max-width: 960px;
+    background: var(--ocean-deep);
+    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
+    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
+  }
+  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
+  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
+  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
+  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
+  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
+  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
+  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
+  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
+  .lang-block { margin-bottom: 28px; }
+  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
+  .flag-label span { font-size: 14px; }
+  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
+  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
+  .lang-block .hl { color: var(--gold); font-weight: 500; }
+  .lang-block .cr { color: var(--coral); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
+  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
+  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
+  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
+  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
+  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .app-panel .panel-label { color: var(--gold); }
+  .app-panel ul { list-style: none; padding: 0; }
+  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
+  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
+  .app-panel ul li:last-child { border-bottom: none; }
+  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
+  .app-panel .cr { color: var(--coral); font-weight: 500; }
+  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
+  .mcq-section .panel-label { margin-bottom: 24px; }
+  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
+  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
+  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
+  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
+  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
+  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
+  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
+  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
+  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
+  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
+  @media(max-width:700px){
+    .header { grid-template-columns: 1fr; }
+    .header-svg { display: none; }
+    .mcq-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style id="std-nav">
+#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
+#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
+.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
+.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
+.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
+.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
+.nav-group-label:hover{color:var(--gold);}
+.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
+.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
+.dropdown-caret:hover{color:var(--gold);}
+.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
+.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
+.nav-item.dropdown.open .dropdown-menu{display:flex;}
+.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+@media(max-width:768px){
+  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
+  .nav-toggle{display:flex;}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
+  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
+  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
+  .nav-links a:last-child{border-bottom:none;}
+  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
+  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
+  .nav-group-label{padding:0.65rem 0;}
+  .dropdown-caret{padding:0.65rem 0.4rem;}
+  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
+  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
+}
+
+#main-nav a{text-decoration:none;}
+body.std-nav{flex-wrap:wrap;}
+body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
+</style>
+</head>
+<body class="std-nav">
+<nav id="main-nav">
+  <div class="nav-inner">
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+
+      <div class="nav-item dropdown">
+        <a href="../index.html">Home</a>
+        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
+        <div class="dropdown-menu">
+          <a href="../index.html">Home</a>
+          <a href="../bluemind.html">Blue Mind</a>
+          <a href="../songs.html">Songs of the Rim</a>
+          <a href="../getawayband.html">The Getaway Band</a>
+          <a href="../poetry.html">Poetry of the Rim</a>
+        </div>
+      </div>
+
+      <div class="nav-item dropdown">
+        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
+        <div class="dropdown-menu">
+          <a href="../index.html">Blue Rim 5&#8482;</a>
+          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
+          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
+          <a href="../groan.html">GROAN&#8482; Field Research</a>
+          <a href="../learn.html">Learn With Me</a>
+          <a href="../supporters.html">Expedition Supporters</a>
+        </div>
+      </div>
+
+      <a href="../shamrocket.html">Shamrocket</a>
+
+      <div class="nav-item dropdown">
+        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
+        <div class="dropdown-menu">
+          <a href="../lionfish.html">Lion Hunter</a>
+          <a href="../storytelling.html">Storytellers</a>
+          <a href="../expedition.html">What&rsquo;s Ahead</a>
+          <a href="../expeditionlog.html">Expedition Log</a>
+          <a href="../gallery.html">Gallery</a>
+          <a href="../videos.html">Videos</a>
+          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
+        </div>
+      </div>
+
+      <div class="nav-item dropdown">
+        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
+        <div class="dropdown-menu">
+          <a href="../about.html">About Catamaran Dan</a>
+          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
+          <a href="../legal.html">Legal &amp; Intellectual Property</a>
+        </div>
+      </div>
+
+      <a href="../shop.html">Shop</a>
+
+    </div>
+  </div>
+</nav>
+
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-text">
+      <div>
+        <div class="breadcrumb">Section 17 · Sección 17 · Lesson 05 · Lección 05 · Coral Health Assessment · Evaluación de Salud del Coral · Lesson 517 of 704</div>
+        <div class="lesson-title">Dynamics <span class="title-es">/ Dinámica</span></div>
+        <div class="lesson-subtitle">How coral condition changes through seasons, heat stress, and disturbance events / Cómo cambia la condición del coral con las estaciones, el estrés térmico y los eventos de perturbación · Dinámica</div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-blue">Seasonal change / Cambio estacional</span>
+        <span class="tag tag-gold">Heat stress / Estrés térmico</span>
+        <span class="tag tag-coral">Disturbance / Perturbación</span>
+        <span class="tag tag-green">Trajectories / Trayectorias</span>
+      </div>
+    </div>
+    <div class="header-svg">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
+<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
+<rect width="340" height="220" fill="url(#colG)"/>
+<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">DEGREE HEATING WEEKS</text>
+<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
+<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
+<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">DHW = Σ (HotSpot ≥ 1 °C) / 7</text>
+<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">DHW  degree heating weeks (°C-weeks)</text>
+<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">HotSpot  daily temperature above maximum monthly mean</text>
+<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">12 weeks at 1 °C above threshold  →  DHW = 12 °C-weeks</text>
+</svg>
+    </div>
+  </div><!-- /header -->
+
+  <!-- LECTURE PANEL -->
+  <div class="panel">
+    <div class="panel-label">▸ Lecture — Coral Health Assessment: Dynamics / Lectura — Evaluación de Salud del Coral: Dinámica</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <p>Coral condition changes through the year. Warm months may bring stress, while cooler months often allow tissue to recover and grow.</p>
+      <p>Heat stress builds over time. Degree heating weeks sum the amount of heat above a threshold, and high totals predict bleaching and mortality.</p>
+      <p>Disturbance events, such as storms or sediment plumes, cause sudden change. Their effects show up quickly as breakage, burial, or tissue damage.</p>
+      <p>Trajectories follow colonies over time. Some colonies decline steadily, others recover after a dip, and comparing trajectories reveals which factors matter.</p>
+      <p>Dynamic records need regular visits. Visits at fixed intervals give enough points to see trends rather than single snapshots.</p>
+      <p>Recovery dynamics differ among species. Fast-growing branching corals can recover quickly, while massive species take far longer.</p>
+    </div>
+
+
+    <hr class="divider">
+
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <p>La condición del coral cambia a lo largo del año. Los meses cálidos pueden traer estrés, mientras que los meses más frescos suelen permitir que el tejido se recupere y crezca.</p>
+      <p>El estrés térmico se acumula con el tiempo. Las semanas de calentamiento acumulan la cantidad de calor por encima de un umbral, y los totales altos predicen blanqueamiento y mortalidad.</p>
+      <p>Los eventos de perturbación, como las tormentas o las plumas de sedimento, causan cambios bruscos. Sus efectos aparecen rápido como rotura, sepultamiento o daño del tejido.</p>
+      <p>Las trayectorias siguen a las colonias a lo largo del tiempo. Algunas colonias declinan de forma constante, otras se recuperan tras una caída, y comparar trayectorias revela qué factores importan.</p>
+      <p>Los registros dinámicos necesitan visitas regulares. Las visitas a intervalos fijos dan suficientes puntos para ver tendencias y no solo fotos instantáneas.</p>
+      <p>La dinámica de recuperación difiere entre especies. Los corales ramificados de crecimiento rápido pueden recuperarse pronto, mientras que las especies masivas tardan mucho más.</p>
+    </div>
+  </div><!-- /lecture panel -->
+
+  <!-- APPLICATION PANEL -->
+  <div class="app-panel">
+    <div class="panel-label">▸ Application — GROAN Field Protocol & Data Labeling / Aplicación — Protocolo de campo GROAN y etiquetado de datos</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <ul>
+        <li><strong>Visit fixed colonies at the same season each year:</strong> Same season allows comparison.</li>
+        <li><strong>Record degree heating weeks from the nearest temperature station:</strong> Heat totals predict stress.</li>
+        <li><strong>Log storm and sediment events with dates and colony damage:</strong> Event logs explain jumps.</li>
+        <li><strong>Plot each colony's trajectory as percent live tissue over time:</strong> Trajectories show trends.</li>
+        <li><strong>Separate fast-growing branching species from massive species in every summary:</strong> Growth rates differ.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <ul>
+        <li><strong>Visite las colonias fijas en la misma temporada cada año:</strong> La misma temporada permite la comparación.</li>
+        <li><strong>Registre las semanas de calentamiento a partir de la estación de temperatura más cercana:</strong> Los totales de calor predicen el estrés.</li>
+        <li><strong>Registre los eventos de tormenta y sedimento con fechas y daño en las colonias:</strong> Los registros de eventos explican los saltos.</li>
+        <li><strong>Grafique la trayectoria de cada colonia como porcentaje de tejido vivo a lo largo del tiempo:</strong> Las trayectorias muestran las tendencias.</li>
+        <li><strong>Separe las especies ramificadas de crecimiento rápido de las especies masivas en cada resumen:</strong> Las tasas de crecimiento difieren.</li>
+      </ul>
+    </div>
+  </div><!-- /app panel -->
+
+  <!-- MCQ SECTION -->
+  <div class="mcq-section">
+    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
+    <div class="mcq-grid">
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
+        <div class="mcq-q">What do degree heating weeks sum?</div>
+        <div class="mcq-q-es">¿Qué suman las semanas de calentamiento?</div>
+        <ul class="mcq-options">
+          <li>A. Ship speed / Velocidad de barcos</li>
+          <li class="correct">B. Heat above a threshold over time / El calor por encima de un umbral en el tiempo</li>
+          <li>C. Tide height / Altura de marea</li>
+          <li>D. Ice colour / Color del hielo</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: B</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
+        <div class="mcq-q">What do fast-growing branching corals do after disturbance?</div>
+        <div class="mcq-q-es">¿Qué hacen los corales ramificados de crecimiento rápido tras una perturbación?</div>
+        <ul class="mcq-options">
+          <li>A. Turn into ships / Se convierten en barcos</li>
+          <li>B. Freeze / Se congelan</li>
+          <li class="correct">C. Can recover quickly / Pueden recuperarse pronto</li>
+          <li>D. Turn into salt / Se convierten en sal</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: C</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
+        <div class="mcq-q">Why are regular visits used in dynamic records?</div>
+        <div class="mcq-q-es">¿Por qué se usan visitas regulares en los registros dinámicos?</div>
+        <ul class="mcq-options">
+          <li>A. To change tides / Para cambiar las mareas</li>
+          <li>B. To count ships / Para contar barcos</li>
+          <li>C. To make ice / Para hacer hielo</li>
+          <li class="correct">D. To see trends rather than single snapshots / Para ver tendencias y no fotos instantáneas</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: D</div>
+      </div>
+
+    </div>
+  </div><!-- /mcq -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="progress-label">S17·L05 of 704</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:73.44%"></div>
+    </div>
+    <div class="progress-pct">73.44%</div>
+  </div>
+
+</div><!-- /card -->
+<script id="std-nav-js">
+  (function(){
+    var toggle=document.getElementById('nav-toggle');
+    var nav=document.getElementById('main-nav');
+    var navLinks=document.getElementById('nav-links');
+    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
+
+    function closeAllDropdowns(){
+      dropdowns.forEach(function(d){
+        d.classList.remove('open');
+        var caret=d.querySelector('.dropdown-caret');
+        var label=d.querySelector('.nav-group-label');
+        if(caret)caret.setAttribute('aria-expanded','false');
+        if(label)label.setAttribute('aria-expanded','false');
+      });
+    }
+
+    function closeMenu(){
+      if(navLinks)navLinks.classList.remove('open');
+      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
+      closeAllDropdowns();
+    }
+    function openMenu(){
+      if(navLinks)navLinks.classList.add('open');
+      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
+    }
+
+    if(toggle&&nav&&navLinks){
+      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
+      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
+      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
+      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
+    }
+
+    dropdowns.forEach(function(dropdown){
+      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
+      if(!trigger)return;
+      trigger.addEventListener('click',function(e){
+        e.stopPropagation();
+        e.preventDefault();
+        var isOpen=dropdown.classList.contains('open');
+        closeAllDropdowns();
+        if(!isOpen){
+          dropdown.classList.add('open');
+          trigger.setAttribute('aria-expanded','true');
+        }
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
+
