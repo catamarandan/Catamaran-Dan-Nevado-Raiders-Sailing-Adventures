@@ -12,66 +12,86 @@
     --ocean-teal: #0a6e8a;
     --ocean-cyan: #1ac8c8;
     --ocean-foam: #b8f0ec;
+    --sand:       #f5e9d0;
     --coral:      #e86040;
     --gold:       #f0b429;
+    --green:      #3ecf8e;
     --text-light: #e8f4f8;
     --text-dim:   #8ab8cc;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0d1a2a; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; font-family: 'DM Sans', sans-serif; }
-  .card { width: 100%; max-width: 960px; background: var(--ocean-deep); border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden; box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2); }
+  body {
+    background: #0d1a2a;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
+  }
+  .card {
+    width: 100%; max-width: 960px;
+    background: var(--ocean-deep);
+    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
+    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
+  }
   .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
   .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
   .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
   .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
   .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; border: 1px solid rgba(26,200,200,0.3); color: var(--ocean-cyan); background: rgba(26,200,200,0.06); }
-  .tag.coral { border-color: rgba(232,96,64,0.4); color: #f08060; background: rgba(232,96,64,0.06); }
-  .tag.gold  { border-color: rgba(240,180,41,0.4); color: var(--gold); background: rgba(240,180,41,0.06); }
-  .tag.draft { border-color: rgba(240,180,41,0.6); color: var(--gold); background: rgba(240,180,41,0.12); }
-  .header-visual { background: #020c17; position: relative; overflow: hidden; }
-  .header-visual svg { width: 100%; height: 100%; display: block; }
-  .body { display: grid; grid-template-columns: 1fr 1fr; }
-  .lecture-panel { padding: 32px 36px; border-right: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ocean-cyan); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-  .panel-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(26,200,200,0.3), transparent); }
-  .lang-block { margin-bottom: 24px; }
-  .lang-flag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-  .lecture-text { font-size: 12.5px; font-weight: 300; line-height: 1.75; color: rgba(232,244,248,0.82); }
-  .lang-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(26,200,200,0.2), transparent); margin: 20px 0; }
-  .caribbean-panel { padding: 32px 36px; background: rgba(10,110,138,0.05); }
-  .caribbean-highlight { background: linear-gradient(135deg, rgba(10,110,138,0.18), rgba(4,41,74,0.3)); border-left: 3px solid var(--ocean-cyan); border-radius: 0 3px 3px 0; padding: 14px 16px; margin-bottom: 20px; }
-  .caribbean-highlight p { font-size: 12px; line-height: 1.7; color: var(--ocean-foam); font-weight: 300; }
-  .region-list { list-style: none; margin-top: 10px; }
-  .region-list li { font-size: 11.5px; color: var(--text-dim); padding: 5px 0; border-bottom: 1px solid rgba(26,200,200,0.07); display: flex; gap: 10px; line-height: 1.5; }
-  .region-list li::before { content: '›'; color: var(--ocean-cyan); font-size: 14px; line-height: 1.3; flex-shrink: 0; }
-  .verify { color: var(--gold); font-family: 'DM Mono', monospace; font-size: 10px; }
-  .mcq-section { grid-column: 1 / -1; padding: 28px 36px 36px; background: rgba(2,15,30,0.6); border-top: 1px solid rgba(26,200,200,0.1); }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 16px; }
-  .mcq-card { background: rgba(4,41,74,0.25); border: 1px solid rgba(26,200,200,0.1); border-radius: 3px; padding: 18px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); margin-bottom: 10px; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 12px; font-weight: 500; min-height: 50px; }
-  .mcq-q.es { font-weight: 300; color: rgba(232,244,248,0.75); }
-  .mcq-options { list-style: none; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: rgba(232,244,248,0.65); padding: 4px 0; display: flex; gap: 8px; line-height: 1.4; }
-  .opt-letter { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-dim); flex-shrink: 0; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 10px; padding: 6px 10px; background: rgba(26,200,200,0.1); border-left: 2px solid var(--ocean-cyan); color: var(--ocean-cyan); letter-spacing: 0.05em; line-height: 1.5; }
-  .mcq-divider { height: 10px; border-top: 1px solid rgba(26,200,200,0.1); margin: 10px 0 8px; }
-  .footer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 36px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); }
-  .footer-left { font-family: 'DM Mono', monospace; font-size: 9px; color: rgba(138,184,204,0.4); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar { width: 200px; height: 2px; background: rgba(26,200,200,0.1); border-radius: 1px; overflow: hidden; }
-  .progress-fill { width: 0%; height: 100%; background: var(--ocean-cyan); border-radius: 1px; }
-  .footer-right { font-family: 'DM Mono', monospace; font-size: 9px; color: rgba(138,184,204,0.4); letter-spacing: 0.1em; }
-  @media (max-width: 900px) {
-    body { padding: 16px 10px; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
+  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
+  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
+  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
+  .lang-block { margin-bottom: 28px; }
+  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
+  .flag-label span { font-size: 14px; }
+  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
+  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
+  .lang-block .hl { color: var(--gold); font-weight: 500; }
+  .lang-block .cr { color: var(--coral); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
+  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
+  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
+  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
+  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
+  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .app-panel .panel-label { color: var(--gold); }
+  .app-panel ul { list-style: none; padding: 0; }
+  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
+  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
+  .app-panel ul li:last-child { border-bottom: none; }
+  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
+  .app-panel .cr { color: var(--coral); font-weight: 500; }
+  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
+  .mcq-section .panel-label { margin-bottom: 24px; }
+  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
+  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
+  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
+  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
+  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
+  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
+  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
+  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
+  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
+  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
+  @media(max-width:700px){
     .header { grid-template-columns: 1fr; }
-    .body { display: block; }
-    .lecture-panel { border-right: none; border-bottom: 1px solid rgba(26,200,200,0.1); }
-    .caribbean-panel { border-top: 2px solid rgba(26,200,200,0.3); padding-top: 24px; }
+    .header-svg { display: none; }
     .mcq-grid { grid-template-columns: 1fr; }
-    .footer { flex-direction: column; align-items: flex-start; }
-    .progress-bar { width: 100%; }
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -182,186 +202,151 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
   </div>
 </nav>
 
+
 <div class="card">
 
+  <!-- HEADER -->
   <div class="header">
     <div class="header-text">
       <div>
-        <div class="breadcrumb">Section 05 · Lesson 17 · Marine Ecology</div>
-        <h1 class="lesson-title">Modeling</h1>
-        <div class="lesson-subtitle">Modelado de Sistemas Marinos</div>
+        <div class="breadcrumb">Section 05 · Sección 05 · Lesson 17 · Lección 17 · Marine Ecology · Ecología Marina · Lesson 145 of 704</div>
+        <div class="lesson-title">Modeling <span class="title-es">/ Modelado de Sistemas Marinos</span></div>
+        <div class="lesson-subtitle">Inputs · assumptions · forecasts · uncertainty · validation / Entradas · supuestos · pronósticos · incertidumbre · validación</div>
       </div>
       <div class="tag-row">
-        <span class="tag">Introductory</span>
-        <span class="tag coral">Western Caribbean</span>
-        <span class="tag gold">Bilingual EN · ES</span>
-        <span class="tag">3 MCQs</span>
-        <span class="tag draft">Draft · Verify</span>
+        <span class="tag tag-blue">Inputs / Entradas</span>
+        <span class="tag tag-gold">Assumptions / Supuestos</span>
+        <span class="tag tag-coral">Forecasts / Pronósticos</span>
+        <span class="tag tag-green">Validation / Validación</span>
       </div>
     </div>
-
-    <div class="header-visual">
-      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
-        <rect width="380" height="260" fill="#031523"/>
-        <rect x="0" y="0" width="200" height="22" fill="rgba(2,15,30,0.7)"/>
-        <text x="8" y="14" fill="rgba(26,200,200,0.8)" font-family="monospace" font-size="9" letter-spacing="1.5">INPUTS  →  MODEL  →  OUTPUT  →  CHECK</text>
-        <rect x="20" y="60" width="90" height="120" fill="rgba(240,180,41,0.1)" stroke="rgba(240,180,41,0.5)"/>
-        <text x="65" y="80" fill="rgba(232,244,248,0.8)" font-family="monospace" font-size="7.5" text-anchor="middle">Inputs</text>
-        <text x="65" y="98" fill="rgba(232,244,248,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">temperature</text>
-        <text x="65" y="112" fill="rgba(232,244,248,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">nutrients</text>
-        <text x="65" y="126" fill="rgba(232,244,248,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">currents</text>
-        <rect x="145" y="60" width="90" height="120" fill="rgba(10,110,138,0.2)" stroke="rgba(26,200,200,0.5)"/>
-        <text x="190" y="88" fill="rgba(232,244,248,0.8)" font-family="monospace" font-size="7.5" text-anchor="middle">Model</text>
-        <text x="190" y="106" fill="rgba(232,244,248,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">assumptions</text>
-        <text x="190" y="120" fill="rgba(232,244,248,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">thresholds</text>
-        <rect x="270" y="60" width="90" height="120" fill="rgba(232,96,64,0.1)" stroke="rgba(232,96,64,0.5)"/>
-        <text x="315" y="88" fill="rgba(232,244,248,0.8)" font-family="monospace" font-size="7.5" text-anchor="middle">Output</text>
-        <text x="315" y="106" fill="rgba(232,244,248,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">forecast</text>
-        <text x="315" y="120" fill="rgba(232,244,248,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">uncertainty</text>
-        <path d="M110,120 L145,120" stroke="rgba(26,200,200,0.6)" stroke-width="1.2"/>
-        <path d="M235,120 L270,120" stroke="rgba(26,200,200,0.6)" stroke-width="1.2"/>
-        <path d="M315,180 L315,215 L65,215 L65,180" stroke="rgba(232,96,64,0.5)" stroke-width="1" stroke-dasharray="3,3" fill="none"/>
-        <text x="190" y="232" fill="rgba(232,96,64,0.8)" font-family="monospace" font-size="7" text-anchor="middle">compare against observations</text>
-        <g stroke="rgba(26,200,200,0.3)" stroke-width="1" fill="none">
-          <path d="M0,260 L12,260 L12,254"/>
-          <path d="M380,260 L368,260 L368,254"/>
-        </g>
-      </svg>
+    <div class="header-svg">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
+<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
+<rect width="340" height="220" fill="url(#colG)"/>
+<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">MEAN ABSOLUTE ERROR</text>
+<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
+<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
+<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">MAE = Σ |Fᵢ − Oᵢ| / n</text>
+<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">Fᵢ  forecast value  ·  Oᵢ  observed value</text>
+<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">n  number of comparisons  ·  MAE  mean absolute error</text>
+<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">errors = +2, −1, +3  →  MAE = 2</text>
+</svg>
     </div>
-  </div>
+  </div><!-- /header -->
 
-  <div class="body">
-
-    <div class="lecture-panel">
-      <div class="panel-label">Lecture Text</div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇺🇸 English</div>
-        <p class="lecture-text">
-          A <em>model</em> is a simplified representation of a system, used to ask what might happen under conditions we have not observed. Models take inputs such as temperature, nutrient supply or currents, apply rules or equations that describe how the system behaves, and produce outputs such as forecasts or risk estimates. Every model rests on assumptions, and its usefulness depends on whether those assumptions hold where the model is applied. Models are therefore tested against observations: a forecast that repeatedly misses real events signals a problem with the model, its inputs, or its assumptions. Uncertainty should be reported with every output, because the range of plausible results is often as important as the central estimate. A model is a tool for organizing understanding and planning monitoring, not a substitute for the data that calibrate it.
-        </p>
-      </div>
-
-      <div class="lang-divider"></div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇲🇽 Español</div>
-        <p class="lecture-text">
-          Un <em>modelo</em> es una representación simplificada de un sistema, que se usa para preguntar qué podría ocurrir en condiciones que aún no hemos observado. Los modelos toman entradas como la temperatura, el suministro de nutrientes o las corrientes, aplican reglas o ecuaciones que describen cómo se comporta el sistema, y producen salidas como pronósticos o estimaciones de riesgo. Todo modelo descansa en supuestos, y su utilidad depende de que esos supuestos se cumplan donde se aplica. Por eso los modelos se contrastan con observaciones: un pronóstico que falla repetidamente ante eventos reales señala un problema con el modelo, sus datos de entrada o sus supuestos. La incertidumbre debe informarse junto con cada resultado, porque el rango de resultados plausibles suele ser tan importante como la estimación central. Un modelo es una herramienta para organizar la comprensión y planear el monitoreo, no un sustituto de los datos que lo calibran.
-        </p>
-      </div>
+  <!-- LECTURE PANEL -->
+  <div class="panel">
+    <div class="panel-label">▸ Lecture — Marine Ecology: Modeling / Lectura — Ecología Marina: Modelado de Sistemas Marinos</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <p>A model is a simplified representation of a system, used to ask what might happen under conditions we have not observed.</p>
+      <p>Models take inputs such as temperature, nutrient supply or currents, apply rules or equations that describe how the system behaves, and produce outputs such as forecasts or risk estimates.</p>
+      <p>Every model rests on assumptions, and its usefulness depends on whether those assumptions hold where the model is applied.</p>
+      <p>Models are therefore tested against observations: a forecast that repeatedly misses real events signals a problem with the model, its inputs, or its assumptions.</p>
+      <p>Uncertainty should be reported with every output, because the range of plausible results is often as important as the central estimate.</p>
+      <p>A model is a tool for organizing understanding and planning monitoring, not a substitute for the data that calibrate it.</p>
     </div>
 
-    <div class="caribbean-panel">
-      <div class="panel-label">Western Caribbean Application · Aplicación en el Caribe Occidental</div>
 
-      <div class="lang-flag" style="margin-bottom:10px;">🇺🇸 English</div>
-      <div class="caribbean-highlight">
-        <p>
-          Models are widely used in the Caribbean to convert measurements into warnings, but their outputs depend on the thresholds and assumptions behind them.
-        </p>
-      </div>
-      <ul class="region-list" style="margin-bottom:20px;">
+    <hr class="divider">
+
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <p>Un modelo es una representación simplificada de un sistema, que se usa para preguntar qué podría ocurrir en condiciones que aún no hemos observado.</p>
+      <p>Los modelos toman entradas como la temperatura, el suministro de nutrientes o las corrientes, aplican reglas o ecuaciones que describen cómo se comporta el sistema, y producen salidas como pronósticos o estimaciones de riesgo.</p>
+      <p>Todo modelo descansa en supuestos, y su utilidad depende de que esos supuestos se cumplan donde se aplica.</p>
+      <p>Por eso los modelos se contrastan con observaciones: un pronóstico que falla repetidamente ante eventos reales señala un problema con el modelo, sus datos de entrada o sus supuestos.</p>
+      <p>La incertidumbre debe informarse junto con cada resultado, porque el rango de resultados plausibles suele ser tan importante como la estimación central.</p>
+      <p>Un modelo es una herramienta para organizar la comprensión y planear el monitoreo, no un sustituto de los datos que lo calibran.</p>
+    </div>
+  </div><!-- /lecture panel -->
+
+  <!-- APPLICATION PANEL -->
+  <div class="app-panel">
+    <div class="panel-label">▸ Application — GROAN Field Protocol &amp; Data Labeling / Aplicación — Protocolo de campo GROAN y etiquetado de datos</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <ul>
+        <li>Models are widely used in the Caribbean to convert measurements into warnings, but their outputs depend on the thresholds and assumptions behind them.</li>
         <li>NOAA Coral Reef Watch is a model-based product: it compares sea surface temperature with a threshold set at the maximum monthly mean plus 1 °C, and issues alerts when accumulated degree heating weeks reach 4 (Alert Level 1) or 8 (Alert Level 2).</li>
-        <li>Larval transport in the Mesoamerican reef region has been estimated from currents and drifter tracks, which are rough proxies because drifters cannot reproduce larval behaviour. The study rests on about two years of sampling. <span class="verify">[Verify: model uncertainty ranges]</span></li>
-        <li>Models of reef condition should be checked against field surveys such as the Bocas del Toro work, which measured 12 fringing reefs directly. <span class="verify">[Verify: whether any model was tested against those surveys]</span></li>
+        <li>Larval transport in the Mesoamerican reef region has been estimated from currents and drifter tracks, which are rough proxies because drifters cannot reproduce larval behaviour.</li>
+        <li>Models of reef condition should be checked against field surveys such as the Bocas del Toro work, which measured 12 fringing reefs directly.</li>
+        <li>Model uncertainty ranges, and whether any model was tested against those surveys, should be confirmed before the outputs guide decisions.</li>
       </ul>
+    </div>
 
-      <div class="lang-divider"></div>
+    <hr class="divider">
 
-      <div class="lang-flag" style="margin: 12px 0 10px;">🇲🇽 Español</div>
-      <div class="caribbean-highlight">
-        <p>
-          Los modelos se usan ampliamente en el Caribe para convertir mediciones en alertas, pero sus resultados dependen de los umbrales y supuestos que los sostienen.
-        </p>
-      </div>
-      <ul class="region-list">
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <ul>
+        <li>Los modelos se usan ampliamente en el Caribe para convertir mediciones en alertas, pero sus resultados dependen de los umbrales y supuestos que los sostienen.</li>
         <li>El Coral Reef Watch de la NOAA es un producto basado en modelos: compara la temperatura superficial del mar con un umbral fijado en la temperatura media mensual máxima más 1 °C, y emite alertas cuando las semanas de calentamiento acumuladas alcanzan 4 (nivel de alerta 1) u 8 (nivel de alerta 2).</li>
-        <li>El transporte larvario en la región del arrecife mesoamericano se ha estimado a partir de corrientes y trayectorias de boyas, que son aproximaciones gruesas porque las boyas no pueden reproducir el comportamiento de las larvas. El estudio se basa en unos dos años de muestreo. <span class="verify">[Verificar: rangos de incertidumbre de los modelos]</span></li>
-        <li>Los modelos del estado de los arrecifes deben contrastarse con censos de campo, como el trabajo de Bocas del Toro, que midió 12 arrecifes costeros directamente. <span class="verify">[Verificar: si algún modelo se contrastó con esos censos]</span></li>
+        <li>El transporte larvario en la región del arrecife mesoamericano se ha estimado a partir de corrientes y trayectorias de boyas, que son aproximaciones gruesas porque las boyas no pueden reproducir el comportamiento de las larvas.</li>
+        <li>Los modelos del estado de los arrecifes deben contrastarse con censos de campo, como el trabajo de Bocas del Toro, que midió 12 arrecifes costeros directamente.</li>
+        <li>Los rangos de incertidumbre de los modelos, y si algún modelo se contrastó con esos censos, deben confirmarse antes de que los resultados guíen decisiones.</li>
       </ul>
     </div>
+  </div><!-- /app panel -->
 
-    <div class="mcq-section">
-      <div class="panel-label">Assessment — Multiple Choice Questions</div>
+  <!-- MCQ SECTION -->
+  <div class="mcq-section">
+    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
+    <div class="mcq-grid">
 
-      <div class="mcq-grid">
-
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  01 / 03</div>
-          <div class="mcq-q">🇺🇸 Why are model outputs tested against observations?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Repeated misses reveal problems with the model, its inputs or its assumptions</li>
-            <li><span class="opt-letter">B.</span> Observations are never useful</li>
-            <li><span class="opt-letter">C.</span> Models do not need inputs</li>
-            <li><span class="opt-letter">D.</span> Testing makes the model more certain by default</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: A — Comparison with observations shows whether the model is reliable.</div>
-          <div class="mcq-divider"></div>
-          <div class="mcq-q es">🇲🇽 ¿Por qué los resultados de un modelo se contrastan con observaciones?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Los fallos repetidos revelan problemas con el modelo, sus entradas o sus supuestos</li>
-            <li><span class="opt-letter">B.</span> Las observaciones nunca son útiles</li>
-            <li><span class="opt-letter">C.</span> Los modelos no necesitan entradas</li>
-            <li><span class="opt-letter">D.</span> Contrastar hace que el modelo sea más seguro por defecto</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: A — La comparación con observaciones muestra si el modelo es confiable.</div>
-        </div>
-
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  02 / 03</div>
-          <div class="mcq-q">🇺🇸 What two thresholds define NOAA Coral Reef Watch bleaching alert levels 1 and 2?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> 1 and 2 degree heating weeks</li>
-            <li><span class="opt-letter">B.</span> 4 and 8 degree heating weeks</li>
-            <li><span class="opt-letter">C.</span> 40 and 80 metres depth</li>
-            <li><span class="opt-letter">D.</span> 10% and 20% salinity</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: B — Alerts are triggered at 4 and 8 degree heating weeks.</div>
-          <div class="mcq-divider"></div>
-          <div class="mcq-q es">🇲🇽 ¿Qué dos umbrales definen los niveles de alerta 1 y 2 de blanqueamiento del Coral Reef Watch de la NOAA?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> 1 y 2 semanas de calentamiento</li>
-            <li><span class="opt-letter">B.</span> 4 y 8 semanas de calentamiento</li>
-            <li><span class="opt-letter">C.</span> 40 y 80 metros de profundidad</li>
-            <li><span class="opt-letter">D.</span> 10% y 20% de salinidad</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: B — Las alertas se activan a 4 y 8 semanas de calentamiento.</div>
-        </div>
-
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  03 / 03</div>
-          <div class="mcq-q">🇺🇸 Why should a model's output be reported with uncertainty?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> The range of plausible results can matter as much as the central estimate</li>
-            <li><span class="opt-letter">B.</span> Uncertainty makes outputs illegal</li>
-            <li><span class="opt-letter">C.</span> Models never produce a range</li>
-            <li><span class="opt-letter">D.</span> Uncertainty only matters for fish</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: A — The spread of plausible outcomes informs how much confidence to place in a forecast.</div>
-          <div class="mcq-divider"></div>
-          <div class="mcq-q es">🇲🇽 ¿Por qué debe informarse la incertidumbre de un resultado de modelo?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> El rango de resultados plausibles puede importar tanto como la estimación central</li>
-            <li><span class="opt-letter">B.</span> La incertidumbre hace ilegales los resultados</li>
-            <li><span class="opt-letter">C.</span> Los modelos nunca producen un rango</li>
-            <li><span class="opt-letter">D.</span> La incertidumbre solo importa para los peces</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: A — La dispersión de resultados plausibles indica cuánta confianza dar a un pronóstico.</div>
-        </div>
-
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
+        <div class="mcq-q">Why are model outputs tested against observations?</div>
+        <div class="mcq-q-es">¿Por qué los resultados de un modelo se contrastan con observaciones?</div>
+        <ul class="mcq-options">
+          <li>A. Observations are never useful / Las observaciones nunca son útiles</li>
+          <li class="correct">B. Repeated misses reveal problems with the model, its inputs or its assumptions / Los fallos repetidos revelan problemas con el modelo, sus entradas o sus supuestos</li>
+          <li>C. Models do not need inputs / Los modelos no necesitan entradas</li>
+          <li>D. Testing makes the model more certain by default / Contrastar hace que el modelo sea más seguro por defecto</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: B</div>
       </div>
-    </div>
 
-    <div class="footer">
-      <div class="footer-left">Mesoamerican Reef Curriculum · Section 05 · Lesson 17 · Global index [TBD] of 704 · DRAFT — facts checked, expert review pending</div>
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-      <div class="footer-right">S05 · L17 · EN/ES · MCQ ×3</div>
-    </div>
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
+        <div class="mcq-q">What two thresholds define NOAA Coral Reef Watch bleaching alert levels 1 and 2?</div>
+        <div class="mcq-q-es">¿Qué dos umbrales definen los niveles de alerta 1 y 2 de blanqueamiento del Coral Reef Watch de la NOAA?</div>
+        <ul class="mcq-options">
+          <li>A. 1 and 2 degree heating weeks / 1 y 2 semanas de calentamiento</li>
+          <li>B. 40 and 80 metres depth / 40 y 80 metros de profundidad</li>
+          <li class="correct">C. 4 and 8 degree heating weeks / 4 y 8 semanas de calentamiento</li>
+          <li>D. 10% and 20% salinity / 10% y 20% de salinidad</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: C</div>
+      </div>
 
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
+        <div class="mcq-q">Why should a model's output be reported with uncertainty?</div>
+        <div class="mcq-q-es">¿Por qué debe informarse la incertidumbre de un resultado de modelo?</div>
+        <ul class="mcq-options">
+          <li>A. Uncertainty makes outputs illegal / La incertidumbre hace ilegales los resultados</li>
+          <li>B. Models never produce a range / Los modelos nunca producen un rango</li>
+          <li>C. Uncertainty only matters for fish / La incertidumbre solo importa para los peces</li>
+          <li class="correct">D. The range of plausible results can matter as much as the central estimate / El rango de resultados plausibles puede importar tanto como la estimación central</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: D</div>
+      </div>
+
+    </div>
+  </div><!-- /mcq -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="progress-label">S05·L17 of 704</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:20.60%"></div>
+    </div>
+    <div class="progress-pct">20.60%</div>
   </div>
 
-</div>
+</div><!-- /card -->
 <script id="std-nav-js">
   (function(){
     var toggle=document.getElementById('nav-toggle');
@@ -415,3 +400,4 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
 </script>
 </body>
 </html>
+
