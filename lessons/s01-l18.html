@@ -15,285 +15,83 @@
     --sand:       #f5e9d0;
     --coral:      #e86040;
     --gold:       #f0b429;
+    --green:      #3ecf8e;
     --text-light: #e8f4f8;
     --text-dim:   #8ab8cc;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     background: #0d1a2a;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px 20px;
-    font-family: 'DM Sans', sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
   }
-
   .card {
-    width: 100%;
-    max-width: 960px;
+    width: 100%; max-width: 960px;
     background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2);
-    border-radius: 4px;
-    overflow: hidden;
+    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
     box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
   }
-
-  /* ── HEADER ── */
-  .header {
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    min-height: 260px;
-    border-bottom: 1px solid rgba(26,200,200,0.15);
-  }
-
-  .header-text {
-    padding: 36px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #020f1e 0%, #04294a 100%);
-  }
-
-  .breadcrumb {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--ocean-cyan);
-    text-transform: uppercase;
-    opacity: 0.8;
-  }
-
-  .lesson-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--text-light);
-    line-height: 1.15;
-    margin: 8px 0 4px;
-  }
-
-  .lesson-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--ocean-foam);
-    opacity: 0.7;
-  }
-
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-    border: 1px solid rgba(26,200,200,0.3);
-    color: var(--ocean-cyan);
-    background: rgba(26,200,200,0.06);
-  }
-
-  .tag.coral { border-color: rgba(232,96,64,0.4); color: #f08060; background: rgba(232,96,64,0.06); }
-  .tag.gold  { border-color: rgba(240,180,41,0.4); color: var(--gold); background: rgba(240,180,41,0.06); }
-
-  .header-visual { background: #020c17; position: relative; overflow: hidden; }
-  .header-visual svg { width: 100%; height: 100%; display: block; }
-
-  /* ── BODY LAYOUT ── */
-  .body { display: grid; grid-template-columns: 1fr 1fr; }
-
-  /* ── LECTURE PANEL ── */
-  .lecture-panel { padding: 32px 36px; border-right: 1px solid rgba(26,200,200,0.1); }
-
-  .panel-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--ocean-cyan);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .panel-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(26,200,200,0.3), transparent);
-  }
-
-  .lang-block { margin-bottom: 24px; }
-
-  .lang-flag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  .lecture-text {
-    font-size: 12.5px;
-    font-weight: 300;
-    line-height: 1.75;
-    color: rgba(232,244,248,0.82);
-  }
-
-  .lang-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(26,200,200,0.2), transparent);
-    margin: 20px 0;
-  }
-
-  /* ── CARIBBEAN PANEL ── */
-  .caribbean-panel { padding: 32px 36px; background: rgba(10,110,138,0.05); }
-
-  .caribbean-highlight {
-    background: linear-gradient(135deg, rgba(10,110,138,0.18), rgba(4,41,74,0.3));
-    border-left: 3px solid var(--ocean-cyan);
-    border-radius: 0 3px 3px 0;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-  }
-
-  .caribbean-highlight p {
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--ocean-foam);
-    font-weight: 300;
-  }
-
-  .region-list { list-style: none; margin-top: 10px; }
-
-  .region-list li {
-    font-size: 11.5px;
-    color: var(--text-dim);
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(26,200,200,0.07);
-    display: flex;
-    gap: 10px;
-    line-height: 1.5;
-  }
-
-  .region-list li::before {
-    content: '›';
-    color: var(--ocean-cyan);
-    font-size: 14px;
-    line-height: 1.3;
-    flex-shrink: 0;
-  }
-
-  /* ── MCQ SECTION ── */
-  .mcq-section {
-    grid-column: 1 / -1;
-    padding: 28px 36px 36px;
-    background: rgba(2,15,30,0.6);
-    border-top: 1px solid rgba(26,200,200,0.1);
-  }
-
-  .mcq-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 16px;
-  }
-
-  .mcq-card {
-    background: rgba(4,41,74,0.25);
-    border: 1px solid rgba(26,200,200,0.1);
-    border-radius: 3px;
-    padding: 18px;
-  }
-
-  .mcq-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    color: var(--ocean-cyan);
-    margin-bottom: 10px;
-  }
-
-  .mcq-q {
-    font-size: 12px;
-    color: var(--text-light);
-    line-height: 1.55;
-    margin-bottom: 12px;
-    font-weight: 500;
-    min-height: 50px;
-  }
-
-  .mcq-options { list-style: none; margin-bottom: 12px; }
-
-  .mcq-options li {
-    font-size: 11px;
-    color: rgba(232,244,248,0.65);
-    padding: 4px 0;
-    display: flex;
-    gap: 8px;
-    line-height: 1.4;
-  }
-
-  .opt-letter {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--text-dim);
-    flex-shrink: 0;
-  }
-
-  .mcq-answer {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    padding: 6px 10px;
-    background: rgba(26,200,200,0.1);
-    border-left: 2px solid var(--ocean-cyan);
-    color: var(--ocean-cyan);
-    letter-spacing: 0.05em;
-  }
-
-  /* ── FOOTER ── */
-  .footer {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 36px;
-    background: rgba(2,15,30,0.8);
-    border-top: 1px solid rgba(26,200,200,0.08);
-  }
-
-  .footer-left {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(138,184,204,0.4);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  .progress-bar { width: 200px; height: 2px; background: rgba(26,200,200,0.1); border-radius: 1px; overflow: hidden; }
-  .progress-fill { width: 2.56%; height: 100%; background: var(--ocean-cyan); border-radius: 1px; }
-
-  .footer-right {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(138,184,204,0.4);
-    letter-spacing: 0.1em;
-  }
-
-  @media (max-width: 900px) {
-    body { padding: 16px 10px; }
+  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
+  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
+  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
+  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
+  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
+  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
+  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
+  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
+  .lang-block { margin-bottom: 28px; }
+  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
+  .flag-label span { font-size: 14px; }
+  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
+  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
+  .lang-block .hl { color: var(--gold); font-weight: 500; }
+  .lang-block .cr { color: var(--coral); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
+  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
+  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
+  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
+  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
+  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .app-panel .panel-label { color: var(--gold); }
+  .app-panel ul { list-style: none; padding: 0; }
+  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
+  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
+  .app-panel ul li:last-child { border-bottom: none; }
+  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
+  .app-panel .cr { color: var(--coral); font-weight: 500; }
+  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
+  .mcq-section .panel-label { margin-bottom: 24px; }
+  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
+  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
+  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
+  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
+  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
+  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
+  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
+  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
+  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
+  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
+  @media(max-width:700px){
     .header { grid-template-columns: 1fr; }
-    .body { display: block; }
-    .lecture-panel { border-right: none; border-bottom: 1px solid rgba(26,200,200,0.1); }
-    .caribbean-panel { border-top: 2px solid rgba(26,200,200,0.3); margin-top: 20px; padding-top: 24px; }
+    .header-svg { display: none; }
     .mcq-grid { grid-template-columns: 1fr; }
-    .footer { flex-direction: column; gap: 10px; align-items: flex-start; }
-    .progress-bar { width: 100%; }
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -404,293 +202,141 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
   </div>
 </nav>
 
+
 <div class="card">
 
-  <!-- ═══ HEADER ═══ -->
+  <!-- HEADER -->
   <div class="header">
     <div class="header-text">
       <div>
-        <div class="breadcrumb">Section 01 · Lesson 18 · Physical Oceanography</div>
-        <h1 class="lesson-title">Applications</h1>
-        <div class="lesson-subtitle">Aplicaciones de la Oceanografía Física</div>
+        <div class="breadcrumb">Section 01 · Sección 01 · Lesson 18 · Lección 18 · Physical Oceanography · Oceanografía Física · Lesson 18 of 704</div>
+        <div class="lesson-title">Applications <span class="title-es">/ Aplicaciones</span></div>
+        <div class="lesson-subtitle">Applications of Physical Oceanography / Aplicaciones de la Oceanografía Física</div>
       </div>
       <div class="tag-row">
-        <span class="tag">Intermediate</span>
-        <span class="tag coral">Western Caribbean</span>
-        <span class="tag gold">Bilingual EN · ES</span>
-        <span class="tag">3 MCQs</span>
+        <span class="tag tag-blue">Intermediate / Intermedio</span>
+        <span class="tag tag-gold">Western Caribbean / Caribe Occidental</span>
+        <span class="tag tag-coral">Bilingual EN · ES / Bilingüe EN · ES</span>
+        <span class="tag tag-green">3 MCQs / 3 preguntas</span>
       </div>
     </div>
-
-    <!-- SVG: Sound velocity profile / SOFAR channel -->
-    <div class="header-visual">
-      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#041828"/>
-            <stop offset="100%" stop-color="#020c14"/>
-          </linearGradient>
-          <linearGradient id="ocCol" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stop-color="#0d3060"/>
-            <stop offset="50%"  stop-color="#071e40"/>
-            <stop offset="100%" stop-color="#020810"/>
-          </linearGradient>
-        </defs>
-
-        <rect width="380" height="260" fill="url(#bgGrad)"/>
-
-        <!-- Grid -->
-        <g stroke="rgba(26,200,200,0.06)" stroke-width="0.5">
-          <line x1="0" y1="65" x2="380" y2="65"/>
-          <line x1="0" y1="130" x2="380" y2="130"/>
-          <line x1="0" y1="195" x2="380" y2="195"/>
-          <line x1="95" y1="0" x2="95" y2="260"/>
-          <line x1="190" y1="0" x2="190" y2="260"/>
-          <line x1="285" y1="0" x2="285" y2="260"/>
-        </g>
-
-        <!-- Ocean column (left half) -->
-        <rect x="30" y="20" width="140" height="220" fill="url(#ocCol)" rx="1"/>
-
-        <!-- Surface line -->
-        <line x1="30" y1="20" x2="170" y2="20" stroke="rgba(26,200,200,0.7)" stroke-width="1.2"/>
-        <text x="100" y="16" fill="rgba(26,200,200,0.7)" font-family="monospace" font-size="7" text-anchor="middle" letter-spacing="0.1em">SURFACE</text>
-
-        <!-- Depth labels -->
-        <text x="26" y="24"  fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5" text-anchor="end">0</text>
-        <text x="26" y="60"  fill="rgba(138,184,204,0.55)" font-family="monospace" font-size="6.5" text-anchor="end">200m</text>
-        <text x="26" y="100" fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6.5" text-anchor="end">600m</text>
-        <text x="26" y="135" fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6.5" text-anchor="end">1000m</text>
-        <text x="26" y="175" fill="rgba(138,184,204,0.4)" font-family="monospace" font-size="6.5" text-anchor="end">1500m</text>
-        <text x="26" y="235" fill="rgba(138,184,204,0.3)" font-family="monospace" font-size="6.5" text-anchor="end">3000m</text>
-
-        <!-- Sound velocity profile curve (gold) -->
-        <path d="M148,22 Q138,35 128,58 Q118,80 108,100 Q98,118 90,132 Q86,148 90,168 Q98,185 110,200 Q122,215 136,238"
-              fill="none" stroke="rgba(240,180,41,0.85)" stroke-width="2" stroke-linecap="round"/>
-
-        <!-- SOFAR axis at ~1000m -->
-        <line x1="30" y1="132" x2="170" y2="132" stroke="rgba(26,200,200,0.5)" stroke-width="0.8" stroke-dasharray="4,2"/>
-        <text x="34" y="129" fill="rgba(26,200,200,0.8)" font-family="monospace" font-size="6.5" letter-spacing="0.08em">SOFAR axis</text>
-
-        <!-- Sound source dot at SOFAR depth -->
-        <circle cx="52" cy="132" r="3.5" fill="rgba(232,96,64,0.9)"/>
-
-        <!-- Sound rays bending back to SOFAR axis -->
-        <path d="M52,132 Q65,108 80,95 Q94,82 100,100 Q104,115 100,132"
-              fill="none" stroke="rgba(232,96,64,0.7)" stroke-width="1.2"/>
-        <path d="M52,132 Q66,118 80,112 Q92,108 96,120 Q98,127 96,132"
-              fill="none" stroke="rgba(232,96,64,0.55)" stroke-width="1"/>
-        <path d="M52,132 Q65,150 80,162 Q92,170 96,158 Q100,148 98,132"
-              fill="none" stroke="rgba(232,96,64,0.7)" stroke-width="1.2"/>
-        <path d="M52,132 Q66,158 80,175 Q94,186 100,170 Q104,155 102,132"
-              fill="none" stroke="rgba(232,96,64,0.5)" stroke-width="1"/>
-
-        <!-- Convergence zone dot -->
-        <circle cx="158" cy="132" r="2.5" fill="rgba(26,200,200,0.8)"/>
-        <text x="162" y="136" fill="rgba(26,200,200,0.7)" font-family="monospace" font-size="6">CZ</text>
-
-        <!-- Speed axis label -->
-        <text x="148" y="248" fill="rgba(240,180,41,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">1480–1530 m/s</text>
-
-        <!-- RIGHT PANEL: Key facts -->
-        <text x="285" y="18" fill="rgba(26,200,200,0.75)" font-family="monospace" font-size="8" text-anchor="middle" letter-spacing="0.1em">ACOUSTICS  ·  KEY DATA</text>
-
-        <!-- Speed comparison box -->
-        <rect x="192" y="24" width="176" height="28" rx="2" fill="rgba(26,200,200,0.08)" stroke="rgba(26,200,200,0.25)" stroke-width="0.7"/>
-        <text x="280" y="36" fill="rgba(26,200,200,0.8)" font-family="monospace" font-size="7" text-anchor="middle">~1,480–1,530 m/s in seawater</text>
-        <text x="280" y="47" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">vs. 343 m/s in air  (4–5× faster)</text>
-
-        <!-- Controls box -->
-        <rect x="192" y="58" width="176" height="46" rx="2" fill="rgba(240,180,41,0.07)" stroke="rgba(240,180,41,0.25)" stroke-width="0.7"/>
-        <text x="198" y="70" fill="rgba(240,180,41,0.8)" font-family="monospace" font-size="7">Speed ↑ with:</text>
-        <text x="198" y="82" fill="rgba(138,184,204,0.65)" font-family="monospace" font-size="6.5">+ Temperature ↑  (+4.6 m/s per °C)</text>
-        <text x="198" y="92" fill="rgba(138,184,204,0.65)" font-family="monospace" font-size="6.5">+ Salinity ↑  (+1.3 m/s per psu)</text>
-        <text x="198" y="102" fill="rgba(138,184,204,0.65)" font-family="monospace" font-size="6.5">+ Pressure/depth ↑  (+1.7 m/s/100m)</text>
-
-        <!-- SOFAR box -->
-        <rect x="192" y="110" width="176" height="34" rx="2" fill="rgba(26,200,200,0.08)" stroke="rgba(26,200,200,0.2)" stroke-width="0.7"/>
-        <text x="198" y="122" fill="rgba(26,200,200,0.75)" font-family="monospace" font-size="7">SOFAR channel  (~600–1200 m)</text>
-        <text x="198" y="132" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5">Speed minimum → sound trapped</text>
-        <text x="198" y="142" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5">Low-freq signals travel 1,000+ km</text>
-
-        <!-- Bio acoustics box -->
-        <rect x="192" y="150" width="176" height="34" rx="2" fill="rgba(232,96,64,0.07)" stroke="rgba(232,96,64,0.2)" stroke-width="0.7"/>
-        <text x="198" y="162" fill="rgba(232,96,64,0.75)" font-family="monospace" font-size="7">Blue whale song: 10–40 Hz</text>
-        <text x="198" y="172" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5">188 dB re 1 µPa — loudest animal</text>
-        <text x="198" y="182" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5">SOFAR-propagated across basins</text>
-
-        <!-- Echo sounder box -->
-        <rect x="192" y="190" width="176" height="22" rx="2" fill="rgba(184,240,236,0.06)" stroke="rgba(184,240,236,0.18)" stroke-width="0.6"/>
-        <text x="280" y="200" fill="rgba(184,240,236,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">ADCP  ·  Echo Sounder  ·  SONAR</text>
-        <text x="280" y="209" fill="rgba(184,240,236,0.45)" font-family="monospace" font-size="6" text-anchor="middle">all exploit acoustic physics</text>
-
-        <!-- TITLE BADGE -->
-        <rect x="30" y="0" width="210" height="16" fill="rgba(2,15,30,0.7)"/>
-        <text x="38" y="11" fill="rgba(26,200,200,0.8)" font-family="monospace" font-size="8" letter-spacing="0.15em">SOUND VELOCITY PROFILE  ·  SOFAR</text>
-
-        <!-- Decorative corners -->
-        <g stroke="rgba(26,200,200,0.3)" stroke-width="1" fill="none">
-          <path d="M0,0 L12,0 L12,6"/>
-          <path d="M380,0 L368,0 L368,6"/>
-          <path d="M0,260 L12,260 L12,254"/>
-          <path d="M380,260 L368,260 L368,254"/>
-        </g>
-      </svg>
+    <div class="header-svg">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
+<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
+<rect width="340" height="220" fill="url(#colG)"/>
+<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">WATER EXCHANGE RATE</text>
+<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
+<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
+<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">Q = A × v</text>
+<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">A  cross-section area (m²)  ·  v  mean velocity (m/s)</text>
+<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">Q  volume flow rate (m³/s)</text>
+<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">A = 50 m², v = 0.2 m/s  →  Q = 10 m³/s</text>
+</svg>
     </div>
   </div><!-- /header -->
 
-  <!-- ═══ BODY ═══ -->
-  <div class="body">
-
-    <!-- ── LECTURE TEXT ── -->
-    <div class="lecture-panel">
-      <div class="panel-label">Lecture Text</div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇺🇸 English</div>
-        <p class="lecture-text">
-          While light is rapidly extinguished beneath the ocean surface, sound propagates with remarkable efficiency through seawater. Sound travels approximately 1,480–1,530 m/s in the ocean — roughly four to five times faster than in air — because water is far less compressible, transmitting pressure waves more readily. This makes acoustics the ocean's dominant long-range information carrier, exploited by marine mammals, naval technology, and scientists alike.
-          <br><br>
-          The speed of sound in seawater depends on three variables: temperature (strongest effect near the surface — speed increases ~4.6 m/s per °C), salinity (speed increases ~1.3 m/s per psu), and pressure/depth (speed increases ~1.7 m/s per 100 m). The interplay of these three factors creates a characteristic sound velocity profile (SVP) that controls how sound rays bend — a process called acoustic refraction.
-          <br><br>
-          The most important acoustic feature of the ocean is the SOFAR channel (Sound Fixing and Ranging). The depth where sound speed reaches a minimum — typically 600–1,200 m — defines the SOFAR channel axis. Sound rays emitted at this depth are refracted back toward the axis from above and below, creating a natural acoustic waveguide that can carry low-frequency sounds thousands of kilometers with minimal loss. Anthropogenic ocean noise from shipping, seismic air guns, and military sonar has increased dramatically over the past century, masking marine mammal communication and causing displacement and injury.
-        </p>
-      </div>
-
-      <div class="lang-divider"></div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇲🇽 Español</div>
-        <p class="lecture-text">
-          Mientras que la luz se extingue rápidamente bajo la superficie del océano, el sonido se propaga con notable eficiencia a través del agua de mar. El sonido viaja aproximadamente 1,480–1,530 m/s en el océano — unas cuatro a cinco veces más rápido que en el aire — porque el agua es mucho menos compresible y transmite ondas de presión más fácilmente. Esto convierte a la acústica en el principal portador de información de largo alcance del océano.
-          <br><br>
-          La velocidad del sonido en el agua de mar depende de tres variables: temperatura (efecto más fuerte cerca de la superficie — la velocidad aumenta ~4.6 m/s por °C), salinidad (la velocidad aumenta ~1.3 m/s por psu) y presión/profundidad (la velocidad aumenta ~1.7 m/s por 100 m). La interacción de estos tres factores crea un perfil de velocidad del sonido (PVS) que controla cómo se doblan los rayos acústicos — un proceso llamado refracción acústica.
-          <br><br>
-          La característica acústica más importante del océano es el canal SOFAR. La profundidad donde la velocidad del sonido alcanza un mínimo — típicamente 600–1,200 m — define el eje del canal SOFAR. Los rayos de sonido emitidos a esta profundidad son refractados de regreso hacia el eje, creando una guía de ondas acústica natural que puede transportar sonidos de baja frecuencia miles de kilómetros con pérdida mínima. El ruido oceánico antropogénico del transporte marítimo, los cañones de aire sísmico y el sonar militar ha aumentado dramáticamente, enmascarando la comunicación de los mamíferos marinos y causando desplazamiento y lesiones.
-        </p>
-      </div>
+  <!-- LECTURE PANEL -->
+  <div class="panel">
+    <div class="panel-label">▸ Lecture — Physical Oceanography: Applications / Lectura — Oceanografía Física: Aplicaciones</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <p>While light is rapidly extinguished beneath the ocean surface, sound propagates with remarkable efficiency through seawater. Sound travels approximately 1,480–1,530 m/s in the ocean — roughly four to five times faster than in air — because water is far less compressible, transmitting pressure waves more readily. This makes acoustics the ocean's dominant long-range information carrier, exploited by marine mammals, naval technology, and scientists alike. The speed of sound in seawater depends on three variables: temperature (strongest effect near the surface — speed increases ~4.6 m/s per °C), salinity (speed increases ~1.3 m/s per psu), and pressure/depth (speed increases ~1.7 m/s per 100 m). The interplay of these three factors creates a characteristic sound velocity profile (SVP) that controls how sound rays bend — a process called acoustic refraction. The most important acoustic feature of the ocean is the SOFAR channel (Sound Fixing and Ranging). The depth where sound speed reaches a minimum — typically 600–1,200 m — defines the SOFAR channel axis. Sound rays emitted at this depth are refracted back toward the axis from above and below, creating a natural acoustic waveguide that can carry low-frequency sounds thousands of kilometers with minimal loss. Anthropogenic ocean noise from shipping, seismic air guns, and military sonar has increased dramatically over the past century, masking marine mammal communication and causing displacement and injury.</p>
     </div>
 
-    <!-- ── WESTERN CARIBBEAN APPLICATION ── -->
-    <div class="caribbean-panel">
-      <div class="panel-label">Western Caribbean Application · Aplicación en el Caribe Occidental</div>
 
-      <!-- ENGLISH -->
-      <div class="lang-flag" style="margin-bottom:10px;">🇺🇸 English</div>
-      <div class="caribbean-highlight">
-        <p>
-          The Western Caribbean is an acoustically rich and increasingly noisy environment. The deep Cayman Trough — reaching 7,686 m, the deepest point in the Caribbean — supports a well-defined SOFAR channel, while the shallow Belize barrier reef creates a completely different shallow-water acoustic landscape dominated by biological sound.
-        </p>
-      </div>
-      <ul class="region-list" style="margin-bottom:20px;">
-        <li><strong>Sperm whales</strong> are the most acoustically prominent cetaceans in the Western Caribbean, detected by passive acoustic networks throughout the Cayman and Yucatán basins. Their echolocation clicks — among the loudest biological sounds on Earth — can be tracked tens to hundreds of kilometers from their source.</li>
-        <li><strong>Humpback whales</strong> pass through Caribbean waters seasonally, with breeding aggregations on the Silver Bank and waters north of the Yucatán from December to March. Male humpback song (20 Hz–4 kHz) propagates through the Caribbean; it can be heard through a catamaran's hull or detected via a portable hydrophone.</li>
-        <li>The <strong>Belize barrier reef shallow waveguide</strong> (10–40 m depth) creates complex interference patterns. Healthy reefs crackle constantly from snapping shrimp (Alpheid shrimp) and fish choruses — degraded reefs are dramatically quieter. Larval fish use reef soundscapes to locate settlement habitat.</li>
-        <li>The <strong>depth sounder</strong> is the Rim Run™ crew's primary life-safety acoustic instrument. In the complex bathymetry of the Belize cays — where the seafloor transitions from 1,500 m to 3 m within hundreds of meters — understanding that depth = (round-trip travel time × ~1,500 m/s) ÷ 2 helps identify false-bottom returns from fish schools or thermocline layers.</li>
-        <li><strong>Commercial shipping noise</strong> in the Western Caribbean shipping lanes has doubled per decade since the 1950s, masking whale communication across the Yucatán Channel and the approaches to the Bay of Honduras.</li>
-      </ul>
+    <hr class="divider">
 
-      <div class="lang-divider"></div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <p>Mientras que la luz se extingue rápidamente bajo la superficie del océano, el sonido se propaga con notable eficiencia a través del agua de mar. El sonido viaja aproximadamente 1,480–1,530 m/s en el océano — unas cuatro a cinco veces más rápido que en el aire — porque el agua es mucho menos compresible y transmite ondas de presión más fácilmente. Esto convierte a la acústica en el principal portador de información de largo alcance del océano. La velocidad del sonido en el agua de mar depende de tres variables: temperatura (efecto más fuerte cerca de la superficie — la velocidad aumenta ~4.6 m/s por °C), salinidad (la velocidad aumenta ~1.3 m/s por psu) y presión/profundidad (la velocidad aumenta ~1.7 m/s por 100 m). La interacción de estos tres factores crea un perfil de velocidad del sonido (PVS) que controla cómo se doblan los rayos acústicos — un proceso llamado refracción acústica. La característica acústica más importante del océano es el canal SOFAR. La profundidad donde la velocidad del sonido alcanza un mínimo — típicamente 600–1,200 m — define el eje del canal SOFAR. Los rayos de sonido emitidos a esta profundidad son refractados de regreso hacia el eje, creando una guía de ondas acústica natural que puede transportar sonidos de baja frecuencia miles de kilómetros con pérdida mínima. El ruido oceánico antropogénico del transporte marítimo, los cañones de aire sísmico y el sonar militar ha aumentado dramáticamente, enmascarando la comunicación de los mamíferos marinos y causando desplazamiento y lesiones.</p>
+    </div>
+  </div><!-- /lecture panel -->
 
-      <!-- SPANISH -->
-      <div class="lang-flag" style="margin: 12px 0 10px;">🇲🇽 Español</div>
-      <div class="caribbean-highlight">
-        <p>
-          El Caribe Occidental es un entorno acústicamente rico y cada vez más ruidoso. La profunda Fosa de Caimán — alcanzando 7,686 m — soporta un canal SOFAR bien definido, mientras que el sistema de arrecife de barrera de Belice crea un paisaje acústico de aguas poco profundas completamente diferente, dominado por sonido biológico.
-        </p>
-      </div>
-      <ul class="region-list">
-        <li>Los <strong>cachalotes</strong> son los cetáceos acústicamente más prominentes en el Caribe Occidental, detectados por redes de monitoreo acústico pasivo en las cuencas de Caimán y Yucatán. Sus clics de ecolocalización pueden rastrearse a decenas o cientos de kilómetros de su fuente.</li>
-        <li>Las <strong>ballenas jorobadas</strong> pasan por el Caribe estacionalmente, con agregaciones de cría al norte del Yucatán de diciembre a marzo. El canto de la jorobada puede escucharse a través del casco de un catamarán o detectarse mediante un hidrófono portátil.</li>
-        <li>La <strong>guía de ondas de aguas poco profundas del arrecife de Belice</strong> (10–40 m de profundidad) crea patrones de interferencia complejos. Los arrecifes saludables crepitan por los camarones chasqueadores y los coros de peces — los arrecifes degradados son dramáticamente más silenciosos.</li>
-        <li>La <strong>sonda de profundidad</strong> es el instrumento acústico de seguridad más importante de la tripulación del Rim Run™. Comprender que profundidad = (tiempo de viaje de ida y vuelta × ~1,500 m/s) ÷ 2 ayuda a identificar fondos falsos generados por cardúmenes o capas de termoclina.</li>
-        <li>El <strong>ruido del transporte marítimo comercial</strong> en las rutas del Caribe Occidental ha aumentado el doble por década desde la década de 1950, enmascarando la comunicación de las ballenas en el Canal de Yucatán.</li>
+  <!-- APPLICATION PANEL -->
+  <div class="app-panel">
+    <div class="panel-label">▸ Application — Field Protocol / Aplicación — Protocolo de campo</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <ul>
+        <li>The Western Caribbean is an acoustically rich and increasingly noisy environment. The deep Cayman Trough — reaching 7,686 m, the deepest point in the Caribbean — supports a well-defined SOFAR channel, while the shallow Belize barrier reef creates a completely different shallow-water acoustic landscape dominated by biological sound.</li>
+        <li>Sperm whales are the most acoustically prominent cetaceans in the Western Caribbean, detected by passive acoustic networks throughout the Cayman and Yucatán basins. Their echolocation clicks — among the loudest biological sounds on Earth — can be tracked tens to hundreds of kilometers from their source.</li>
+        <li>Humpback whales pass through Caribbean waters seasonally, with breeding aggregations on the Silver Bank and waters north of the Yucatán from December to March. Male humpback song (20 Hz–4 kHz) propagates through the Caribbean; it can be heard through a catamaran's hull or detected via a portable hydrophone.</li>
+        <li>The Belize barrier reef shallow waveguide (10–40 m depth) creates complex interference patterns. Healthy reefs crackle constantly from snapping shrimp (Alpheid shrimp) and fish choruses — degraded reefs are dramatically quieter. Larval fish use reef soundscapes to locate settlement habitat.</li>
+        <li>The depth sounder is the Rim Run™ crew's primary life-safety acoustic instrument. In the complex bathymetry of the Belize cays — where the seafloor transitions from 1,500 m to 3 m within hundreds of meters — understanding that depth = (round-trip travel time × ~1,500 m/s) ÷ 2 helps identify false-bottom returns from fish schools or thermocline layers.</li>
+        <li>Commercial shipping noise in the Western Caribbean shipping lanes has doubled per decade since the 1950s, masking whale communication across the Yucatán Channel and the approaches to the Bay of Honduras.</li>
       </ul>
     </div>
 
-    <!-- ── MCQ SECTION ── -->
-    <div class="mcq-section">
-      <div class="panel-label">Assessment — Multiple Choice Questions</div>
+    <hr class="divider">
 
-      <div class="mcq-grid">
-
-        <!-- Q1 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  01 / 03</div>
-          <div class="mcq-q">🇺🇸 Which three variables control the speed of sound in seawater?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Light, turbidity, and salinity</li>
-            <li><span class="opt-letter">B.</span> Wind speed, wave height, and temperature</li>
-            <li><span class="opt-letter">C.</span> Temperature, salinity, and pressure (depth)</li>
-            <li><span class="opt-letter">D.</span> Oxygen, pH, and density</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: C — Temperature, salinity, and depth/pressure are the three controlling variables in the sound velocity profile.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 ¿Qué tres variables controlan la velocidad del sonido en el agua de mar?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Luz, turbidez y salinidad</li>
-            <li><span class="opt-letter">B.</span> Velocidad del viento, altura de olas y temperatura</li>
-            <li><span class="opt-letter">C.</span> Temperatura, salinidad y presión (profundidad)</li>
-            <li><span class="opt-letter">D.</span> Oxígeno, pH y densidad</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: C — Temperatura, salinidad y presión/profundidad son las tres variables controladoras del perfil de velocidad del sonido.</div>
-        </div>
-
-        <!-- Q2 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  02 / 03</div>
-          <div class="mcq-q">🇺🇸 The SOFAR channel axis occurs at the depth of minimum sound speed because sound rays:</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Are absorbed by the thermocline above and the seafloor below</li>
-            <li><span class="opt-letter">B.</span> Refract toward the speed minimum from both above and below, trapping energy in a natural waveguide</li>
-            <li><span class="opt-letter">C.</span> Travel fastest at this depth due to maximum salinity</li>
-            <li><span class="opt-letter">D.</span> Are blocked by pressure gradients above the SOFAR depth</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: B — Acoustic refraction bends rays toward the speed minimum from both directions, creating a self-reinforcing waveguide that can carry sound thousands of kilometers.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 El eje del canal SOFAR ocurre a la profundidad de velocidad mínima del sonido porque los rayos acústicos:</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Son absorbidos por la termoclina arriba y el fondo marino abajo</li>
-            <li><span class="opt-letter">B.</span> Se refractan hacia la velocidad mínima desde arriba y abajo, atrapando energía en una guía de ondas natural</li>
-            <li><span class="opt-letter">C.</span> Viajan más rápido a esta profundidad debido a la salinidad máxima</li>
-            <li><span class="opt-letter">D.</span> Son bloqueados por gradientes de presión por encima de la profundidad SOFAR</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: B — La refracción acústica dobla los rayos hacia la velocidad mínima desde ambas direcciones, creando una guía de ondas que puede transportar sonido miles de kilómetros.</div>
-        </div>
-
-        <!-- Q3 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  03 / 03</div>
-          <div class="mcq-q">🇺🇸 A healthy coral reef produces a distinctive soundscape primarily due to:</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Water flowing over hard coral structures creating turbulence</li>
-            <li><span class="opt-letter">B.</span> Breaking waves on the reef crest at regular intervals</li>
-            <li><span class="opt-letter">C.</span> Snapping shrimp and dawn/dusk fish choruses that degrade reefs lose</li>
-            <li><span class="opt-letter">D.</span> Humpback whale song echoing off the reef wall</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: C — Alpheid snapping shrimp and fish choruses produce reefs' characteristic crackling soundscape; degraded reefs lose this acoustic signature dramatically.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 Un arrecife de coral saludable produce un paisaje sonoro distintivo principalmente por:</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> El agua fluyendo sobre estructuras coralinas duras creando turbulencia</li>
-            <li><span class="opt-letter">B.</span> Las olas rompiendo en la cresta del arrecife a intervalos regulares</li>
-            <li><span class="opt-letter">C.</span> Camarones chasqueadores y coros de peces al amanecer y atardecer — los arrecifes degradados pierden esta firma</li>
-            <li><span class="opt-letter">D.</span> El canto de ballenas jorobadas rebotando en la pared del arrecife</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: C — Los camarones Alpheidos y los coros de peces producen el característico crepitar del arrecife; los arrecifes degradados pierden esta firma acústica dramáticamente.</div>
-        </div>
-
-      </div><!-- /mcq-grid -->
-    </div><!-- /mcq-section -->
-
-    <!-- ── FOOTER ── -->
-    <div class="footer">
-      <div class="footer-left">Mesoamerican Reef Curriculum · Section 01 · Lesson 18 of 704</div>
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-      <div class="footer-right">S01 · L18 · EN/ES · MCQ ×3</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <ul>
+        <li>El Caribe Occidental es un entorno acústicamente rico y cada vez más ruidoso. La profunda Fosa de Caimán — alcanzando 7,686 m — soporta un canal SOFAR bien definido, mientras que el sistema de arrecife de barrera de Belice crea un paisaje acústico de aguas poco profundas completamente diferente, dominado por sonido biológico.</li>
+        <li>Los cachalotes son los cetáceos acústicamente más prominentes en el Caribe Occidental, detectados por redes de monitoreo acústico pasivo en las cuencas de Caimán y Yucatán. Sus clics de ecolocalización pueden rastrearse a decenas o cientos de kilómetros de su fuente.</li>
+        <li>Las ballenas jorobadas pasan por el Caribe estacionalmente, con agregaciones de cría al norte del Yucatán de diciembre a marzo. El canto de la jorobada puede escucharse a través del casco de un catamarán o detectarse mediante un hidrófono portátil.</li>
+        <li>La guía de ondas de aguas poco profundas del arrecife de Belice (10–40 m de profundidad) crea patrones de interferencia complejos. Los arrecifes saludables crepitan por los camarones chasqueadores y los coros de peces — los arrecifes degradados son dramáticamente más silenciosos.</li>
+        <li>La sonda de profundidad es el instrumento acústico de seguridad más importante de la tripulación del Rim Run™. Comprender que profundidad = (tiempo de viaje de ida y vuelta × ~1,500 m/s) ÷ 2 ayuda a identificar fondos falsos generados por cardúmenes o capas de termoclina.</li>
+        <li>El ruido del transporte marítimo comercial en las rutas del Caribe Occidental ha aumentado el doble por década desde la década de 1950, enmascarando la comunicación de las ballenas en el Canal de Yucatán.</li>
+      </ul>
     </div>
+  </div><!-- /app panel -->
 
-  </div><!-- /body -->
+  <!-- MCQ SECTION -->
+  <div class="mcq-section">
+    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
+    <div class="mcq-grid">
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
+        <div class="mcq-q">Which three variables control the speed of sound in seawater?</div>
+        <div class="mcq-q-es">¿Qué tres variables controlan la velocidad del sonido en el agua de mar?</div>
+        <ul class="mcq-options">
+          <li>A. Light, turbidity, and salinity / Luz, turbidez y salinidad</li>
+          <li>B. Wind speed, wave height, and temperature / Velocidad del viento, altura de olas y temperatura</li>
+          <li class="correct">C. Temperature, salinity, and pressure (depth) / Temperatura, salinidad y presión (profundidad)</li>
+          <li>D. Oxygen, pH, and density / Oxígeno, pH y densidad</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: C</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
+        <div class="mcq-q">The SOFAR channel axis occurs at the depth of minimum sound speed because sound rays:</div>
+        <div class="mcq-q-es">El eje del canal SOFAR ocurre a la profundidad de velocidad mínima del sonido porque los rayos acústicos:</div>
+        <ul class="mcq-options">
+          <li>A. Are absorbed by the thermocline above and the seafloor below / Son absorbidos por la termoclina arriba y el fondo marino abajo</li>
+          <li>B. Travel fastest at this depth due to maximum salinity / Viajan más rápido a esta profundidad debido a la salinidad máxima</li>
+          <li>C. Are blocked by pressure gradients above the SOFAR depth / Son bloqueados por gradientes de presión por encima de la profundidad SOFAR</li>
+          <li class="correct">D. Refract toward the speed minimum from both above and below, trapping energy in a natural waveguide / Se refractan hacia la velocidad mínima desde arriba y abajo, atrapando energía en una guía de ondas natural</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: D</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
+        <div class="mcq-q">A healthy coral reef produces a distinctive soundscape primarily due to:</div>
+        <div class="mcq-q-es">Un arrecife de coral saludable produce un paisaje sonoro distintivo principalmente por:</div>
+        <ul class="mcq-options">
+          <li class="correct">A. Snapping shrimp and dawn/dusk fish choruses that degrade reefs lose / Camarones chasqueadores y coros de peces al amanecer y atardecer — los arrecifes degradados pierden esta firma</li>
+          <li>B. Water flowing over hard coral structures creating turbulence / El agua fluyendo sobre estructuras coralinas duras creando turbulencia</li>
+          <li>C. Breaking waves on the reef crest at regular intervals / Las olas rompiendo en la cresta del arrecife a intervalos regulares</li>
+          <li>D. Humpback whale song echoing off the reef wall / El canto de ballenas jorobadas rebotando en la pared del arrecife</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: A</div>
+      </div>
+
+    </div>
+  </div><!-- /mcq -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="progress-label">S01·L18 of 704</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:2.56%"></div>
+    </div>
+    <div class="progress-pct">2.56%</div>
+  </div>
 
 </div><!-- /card -->
 <script id="std-nav-js">
@@ -746,3 +392,4 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
 </script>
 </body>
 </html>
+

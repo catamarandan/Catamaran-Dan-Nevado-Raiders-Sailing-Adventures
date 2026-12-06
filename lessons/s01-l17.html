@@ -15,279 +15,83 @@
     --sand:       #f5e9d0;
     --coral:      #e86040;
     --gold:       #f0b429;
+    --green:      #3ecf8e;
     --text-light: #e8f4f8;
     --text-dim:   #8ab8cc;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     background: #0d1a2a;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px 20px;
-    font-family: 'DM Sans', sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
   }
-
   .card {
-    width: 100%;
-    max-width: 960px;
+    width: 100%; max-width: 960px;
     background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2);
-    border-radius: 4px;
-    overflow: hidden;
+    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
     box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
   }
-
-  .header {
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    min-height: 260px;
-    border-bottom: 1px solid rgba(26,200,200,0.15);
-  }
-
-  .header-text {
-    padding: 36px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #020f1e 0%, #04294a 100%);
-  }
-
-  .breadcrumb {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--ocean-cyan);
-    text-transform: uppercase;
-    opacity: 0.8;
-  }
-
-  .lesson-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--text-light);
-    line-height: 1.15;
-    margin: 8px 0 4px;
-  }
-
-  .lesson-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--ocean-foam);
-    opacity: 0.7;
-  }
-
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-    border: 1px solid rgba(26,200,200,0.3);
-    color: var(--ocean-cyan);
-    background: rgba(26,200,200,0.06);
-  }
-
-  .tag.coral { border-color: rgba(232,96,64,0.4); color: #f08060; background: rgba(232,96,64,0.06); }
-  .tag.gold  { border-color: rgba(240,180,41,0.4); color: var(--gold); background: rgba(240,180,41,0.06); }
-
-  .header-visual { background: #020c17; position: relative; overflow: hidden; }
-  .header-visual svg { width: 100%; height: 100%; display: block; }
-
-  .body { display: grid; grid-template-columns: 1fr 1fr; }
-
-  .lecture-panel { padding: 32px 36px; border-right: 1px solid rgba(26,200,200,0.1); }
-
-  .panel-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--ocean-cyan);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .panel-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(26,200,200,0.3), transparent);
-  }
-
-  .lang-block { margin-bottom: 24px; }
-
-  .lang-flag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  .lecture-text {
-    font-size: 12.5px;
-    font-weight: 300;
-    line-height: 1.75;
-    color: rgba(232,244,248,0.82);
-  }
-
-  .lang-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(26,200,200,0.2), transparent);
-    margin: 20px 0;
-  }
-
-  .caribbean-panel { padding: 32px 36px; background: rgba(10,110,138,0.05); }
-
-  .caribbean-highlight {
-    background: linear-gradient(135deg, rgba(10,110,138,0.18), rgba(4,41,74,0.3));
-    border-left: 3px solid var(--ocean-cyan);
-    border-radius: 0 3px 3px 0;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-  }
-
-  .caribbean-highlight p {
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--ocean-foam);
-    font-weight: 300;
-  }
-
-  .region-list { list-style: none; margin-top: 10px; }
-
-  .region-list li {
-    font-size: 11.5px;
-    color: var(--text-dim);
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(26,200,200,0.07);
-    display: flex;
-    gap: 10px;
-    line-height: 1.5;
-  }
-
-  .region-list li::before {
-    content: '›';
-    color: var(--ocean-cyan);
-    font-size: 14px;
-    line-height: 1.3;
-    flex-shrink: 0;
-  }
-
-  .mcq-section {
-    grid-column: 1 / -1;
-    padding: 28px 36px 36px;
-    background: rgba(2,15,30,0.6);
-    border-top: 1px solid rgba(26,200,200,0.1);
-  }
-
-  .mcq-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 16px;
-  }
-
-  .mcq-card {
-    background: rgba(4,41,74,0.25);
-    border: 1px solid rgba(26,200,200,0.1);
-    border-radius: 3px;
-    padding: 18px;
-  }
-
-  .mcq-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    color: var(--ocean-cyan);
-    margin-bottom: 10px;
-  }
-
-  .mcq-q {
-    font-size: 12px;
-    color: var(--text-light);
-    line-height: 1.55;
-    margin-bottom: 12px;
-    font-weight: 500;
-    min-height: 50px;
-  }
-
-  .mcq-options { list-style: none; margin-bottom: 12px; }
-
-  .mcq-options li {
-    font-size: 11px;
-    color: rgba(232,244,248,0.65);
-    padding: 4px 0;
-    display: flex;
-    gap: 8px;
-    line-height: 1.4;
-  }
-
-  .opt-letter {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--text-dim);
-    flex-shrink: 0;
-  }
-
-  .mcq-answer {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    padding: 6px 10px;
-    background: rgba(26,200,200,0.1);
-    border-left: 2px solid var(--ocean-cyan);
-    color: var(--ocean-cyan);
-    letter-spacing: 0.05em;
-  }
-
-  .footer {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 36px;
-    background: rgba(2,15,30,0.8);
-    border-top: 1px solid rgba(26,200,200,0.08);
-  }
-
-  .footer-left {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(138,184,204,0.4);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  .progress-bar { width: 200px; height: 2px; background: rgba(26,200,200,0.1); border-radius: 1px; overflow: hidden; }
-  .progress-fill { width: 2.41%; height: 100%; background: var(--ocean-cyan); border-radius: 1px; }
-
-  .footer-right {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: rgba(138,184,204,0.4);
-    letter-spacing: 0.1em;
-  }
-
-  @media (max-width: 900px) {
-    body { padding: 16px 10px; }
+  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
+  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
+  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
+  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
+  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
+  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
+  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
+  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
+  .lang-block { margin-bottom: 28px; }
+  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
+  .flag-label span { font-size: 14px; }
+  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
+  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
+  .lang-block .hl { color: var(--gold); font-weight: 500; }
+  .lang-block .cr { color: var(--coral); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
+  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
+  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
+  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
+  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
+  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .app-panel .panel-label { color: var(--gold); }
+  .app-panel ul { list-style: none; padding: 0; }
+  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
+  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
+  .app-panel ul li:last-child { border-bottom: none; }
+  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
+  .app-panel .cr { color: var(--coral); font-weight: 500; }
+  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
+  .mcq-section .panel-label { margin-bottom: 24px; }
+  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
+  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
+  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
+  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
+  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
+  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
+  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
+  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
+  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
+  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
+  @media(max-width:700px){
     .header { grid-template-columns: 1fr; }
-    .body { display: block; }
-    .lecture-panel { border-right: none; border-bottom: 1px solid rgba(26,200,200,0.1); }
-    .caribbean-panel { border-top: 2px solid rgba(26,200,200,0.3); margin-top: 20px; padding-top: 24px; }
+    .header-svg { display: none; }
     .mcq-grid { grid-template-columns: 1fr; }
-    .footer { flex-direction: column; gap: 10px; align-items: flex-start; }
-    .progress-bar { width: 100%; }
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -398,308 +202,141 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
   </div>
 </nav>
 
+
 <div class="card">
 
-  <!-- ═══ HEADER ═══ -->
+  <!-- HEADER -->
   <div class="header">
     <div class="header-text">
       <div>
-        <div class="breadcrumb">Section 01 · Lesson 17 · Physical Oceanography</div>
-        <h1 class="lesson-title">Modeling</h1>
-        <div class="lesson-subtitle">Modelado en Oceanografía Física</div>
+        <div class="breadcrumb">Section 01 · Sección 01 · Lesson 17 · Lección 17 · Physical Oceanography · Oceanografía Física · Lesson 17 of 704</div>
+        <div class="lesson-title">Modeling <span class="title-es">/ Modelado</span></div>
+        <div class="lesson-subtitle">Modeling in Physical Oceanography / Modelado en Oceanografía Física</div>
       </div>
       <div class="tag-row">
-        <span class="tag">Intermediate</span>
-        <span class="tag coral">Western Caribbean</span>
-        <span class="tag gold">Bilingual EN · ES</span>
-        <span class="tag">3 MCQs</span>
+        <span class="tag tag-blue">Intermediate / Intermedio</span>
+        <span class="tag tag-gold">Western Caribbean / Caribe Occidental</span>
+        <span class="tag tag-coral">Bilingual EN · ES / Bilingüe EN · ES</span>
+        <span class="tag tag-green">3 MCQs / 3 preguntas</span>
       </div>
     </div>
-
-    <!-- SVG: Spectral light attenuation with depth -->
-    <div class="header-visual">
-      <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#041828"/>
-            <stop offset="100%" stop-color="#020c14"/>
-          </linearGradient>
-          <linearGradient id="ocCol" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stop-color="#0d3060"/>
-            <stop offset="45%"  stop-color="#071e40"/>
-            <stop offset="100%" stop-color="#020810"/>
-          </linearGradient>
-        </defs>
-
-        <rect width="380" height="260" fill="url(#bgGrad)"/>
-
-        <!-- Grid -->
-        <g stroke="rgba(26,200,200,0.05)" stroke-width="0.5">
-          <line x1="0" y1="65" x2="380" y2="65"/>
-          <line x1="0" y1="130" x2="380" y2="130"/>
-          <line x1="0" y1="195" x2="380" y2="195"/>
-          <line x1="95" y1="0" x2="95" y2="260"/>
-          <line x1="190" y1="0" x2="190" y2="260"/>
-          <line x1="285" y1="0" x2="285" y2="260"/>
-        </g>
-
-        <!-- Ocean column -->
-        <rect x="22" y="18" width="155" height="230" fill="url(#ocCol)" rx="1"/>
-
-        <!-- Surface -->
-        <line x1="22" y1="18" x2="177" y2="18" stroke="rgba(26,200,200,0.7)" stroke-width="1.2"/>
-        <text x="100" y="14" fill="rgba(26,200,200,0.7)" font-family="monospace" font-size="7" text-anchor="middle" letter-spacing="0.1em">SURFACE</text>
-
-        <!-- Depth labels -->
-        <text x="19" y="22"  fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6" text-anchor="end">0</text>
-        <text x="19" y="50"  fill="rgba(138,184,204,0.55)" font-family="monospace" font-size="6" text-anchor="end">20m</text>
-        <text x="19" y="78"  fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6" text-anchor="end">50m</text>
-        <text x="19" y="118" fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6" text-anchor="end">100m</text>
-        <text x="19" y="178" fill="rgba(138,184,204,0.4)" font-family="monospace" font-size="6" text-anchor="end">200m</text>
-
-        <!-- Photic zone bracket -->
-        <line x1="24" y1="18" x2="24" y2="118" stroke="rgba(240,180,41,0.6)" stroke-width="0.8"/>
-        <line x1="22" y1="18"  x2="26" y2="18"  stroke="rgba(240,180,41,0.6)" stroke-width="0.8"/>
-        <line x1="22" y1="118" x2="26" y2="118" stroke="rgba(240,180,41,0.6)" stroke-width="0.8"/>
-        <text x="27" y="62"  fill="rgba(240,180,41,0.7)" font-family="monospace" font-size="6">Photic</text>
-        <text x="27" y="71"  fill="rgba(240,180,41,0.7)" font-family="monospace" font-size="6">zone</text>
-
-        <!-- Light beams by wavelength -->
-        <!-- Red 700nm — fades ~10m -->
-        <line x1="55" y1="18" x2="55" y2="38" stroke="#e63946" stroke-width="4" opacity="0.9"/>
-        <line x1="55" y1="38" x2="55" y2="50" stroke="#e63946" stroke-width="4" opacity="0.2"/>
-        <text x="55" y="14" fill="#e63946" font-family="monospace" font-size="6" text-anchor="middle">700</text>
-
-        <!-- Orange 620nm -->
-        <line x1="75" y1="18" x2="75" y2="50" stroke="#f4a261" stroke-width="3.2" opacity="0.9"/>
-        <line x1="75" y1="50" x2="75" y2="62" stroke="#f4a261" stroke-width="3.2" opacity="0.2"/>
-        <text x="75" y="14" fill="#f4a261" font-family="monospace" font-size="6" text-anchor="middle">620</text>
-
-        <!-- Yellow 580nm -->
-        <line x1="93" y1="18" x2="93" y2="62" stroke="#f0b429" stroke-width="2.6" opacity="0.9"/>
-        <line x1="93" y1="62" x2="93" y2="78" stroke="#f0b429" stroke-width="2.6" opacity="0.2"/>
-        <text x="93" y="14" fill="#f0b429" font-family="monospace" font-size="6" text-anchor="middle">580</text>
-
-        <!-- Green 530nm -->
-        <line x1="110" y1="18" x2="110" y2="95" stroke="#52b788" stroke-width="2.2" opacity="0.9"/>
-        <line x1="110" y1="95" x2="110" y2="110" stroke="#52b788" stroke-width="2.2" opacity="0.2"/>
-        <text x="110" y="14" fill="#52b788" font-family="monospace" font-size="6" text-anchor="middle">530</text>
-
-        <!-- Blue-green 490nm -->
-        <line x1="127" y1="18" x2="127" y2="128" stroke="rgba(26,200,200,0.9)" stroke-width="1.8" opacity="0.9"/>
-        <line x1="127" y1="128" x2="127" y2="142" stroke="rgba(26,200,200,0.9)" stroke-width="1.8" opacity="0.15"/>
-        <text x="127" y="14" fill="rgba(26,200,200,0.85)" font-family="monospace" font-size="6" text-anchor="middle">490</text>
-
-        <!-- Blue 450nm — deepest -->
-        <line x1="145" y1="18" x2="145" y2="178" stroke="#4361ee" stroke-width="1.6" opacity="0.9"/>
-        <line x1="145" y1="178" x2="145" y2="195" stroke="#4361ee" stroke-width="1.6" opacity="0.1"/>
-        <text x="145" y="14" fill="#90c0ff" font-family="monospace" font-size="6" text-anchor="middle">450</text>
-
-        <!-- nm label -->
-        <text x="100" y="252" fill="rgba(138,184,204,0.4)" font-family="monospace" font-size="6.5" text-anchor="middle">wavelength (nm) → penetration depth</text>
-
-        <!-- Secchi disk marker -->
-        <circle cx="110" cy="78" r="5" fill="white" stroke="rgba(240,180,41,0.7)" stroke-width="0.8" opacity="0.85"/>
-        <line x1="110" y1="18" x2="110" y2="78" stroke="rgba(240,180,41,0.4)" stroke-width="0.7" stroke-dasharray="2,2"/>
-        <text x="118" y="76" fill="rgba(240,180,41,0.75)" font-family="monospace" font-size="6">Secchi</text>
-        <text x="118" y="84" fill="rgba(240,180,41,0.75)" font-family="monospace" font-size="6">disk</text>
-
-        <!-- RIGHT PANEL: Ocean color swatches -->
-        <text x="285" y="18" fill="rgba(26,200,200,0.75)" font-family="monospace" font-size="8" text-anchor="middle" letter-spacing="0.1em">OCEAN COLOR  ·  SCALE</text>
-
-        <rect x="195" y="26" width="180" height="16" rx="2" fill="#003f8a"/>
-        <text x="285" y="38" fill="rgba(255,255,255,0.8)" font-family="monospace" font-size="7" text-anchor="middle">Oligotrophic (open Caribbean)</text>
-
-        <rect x="195" y="46" width="180" height="16" rx="2" fill="#0077b6"/>
-        <text x="285" y="58" fill="rgba(255,255,255,0.8)" font-family="monospace" font-size="7" text-anchor="middle">Clear tropical offshore</text>
-
-        <rect x="195" y="66" width="180" height="16" rx="2" fill="#00b4d8"/>
-        <text x="285" y="78" fill="rgba(10,20,40,0.9)" font-family="monospace" font-size="7" text-anchor="middle">Moderate chlorophyll-a</text>
-
-        <rect x="195" y="86" width="180" height="16" rx="2" fill="#52b788"/>
-        <text x="285" y="98" fill="rgba(255,255,255,0.8)" font-family="monospace" font-size="7" text-anchor="middle">Coastal / upwelling zone</text>
-
-        <rect x="195" y="106" width="180" height="16" rx="2" fill="#2d6a4f"/>
-        <text x="285" y="118" fill="rgba(255,255,255,0.8)" font-family="monospace" font-size="7" text-anchor="middle">High chlorophyll bloom</text>
-
-        <rect x="195" y="126" width="180" height="16" rx="2" fill="#774936"/>
-        <text x="285" y="138" fill="rgba(255,255,255,0.8)" font-family="monospace" font-size="7" text-anchor="middle">Turbid / river sediment plume</text>
-
-        <text x="285" y="158" fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">← bluer = clearer, lower nutrients</text>
-        <text x="285" y="168" fill="rgba(138,184,204,0.5)" font-family="monospace" font-size="6.5" text-anchor="middle">greener/browner = more productive</text>
-
-        <!-- Satellite sensor note -->
-        <rect x="195" y="178" width="180" height="28" rx="2" fill="rgba(26,200,200,0.07)" stroke="rgba(26,200,200,0.2)" stroke-width="0.7"/>
-        <text x="285" y="190" fill="rgba(26,200,200,0.75)" font-family="monospace" font-size="7" text-anchor="middle">MODIS · VIIRS · Sentinel-3 OLCI</text>
-        <text x="285" y="200" fill="rgba(138,184,204,0.6)" font-family="monospace" font-size="6.5" text-anchor="middle">map global chlorophyll-a from space</text>
-
-        <!-- TITLE BADGE -->
-        <rect x="22" y="0" width="210" height="16" fill="rgba(2,15,30,0.7)"/>
-        <text x="30" y="11" fill="rgba(26,200,200,0.8)" font-family="monospace" font-size="8" letter-spacing="0.15em">OCEAN OPTICS  ·  LIGHT ATTENUATION</text>
-
-        <!-- Decorative corners -->
-        <g stroke="rgba(26,200,200,0.3)" stroke-width="1" fill="none">
-          <path d="M0,0 L12,0 L12,6"/>
-          <path d="M380,0 L368,0 L368,6"/>
-          <path d="M0,260 L12,260 L12,254"/>
-          <path d="M380,260 L368,260 L368,254"/>
-        </g>
-      </svg>
+    <div class="header-svg">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
+<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
+<rect width="340" height="220" fill="url(#colG)"/>
+<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">PÉCLET NUMBER</text>
+<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
+<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
+<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">Pe = U × L / κ</text>
+<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">U  advection speed (m/s)  ·  L  length scale (m)</text>
+<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">κ  eddy diffusivity (m²/s)  ·  Pe  advection vs. diffusion</text>
+<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">U = 0.2 m/s, L = 1000 m, κ = 100 m²/s  →  Pe = 2</text>
+</svg>
     </div>
   </div><!-- /header -->
 
-  <!-- ═══ BODY ═══ -->
-  <div class="body">
-
-    <!-- ── LECTURE TEXT ── -->
-    <div class="lecture-panel">
-      <div class="panel-label">Lecture Text</div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇺🇸 English</div>
-        <p class="lecture-text">
-          Light is the engine of the ocean's biological productivity, yet seawater is simultaneously a powerful filter that absorbs and scatters electromagnetic radiation in highly wavelength-dependent ways. When sunlight enters the ocean it is subject to two competing processes: absorption (photons converted to heat or driving photochemistry) and scattering (photons redirected by water molecules and particles). Together these produce attenuation — the exponential loss of light with depth.
-          <br><br>
-          Red light (~700 nm) is absorbed within the top 5–10 m; orange and yellow disappear by 20–30 m; green by 50–80 m; and blue light (~450 nm) penetrates deepest, reaching 200 m or more in the clearest ocean water. This is why clear tropical seas appear intensely blue — only blue wavelengths survive to be scattered back toward the observer. The depth where light falls to 1% of surface irradiance defines the photic (euphotic) zone. In the clear open Caribbean this extends to 100–150 m; in turbid coastal waters it may shoal to just 10–20 m.
-          <br><br>
-          The Secchi disk — a 30 cm white disk lowered on a line — provides the oldest measure of water transparency; empirically, Secchi depth ≈ photic zone depth ÷ 2.5. Ocean color satellite sensors (MODIS, VIIRS, Sentinel-3 OLCI) exploit the fact that phytoplankton chlorophyll-a absorbs red and blue light but reflects green, allowing global mapping of biological productivity from space. Oligotrophic gyres appear deep blue; productive coastal zones appear green to yellow-green.
-        </p>
-      </div>
-
-      <div class="lang-divider"></div>
-
-      <div class="lang-block">
-        <div class="lang-flag">🇲🇽 Español</div>
-        <p class="lecture-text">
-          La luz es el motor de la productividad biológica del océano, pero el agua de mar es simultáneamente un potente filtro que absorbe y dispersa la radiación electromagnética de maneras altamente dependientes de la longitud de onda. Cuando la luz solar entra al océano, está sujeta a dos procesos: absorción (fotones convertidos en calor o que impulsan fotoquímica) y dispersión (fotones redirigidos por moléculas de agua y partículas). Juntos producen la atenuación — la pérdida exponencial de luz con la profundidad.
-          <br><br>
-          La luz roja (~700 nm) se absorbe en los primeros 5–10 m; el naranja y amarillo desaparecen a 20–30 m; el verde a 50–80 m; y la luz azul (~450 nm) penetra más profundo, llegando a 200 m en las aguas más claras. Por eso los mares tropicales claros parecen intensamente azules. La profundidad donde la luz cae al 1% de la irradiancia superficial define la zona fótica (eufótica). En el Caribe abierto se extiende hasta 100–150 m; en aguas costeras turbias puede reducirse a solo 10–20 m.
-          <br><br>
-          El disco de Secchi — un disco blanco de 30 cm bajado en una línea — proporciona la medida más antigua de la transparencia del agua; empíricamente, profundidad de Secchi ≈ profundidad de la zona fótica ÷ 2.5. Los satélites de color oceánico (MODIS, VIIRS, Sentinel-3 OLCI) aprovechan el hecho de que la clorofila-a del fitoplancton absorbe luz roja y azul pero refleja verde, permitiendo la cartografía global de la productividad biológica desde el espacio.
-        </p>
-      </div>
+  <!-- LECTURE PANEL -->
+  <div class="panel">
+    <div class="panel-label">▸ Lecture — Physical Oceanography: Modeling / Lectura — Oceanografía Física: Modelado</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <p>Light is the engine of the ocean's biological productivity, yet seawater is simultaneously a powerful filter that absorbs and scatters electromagnetic radiation in highly wavelength-dependent ways. When sunlight enters the ocean it is subject to two competing processes: absorption (photons converted to heat or driving photochemistry) and scattering (photons redirected by water molecules and particles). Together these produce attenuation — the exponential loss of light with depth. Red light (~700 nm) is absorbed within the top 5–10 m; orange and yellow disappear by 20–30 m; green by 50–80 m; and blue light (~450 nm) penetrates deepest, reaching 200 m or more in the clearest ocean water. This is why clear tropical seas appear intensely blue — only blue wavelengths survive to be scattered back toward the observer. The depth where light falls to 1% of surface irradiance defines the photic (euphotic) zone. In the clear open Caribbean this extends to 100–150 m; in turbid coastal waters it may shoal to just 10–20 m. The Secchi disk — a 30 cm white disk lowered on a line — provides the oldest measure of water transparency; empirically, Secchi depth ≈ photic zone depth ÷ 2.5. Ocean color satellite sensors (MODIS, VIIRS, Sentinel-3 OLCI) exploit the fact that phytoplankton chlorophyll-a absorbs red and blue light but reflects green, allowing global mapping of biological productivity from space. Oligotrophic gyres appear deep blue; productive coastal zones appear green to yellow-green.</p>
     </div>
 
-    <!-- ── WESTERN CARIBBEAN APPLICATION ── -->
-    <div class="caribbean-panel">
-      <div class="panel-label">Western Caribbean Application · Aplicación en el Caribe Occidental</div>
 
-      <!-- ENGLISH -->
-      <div class="lang-flag" style="margin-bottom:10px;">🇺🇸 English</div>
-      <div class="caribbean-highlight">
-        <p>
-          The Western Caribbean and offshore Belize-to-Honduras zone includes some of the most optically clear water in the Western Hemisphere — with Secchi depths of 30–50 m and photic zones extending to 120–150 m — while nearshore river plumes create radically different optical environments just kilometers away.
-        </p>
-      </div>
-      <ul class="region-list" style="margin-bottom:20px;">
-        <li>The <strong>intensely blue offshore Caribbean</strong> is a direct signature of oligotrophy — very low nutrients and phytoplankton. This extreme clarity allows sunlight to support symbiotic zooxanthellae in coral tissue down to 40–50 m depth, enabling the deep-reef communities visible at sites like Turneffe Atoll and the Blue Hole.</li>
-        <li>The <strong>Rio Dulce (Guatemala), Belize River, and Honduras north-coast rivers</strong> inject large pulses of terrigenous sediment and colored dissolved organic matter (CDOM) into nearshore waters, strongly absorbing blue light and shifting water color from blue to green-brown. After heavy rain, Secchi depths near river mouths may fall to just 1–3 m, temporarily cutting off photosynthesis on inshore reefs and seagrass beds.</li>
-        <li><strong>Ocean color satellite data</strong> (NASA MODIS-Aqua, Sentinel-3) provides continuous monitoring of chlorophyll-a concentrations and CDOM across the Western Caribbean — used to track river plume dynamics after tropical storms, detect harmful algal bloom precursors, and monitor long-term trends in reef-water clarity linked to deforestation and agricultural runoff.</li>
-        <li>For the <strong>Rim Run™ crew</strong>, a practical application is checking satellite-derived chlorophyll-a maps before approaching a dive site: green patches over normally blue offshore reef areas signal elevated turbidity or phytoplankton, potentially reducing underwater visibility and indicating nutrient stress on the reef below.</li>
-        <li>The <strong>paradox of coral reefs</strong>: they are extraordinarily biodiverse oases within a nutrient-poor, optically clear environment — sustained by tight internal nutrient cycling rather than external productivity, thriving precisely because the photic zone extends deep into oligotrophic blue water.</li>
-      </ul>
+    <hr class="divider">
 
-      <div class="lang-divider"></div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <p>La luz es el motor de la productividad biológica del océano, pero el agua de mar es simultáneamente un potente filtro que absorbe y dispersa la radiación electromagnética de maneras altamente dependientes de la longitud de onda. Cuando la luz solar entra al océano, está sujeta a dos procesos: absorción (fotones convertidos en calor o que impulsan fotoquímica) y dispersión (fotones redirigidos por moléculas de agua y partículas). Juntos producen la atenuación — la pérdida exponencial de luz con la profundidad. La luz roja (~700 nm) se absorbe en los primeros 5–10 m; el naranja y amarillo desaparecen a 20–30 m; el verde a 50–80 m; y la luz azul (~450 nm) penetra más profundo, llegando a 200 m en las aguas más claras. Por eso los mares tropicales claros parecen intensamente azules. La profundidad donde la luz cae al 1% de la irradiancia superficial define la zona fótica (eufótica). En el Caribe abierto se extiende hasta 100–150 m; en aguas costeras turbias puede reducirse a solo 10–20 m. El disco de Secchi — un disco blanco de 30 cm bajado en una línea — proporciona la medida más antigua de la transparencia del agua; empíricamente, profundidad de Secchi ≈ profundidad de la zona fótica ÷ 2.5. Los satélites de color oceánico (MODIS, VIIRS, Sentinel-3 OLCI) aprovechan el hecho de que la clorofila-a del fitoplancton absorbe luz roja y azul pero refleja verde, permitiendo la cartografía global de la productividad biológica desde el espacio.</p>
+    </div>
+  </div><!-- /lecture panel -->
 
-      <!-- SPANISH -->
-      <div class="lang-flag" style="margin: 12px 0 10px;">🇲🇽 Español</div>
-      <div class="caribbean-highlight">
-        <p>
-          El Caribe Occidental y la zona offshore de Belice a Honduras incluye algunas de las aguas más claras ópticamente del Hemisferio Occidental — con profundidades de Secchi de 30–50 m y zonas fóticas de 120–150 m — mientras que los penachos de ríos cercanos crean entornos ópticos radicalmente diferentes a solo kilómetros de distancia.
-        </p>
-      </div>
-      <ul class="region-list">
-        <li>El <strong>intenso azul del Caribe offshore</strong> es firma directa de oligotrofia — nutrientes y fitoplancton muy bajos. Esta claridad extrema permite que la luz apoye zooxantelas simbióticas en el tejido coralino hasta 40–50 m de profundidad, habilitando las comunidades de arrecife profundo del Atolón Turneffe y el Blue Hole.</li>
-        <li>El <strong>Río Dulce (Guatemala), el Río Belice y los ríos de la costa norte de Honduras</strong> inyectan grandes pulsos de sedimento terrígeno y CDOM en las aguas costeras. Tras lluvias intensas, las profundidades de Secchi cerca de las bocas de los ríos pueden caer a solo 1–3 m, cortando temporalmente la fotosíntesis en los arrecifes costeros y praderas de pastos marinos.</li>
-        <li>Los <strong>datos satelitales de color oceánico</strong> (MODIS-Aqua de NASA, Sentinel-3) proporcionan monitoreo continuo de clorofila-a y CDOM en el Caribe Occidental — usados para rastrear la dinámica de penachos de ríos tras tormentas tropicales y monitorear tendencias a largo plazo en la claridad del agua arrecifal.</li>
-        <li>Para la <strong>tripulación del Rim Run™</strong>, una aplicación práctica es verificar mapas de clorofila-a satelitales antes de acercarse a un sitio de buceo: manchas verdes sobre áreas normalmente azules señalan turbidez elevada, reduciendo la visibilidad submarina e indicando estrés de nutrientes en el arrecife.</li>
-        <li>La <strong>paradoja de los arrecifes de coral</strong>: son oasis extraordinariamente biodiversos dentro de un entorno óptico oligotrófico claro — sostenidos por reciclaje interno estricto de nutrientes, prosperando precisamente porque la zona fótica se extiende profundamente en agua azul oligotrófica.</li>
+  <!-- APPLICATION PANEL -->
+  <div class="app-panel">
+    <div class="panel-label">▸ Application — Field Protocol / Aplicación — Protocolo de campo</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <ul>
+        <li>The Western Caribbean and offshore Belize-to-Honduras zone includes some of the most optically clear water in the Western Hemisphere — with Secchi depths of 30–50 m and photic zones extending to 120–150 m — while nearshore river plumes create radically different optical environments just kilometers away.</li>
+        <li>The intensely blue offshore Caribbean is a direct signature of oligotrophy — very low nutrients and phytoplankton. This extreme clarity allows sunlight to support symbiotic zooxanthellae in coral tissue down to 40–50 m depth, enabling the deep-reef communities visible at sites like Turneffe Atoll and the Blue Hole.</li>
+        <li>The Rio Dulce (Guatemala), Belize River, and Honduras north-coast rivers inject large pulses of terrigenous sediment and colored dissolved organic matter (CDOM) into nearshore waters, strongly absorbing blue light and shifting water color from blue to green-brown. After heavy rain, Secchi depths near river mouths may fall to just 1–3 m, temporarily cutting off photosynthesis on inshore reefs and seagrass beds.</li>
+        <li>Ocean color satellite data (NASA MODIS-Aqua, Sentinel-3) provides continuous monitoring of chlorophyll-a concentrations and CDOM across the Western Caribbean — used to track river plume dynamics after tropical storms, detect harmful algal bloom precursors, and monitor long-term trends in reef-water clarity linked to deforestation and agricultural runoff.</li>
+        <li>For the Rim Run™ crew, a practical application is checking satellite-derived chlorophyll-a maps before approaching a dive site: green patches over normally blue offshore reef areas signal elevated turbidity or phytoplankton, potentially reducing underwater visibility and indicating nutrient stress on the reef below.</li>
+        <li>The paradox of coral reefs: they are extraordinarily biodiverse oases within a nutrient-poor, optically clear environment — sustained by tight internal nutrient cycling rather than external productivity, thriving precisely because the photic zone extends deep into oligotrophic blue water.</li>
       </ul>
     </div>
 
-    <!-- ── MCQ SECTION ── -->
-    <div class="mcq-section">
-      <div class="panel-label">Assessment — Multiple Choice Questions</div>
+    <hr class="divider">
 
-      <div class="mcq-grid">
-
-        <!-- Q1 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  01 / 03</div>
-          <div class="mcq-q">🇺🇸 Which color of visible light penetrates deepest in clear ocean water, and approximately how deep does it reach?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Red (~700 nm) — penetrates to 100–150 m</li>
-            <li><span class="opt-letter">B.</span> Green (~530 nm) — penetrates to 150–200 m</li>
-            <li><span class="opt-letter">C.</span> Blue (~450 nm) — penetrates to 150–200 m</li>
-            <li><span class="opt-letter">D.</span> Yellow (~580 nm) — penetrates to 50–80 m</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: C — Blue light (~450 nm) penetrates deepest, reaching 150–200 m in the clearest ocean waters; red is absorbed within the top 5–10 m.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 ¿Qué color de luz visible penetra más profundo en agua oceánica clara, y aproximadamente hasta qué profundidad llega?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Rojo (~700 nm) — penetra hasta 100–150 m</li>
-            <li><span class="opt-letter">B.</span> Verde (~530 nm) — penetra hasta 150–200 m</li>
-            <li><span class="opt-letter">C.</span> Azul (~450 nm) — penetra hasta 150–200 m</li>
-            <li><span class="opt-letter">D.</span> Amarillo (~580 nm) — penetra hasta 50–80 m</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: C — La luz azul (~450 nm) penetra más profundo, alcanzando 150–200 m en las aguas más claras; la luz roja se absorbe en los primeros 5–10 m.</div>
-        </div>
-
-        <!-- Q2 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  02 / 03</div>
-          <div class="mcq-q">🇺🇸 The photic (euphotic) zone is defined as the depth range where light intensity exceeds what threshold?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> 50% of surface irradiance</li>
-            <li><span class="opt-letter">B.</span> 10% of surface irradiance</li>
-            <li><span class="opt-letter">C.</span> 1% of surface irradiance</li>
-            <li><span class="opt-letter">D.</span> 0.001% of surface irradiance</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: C — The 1% light level marks the base of the photic zone globally, below which net photosynthesis cannot occur.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 La zona fótica (eufótica) se define como el rango de profundidad donde la intensidad de luz supera qué umbral?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> 50% de la irradiancia superficial</li>
-            <li><span class="opt-letter">B.</span> 10% de la irradiancia superficial</li>
-            <li><span class="opt-letter">C.</span> 1% de la irradiancia superficial</li>
-            <li><span class="opt-letter">D.</span> 0.001% de la irradiancia superficial</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: C — El nivel del 1% de luz marca la base de la zona fótica globalmente, por debajo del cual no puede ocurrir fotosíntesis neta.</div>
-        </div>
-
-        <!-- Q3 -->
-        <div class="mcq-card">
-          <div class="mcq-num">QUESTION  03 / 03</div>
-          <div class="mcq-q">🇺🇸 Why do satellite ocean color sensors detect productive coastal waters as green rather than blue?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Sediment particles reflect only green wavelengths back to space</li>
-            <li><span class="opt-letter">B.</span> Shallow coastal seafloors reflect green light upward</li>
-            <li><span class="opt-letter">C.</span> Chlorophyll-a in phytoplankton absorbs red and blue but reflects green light</li>
-            <li><span class="opt-letter">D.</span> Green light scatters less than blue in high-salinity coastal water</li>
-          </ul>
-          <div class="mcq-answer">✓  ANSWER: C — Chlorophyll-a's absorption spectrum creates the green reflectance signature detected by MODIS, VIIRS, and Sentinel-3 sensors.</div>
-          <div style="height:10px;border-top:1px solid rgba(26,200,200,0.1);margin:10px 0 8px;"></div>
-          <div class="mcq-q" style="font-weight:300;color:rgba(232,244,248,0.75);">🇲🇽 ¿Por qué los satélites de color oceánico detectan aguas costeras productivas como verdes en lugar de azules?</div>
-          <ul class="mcq-options">
-            <li><span class="opt-letter">A.</span> Las partículas de sedimento reflejan solo longitudes de onda verdes hacia el espacio</li>
-            <li><span class="opt-letter">B.</span> Los fondos marinos costeros poco profundos reflejan luz verde hacia arriba</li>
-            <li><span class="opt-letter">C.</span> La clorofila-a del fitoplancton absorbe luz roja y azul pero refleja luz verde</li>
-            <li><span class="opt-letter">D.</span> La luz verde se dispersa menos que la azul en agua costera de alta salinidad</li>
-          </ul>
-          <div class="mcq-answer">✓  RESPUESTA: C — El espectro de absorción de la clorofila-a crea la firma de reflectancia verde detectada por los sensores MODIS, VIIRS y Sentinel-3.</div>
-        </div>
-
-      </div><!-- /mcq-grid -->
-    </div><!-- /mcq-section -->
-
-    <!-- ── FOOTER ── -->
-    <div class="footer">
-      <div class="footer-left">Mesoamerican Reef Curriculum · Section 01 · Lesson 17 of 704</div>
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-      <div class="footer-right">S01 · L17 · EN/ES · MCQ ×3</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <ul>
+        <li>El Caribe Occidental y la zona offshore de Belice a Honduras incluye algunas de las aguas más claras ópticamente del Hemisferio Occidental — con profundidades de Secchi de 30–50 m y zonas fóticas de 120–150 m — mientras que los penachos de ríos cercanos crean entornos ópticos radicalmente diferentes a solo kilómetros de distancia.</li>
+        <li>El intenso azul del Caribe offshore es firma directa de oligotrofia — nutrientes y fitoplancton muy bajos. Esta claridad extrema permite que la luz apoye zooxantelas simbióticas en el tejido coralino hasta 40–50 m de profundidad, habilitando las comunidades de arrecife profundo del Atolón Turneffe y el Blue Hole.</li>
+        <li>El Río Dulce (Guatemala), el Río Belice y los ríos de la costa norte de Honduras inyectan grandes pulsos de sedimento terrígeno y CDOM en las aguas costeras. Tras lluvias intensas, las profundidades de Secchi cerca de las bocas de los ríos pueden caer a solo 1–3 m, cortando temporalmente la fotosíntesis en los arrecifes costeros y praderas de pastos marinos.</li>
+        <li>Los datos satelitales de color oceánico (MODIS-Aqua de NASA, Sentinel-3) proporcionan monitoreo continuo de clorofila-a y CDOM en el Caribe Occidental — usados para rastrear la dinámica de penachos de ríos tras tormentas tropicales y monitorear tendencias a largo plazo en la claridad del agua arrecifal.</li>
+        <li>Para la tripulación del Rim Run™, una aplicación práctica es verificar mapas de clorofila-a satelitales antes de acercarse a un sitio de buceo: manchas verdes sobre áreas normalmente azules señalan turbidez elevada, reduciendo la visibilidad submarina e indicando estrés de nutrientes en el arrecife.</li>
+        <li>La paradoja de los arrecifes de coral: son oasis extraordinariamente biodiversos dentro de un entorno óptico oligotrófico claro — sostenidos por reciclaje interno estricto de nutrientes, prosperando precisamente porque la zona fótica se extiende profundamente en agua azul oligotrófica.</li>
+      </ul>
     </div>
+  </div><!-- /app panel -->
 
-  </div><!-- /body -->
+  <!-- MCQ SECTION -->
+  <div class="mcq-section">
+    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
+    <div class="mcq-grid">
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
+        <div class="mcq-q">Which color of visible light penetrates deepest in clear ocean water, and approximately how deep does it reach?</div>
+        <div class="mcq-q-es">¿Qué color de luz visible penetra más profundo en agua oceánica clara, y aproximadamente hasta qué profundidad llega?</div>
+        <ul class="mcq-options">
+          <li>A. Red (~700 nm) — penetrates to 100–150 m / Rojo (~700 nm) — penetra hasta 100–150 m</li>
+          <li class="correct">B. Blue (~450 nm) — penetrates to 150–200 m / Azul (~450 nm) — penetra hasta 150–200 m</li>
+          <li>C. Green (~530 nm) — penetrates to 150–200 m / Verde (~530 nm) — penetra hasta 150–200 m</li>
+          <li>D. Yellow (~580 nm) — penetrates to 50–80 m / Amarillo (~580 nm) — penetra hasta 50–80 m</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: B</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
+        <div class="mcq-q">The photic (euphotic) zone is defined as the depth range where light intensity exceeds what threshold?</div>
+        <div class="mcq-q-es">La zona fótica (eufótica) se define como el rango de profundidad donde la intensidad de luz supera qué umbral?</div>
+        <ul class="mcq-options">
+          <li>A. 50% of surface irradiance / 50% de la irradiancia superficial</li>
+          <li>B. 10% of surface irradiance / 10% de la irradiancia superficial</li>
+          <li class="correct">C. 1% of surface irradiance / 1% de la irradiancia superficial</li>
+          <li>D. 0.001% of surface irradiance / 0.001% de la irradiancia superficial</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: C</div>
+      </div>
+
+      <div class="mcq-card">
+        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
+        <div class="mcq-q">Why do satellite ocean color sensors detect productive coastal waters as green rather than blue?</div>
+        <div class="mcq-q-es">¿Por qué los satélites de color oceánico detectan aguas costeras productivas como verdes en lugar de azules?</div>
+        <ul class="mcq-options">
+          <li>A. Sediment particles reflect only green wavelengths back to space / Las partículas de sedimento reflejan solo longitudes de onda verdes hacia el espacio</li>
+          <li>B. Shallow coastal seafloors reflect green light upward / Los fondos marinos costeros poco profundos reflejan luz verde hacia arriba</li>
+          <li>C. Green light scatters less than blue in high-salinity coastal water / La luz verde se dispersa menos que la azul en agua costera de alta salinidad</li>
+          <li class="correct">D. Chlorophyll-a in phytoplankton absorbs red and blue but reflects green light / La clorofila-a del fitoplancton absorbe luz roja y azul pero refleja luz verde</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: D</div>
+      </div>
+
+    </div>
+  </div><!-- /mcq -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="progress-label">S01·L17 of 704</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:2.41%"></div>
+    </div>
+    <div class="progress-pct">2.41%</div>
+  </div>
 
 </div><!-- /card -->
 <script id="std-nav-js">
@@ -755,3 +392,4 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
 </script>
 </body>
 </html>
+
