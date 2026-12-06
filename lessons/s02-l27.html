@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>S02·L27 Chemical Oceanography — Mitigation</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --ocean-deep: #020f1e;
@@ -12,346 +12,86 @@
     --ocean-teal: #0a6e8a;
     --ocean-cyan: #1ac8c8;
     --ocean-foam: #b8f0ec;
+    --sand:       #f5e9d0;
     --coral:      #e86040;
     --gold:       #f0b429;
     --green:      #3ecf8e;
-    --purple:     #9b7fe8;
-    --mar-karst:  #c8a45a;
-    --m-local:    #3ecf8e;
-    --m-buffer:   #1ac8c8;
-    --m-rest:     #9b7fe8;
-    --m-policy:   #f0b429;
-    --m-geo:      #e86040;
     --text-light: #e8f4f8;
     --text-dim:   #8ab8cc;
   }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
+  * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    background: var(--ocean-deep);
-    color: var(--text-light);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    padding: 24px 16px 40px;
+    background: #0d1a2a;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
   }
-
   .card {
-    max-width: 960px;
-    margin: 0 auto;
-    background: linear-gradient(160deg, #031525 0%, #020f1e 100%);
-    border: 1px solid rgba(26,200,200,0.15);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    width: 100%; max-width: 960px;
+    background: var(--ocean-deep);
+    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
+    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
   }
-
-  .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(135deg, var(--ocean-mid) 0%, #052e52 100%);
-    padding: 32px 40px;
-    border-bottom: 1px solid rgba(26,200,200,0.2);
-    gap: 24px;
-  }
-
-  .header-left { flex: 1; }
-
-  .section-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    color: var(--ocean-cyan);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .lesson-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--text-light);
-    line-height: 1.15;
-    margin-bottom: 6px;
-  }
-
-  .lesson-subtitle {
-    font-size: 14px;
-    color: var(--text-dim);
-    font-weight: 300;
-    letter-spacing: 0.04em;
-  }
-
-  .header-svg { flex-shrink: 0; width: 220px; height: 160px; }
-
-  .panel {
-    padding: 36px 40px;
-    border-bottom: 1px solid rgba(26,200,200,0.08);
-  }
-
-  .panel-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ocean-cyan);
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(26,200,200,0.15);
-  }
-
+  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
+  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
+  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
+  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
+  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
+  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
+  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
+  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
   .lang-block { margin-bottom: 28px; }
-
-  .lang-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .lecture-text {
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: var(--text-light);
-    font-weight: 300;
-  }
-
-  .lecture-text strong    { color: var(--ocean-cyan); font-weight: 600; }
-  .lecture-text .highlight { color: var(--gold);      font-weight: 500; }
-  .lecture-text .coral     { color: var(--coral);     font-weight: 500; }
-  .lecture-text .green     { color: var(--green);     font-weight: 500; }
-  .lecture-text .purple    { color: var(--purple);    font-weight: 500; }
-  .lecture-text .karst     { color: var(--mar-karst); font-weight: 500; }
-
-  /* ── MITIGATION TIER GRID ── */
-  .mit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin: 20px 0;
-  }
-
-  .mit-block {
-    border-radius: 6px;
-    padding: 14px 16px;
-    background: rgba(4,41,74,0.3);
-    border-left: 3px solid rgba(26,200,200,0.4);
-  }
-
-  .mb-local  { border-left-color: rgba(62,207,142,0.6);  background: rgba(4,22,12,0.38); }
-  .mb-buffer { border-left-color: rgba(26,200,200,0.55); background: rgba(4,28,40,0.38); }
-  .mb-rest   { border-left-color: rgba(155,127,232,0.55);background: rgba(12,6,22,0.38); }
-  .mb-policy { border-left-color: rgba(240,180,41,0.55); background: rgba(22,16,2,0.38); }
-  .mb-geo    { border-left-color: rgba(232,96,64,0.5);   background: rgba(28,6,2,0.38); }
-  .mb-cmie   { border-left-color: rgba(26,200,200,0.45); background: rgba(4,20,38,0.50); grid-column: 1 / -1; }
-
-  .mb-header {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  .mb-local  .mb-header { color: var(--m-local); }
-  .mb-buffer .mb-header { color: var(--m-buffer); }
-  .mb-rest   .mb-header { color: var(--m-rest); }
-  .mb-policy .mb-header { color: var(--m-policy); }
-  .mb-geo    .mb-header { color: var(--m-geo); }
-  .mb-cmie   .mb-header { color: var(--ocean-cyan); }
-
-  .mb-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 8px;
-  }
-
-  .chip {
-    font-family: 'DM Mono', monospace;
-    font-size: 9.5px;
-    padding: 2px 7px;
-    border-radius: 3px;
-    white-space: nowrap;
-  }
-
-  .c-local  { background: rgba(62,207,142,0.10);  border: 1px solid rgba(62,207,142,0.28);  color: #a8f4d4; }
-  .c-buffer { background: rgba(26,200,200,0.10);  border: 1px solid rgba(26,200,200,0.25);  color: #b8f0ec; }
-  .c-rest   { background: rgba(155,127,232,0.10); border: 1px solid rgba(155,127,232,0.28); color: #d4c8f8; }
-  .c-policy { background: rgba(240,180,41,0.12);  border: 1px solid rgba(240,180,41,0.28);  color: #f4e08a; }
-  .c-geo    { background: rgba(232,96,64,0.10);   border: 1px solid rgba(232,96,64,0.28);   color: #f4b8a8; }
-  .c-cyan   { background: rgba(26,200,200,0.10);  border: 1px solid rgba(26,200,200,0.22);  color: #b8f0ec; }
-
-  .mb-desc {
-    font-size: 12.5px;
-    line-height: 1.6;
-    color: var(--text-light);
-    font-weight: 300;
-  }
-
-  /* ── EFFICACY MATRIX ── */
-  .efficacy-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-  }
-
-  .efficacy-table thead tr { background: rgba(10,110,138,0.3); }
-
-  .efficacy-table th {
-    padding: 8px 10px;
-    text-align: left;
-    color: var(--ocean-cyan);
-    letter-spacing: 0.08em;
-    font-size: 9.5px;
-    text-transform: uppercase;
-    border-bottom: 1px solid rgba(26,200,200,0.25);
-  }
-
-  .efficacy-table td {
-    padding: 7px 10px;
-    color: var(--text-light);
-    border-bottom: 1px solid rgba(26,200,200,0.06);
-    vertical-align: middle;
-    font-size: 10.5px;
-  }
-
-  .efficacy-table tbody tr:nth-child(odd) { background: rgba(4,41,74,0.3); }
-
-  .eff-bar-wrap {
-    width: 100%;
-    height: 12px;
-    background: rgba(4,41,74,0.5);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-
-  .eff-bar {
-    height: 100%;
-    border-radius: 2px;
-  }
-
-  /* ── DATA TABLE ── */
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 24px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-  }
-
-  .data-table thead tr { background: rgba(10,110,138,0.3); }
-
-  .data-table th {
-    padding: 10px 11px;
-    text-align: left;
-    color: var(--ocean-cyan);
-    letter-spacing: 0.08em;
-    font-size: 10px;
-    text-transform: uppercase;
-    border-bottom: 1px solid rgba(26,200,200,0.25);
-  }
-
-  .data-table td {
-    padding: 8px 11px;
-    color: var(--text-light);
-    border-bottom: 1px solid rgba(26,200,200,0.06);
-    vertical-align: top;
-  }
-
-  .data-table tbody tr:nth-child(odd) { background: rgba(4,41,74,0.3); }
-  .data-table tbody tr:hover { background: rgba(10,110,138,0.15); }
-
-  .badge {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 3px;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-  }
-
-  .badge-high { background: rgba(26,200,200,0.15);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
-  .badge-mod  { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .badge-low  { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .badge-gap  { background: rgba(155,127,232,0.12); color: var(--purple);     border: 1px solid rgba(155,127,232,0.3); }
-  .badge-crit { background: rgba(192,57,43,0.18);   color: #ff8070;           border: 1px solid rgba(192,57,43,0.4); }
-
-  /* ── APP LIST ── */
-  .app-list { list-style: none; }
-
-  .app-list li {
-    display: flex;
-    gap: 14px;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(26,200,200,0.06);
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--text-light);
-    font-weight: 300;
-  }
-
-  .app-list li:last-child { border-bottom: none; }
-
-  .app-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--ocean-cyan);
-    flex-shrink: 0;
-    padding-top: 2px;
-    min-width: 22px;
-  }
-
-  /* ── MCQ ── */
-  .mcq-section {
-    padding: 36px 40px 0;
-    border-bottom: 1px solid rgba(26,200,200,0.08);
-  }
-
-  .mcq-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-    margin-top: 20px;
-  }
-
-  .mcq-card {
-    background: rgba(4,41,74,0.4);
-    border: 1px solid rgba(26,200,200,0.12);
-    border-radius: 8px;
-    padding: 20px;
-  }
-
-  .mcq-num { font-family:'DM Mono',monospace; font-size:10px; color:var(--ocean-cyan); letter-spacing:.15em; margin-bottom:10px; text-transform:uppercase; }
-  .mcq-q-en { font-size:13px; font-weight:500; color:var(--text-light); line-height:1.5; margin-bottom:6px; }
-  .mcq-q-es { font-size:11.5px; font-style:italic; color:var(--text-dim); line-height:1.45; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(26,200,200,0.1); }
-  .mcq-option { font-size:12px; padding:7px 10px; margin-bottom:5px; border-radius:4px; color:var(--text-dim); border:1px solid transparent; line-height:1.45; }
-  .mcq-option.correct { background:rgba(26,200,200,0.08); border-color:rgba(26,200,200,0.25); color:var(--ocean-foam); }
-  .mcq-option.correct::before { content:'✓ '; color:var(--ocean-cyan); font-weight:700; }
-
-  /* ── FOOTER ── */
-  .footer { padding: 24px 40px; background: rgba(2,15,30,0.6); }
-  .progress-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-  .progress-label,.progress-pct { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; }
-  .progress-label { color:var(--text-dim); }
-  .progress-pct   { color:var(--ocean-cyan); }
-  .progress-track { width:100%; height:4px; background:rgba(26,200,200,0.1); border-radius:2px; overflow:hidden; }
-  .progress-fill  { height:100%; background:linear-gradient(90deg,var(--ocean-teal),var(--ocean-cyan)); border-radius:2px; width:8.38%; transition:width 0.6s ease; }
-
-  .divider { height:1px; background:linear-gradient(90deg,transparent,rgba(26,200,200,0.2),transparent); margin:0 40px; }
-
-  @media (max-width:720px) {
-    .header { flex-direction:column; padding:24px; }
-    .header-svg { width:180px; height:130px; align-self:center; }
-    .lesson-title { font-size:24px; }
-    .panel,.mcq-section { padding:24px; }
-    .mcq-grid,.mit-grid { grid-template-columns:1fr; }
-    .footer { padding:20px 24px; }
+  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
+  .flag-label span { font-size: 14px; }
+  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
+  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
+  .lang-block .hl { color: var(--gold); font-weight: 500; }
+  .lang-block .cr { color: var(--coral); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
+  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
+  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
+  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
+  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
+  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
+  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
+  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
+  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
+  .app-panel .panel-label { color: var(--gold); }
+  .app-panel ul { list-style: none; padding: 0; }
+  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
+  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
+  .app-panel ul li:last-child { border-bottom: none; }
+  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
+  .app-panel .cr { color: var(--coral); font-weight: 500; }
+  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
+  .mcq-section .panel-label { margin-bottom: 24px; }
+  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
+  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
+  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
+  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
+  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
+  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
+  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
+  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
+  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
+  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
+  @media(max-width:700px){
+    .header { grid-template-columns: 1fr; }
+    .header-svg { display: none; }
+    .mcq-grid { grid-template-columns: 1fr; }
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -467,443 +207,154 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
 
   <!-- HEADER -->
   <div class="header">
-    <div class="header-left">
-      <div class="section-tag">Section 02 · Chemical Oceanography · L27 / 32</div>
-      <h1 class="lesson-title">Mitigation</h1>
-      <p class="lesson-subtitle">Chemical stressor mitigation — local interventions, buffering strategies, restoration chemistry, and CMIE Decision Score routing</p>
+    <div class="header-text">
+      <div>
+        <div class="breadcrumb">Section 02 · Sección 02 · Lesson 27 · Lección 27 · Chemical Oceanography · Oceanografía Química · Lesson 59 of 704</div>
+        <div class="lesson-title">Mitigation <span class="title-es">/ Mitigación</span></div>
+        <div class="lesson-subtitle">Chemical stressor mitigation — local interventions, buffering strategies, restoration chemistry, and CMIE Decision Score routing / Mitigación de estresores químicos: intervenciones locales, estrategias de amortiguación, química de restauración y enrutamiento de la Puntuación de Decisión del CMIE</div>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-blue">Local Reduction / Reducción local</span>
+        <span class="tag tag-gold">Ecosystem Buffering / Amortiguación ecosistémica</span>
+        <span class="tag tag-coral">Active Restoration / Restauración activa</span>
+        <span class="tag tag-green">Policy Routing / Enrutamiento de políticas</span>
+      </div>
     </div>
-
-    <!-- SVG: mitigation efficacy pyramid — 5 tiers stacked largest→smallest, color-coded, with timescale labels -->
-    <svg class="header-svg" viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">
-
-      <rect x="0" y="0" width="220" height="160" fill="rgba(2,12,28,0.5)"/>
-
-      <!-- Pyramid tiers (trapezoids, bottom = widest = easiest/fastest) -->
-
-      <!-- Tier 1: Local stress reduction (base, green) — widest, fastest -->
-      <polygon points="20,148 200,148 188,122 32,122"
-               fill="rgba(62,207,142,0.20)" stroke="rgba(62,207,142,0.5)" stroke-width="1"/>
-      <text x="110" y="139" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#3ecf8e" font-weight="500">LOCAL STRESS REDUCTION</text>
-      <text x="110" y="149" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#8ab8cc" opacity="0.7">Months · High feasibility · CMIE Tier 1</text>
-
-      <!-- Tier 2: Ecosystem buffering (cyan) -->
-      <polygon points="32,120 188,120 174,96 46,96"
-               fill="rgba(26,200,200,0.18)" stroke="rgba(26,200,200,0.45)" stroke-width="1"/>
-      <text x="110" y="111" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#1ac8c8" font-weight="500">ECOSYSTEM BUFFERING</text>
-      <text x="110" y="121" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#8ab8cc" opacity="0.7">1–5 yrs · Moderate · CMIE Tier 2</text>
-
-      <!-- Tier 3: Active restoration (purple) -->
-      <polygon points="46,94 174,94 158,70 62,70"
-               fill="rgba(155,127,232,0.18)" stroke="rgba(155,127,232,0.45)" stroke-width="1"/>
-      <text x="110" y="84" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#9b7fe8" font-weight="500">ACTIVE RESTORATION</text>
-      <text x="110" y="94" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#8ab8cc" opacity="0.7">3–10 yrs · Complex · CMIE Tier 3</text>
-
-      <!-- Tier 4: Policy & watershed (gold) -->
-      <polygon points="62,68 158,68 144,46 76,46"
-               fill="rgba(240,180,41,0.18)" stroke="rgba(240,180,41,0.45)" stroke-width="1"/>
-      <text x="110" y="59" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#f0b429" font-weight="500">POLICY / WATERSHED</text>
-      <text x="110" y="68" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#8ab8cc" opacity="0.7">5–20 yrs · Institutional</text>
-
-      <!-- Tier 5: Geoengineering (apex, coral/red) — hardest -->
-      <polygon points="76,44 144,44 128,22 92,22"
-               fill="rgba(232,96,64,0.18)" stroke="rgba(232,96,64,0.45)" stroke-width="1"/>
-      <text x="110" y="35" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#e86040" font-weight="500">GEOENGINEERING</text>
-      <text x="110" y="44" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#8ab8cc" opacity="0.7">Decades · Experimental</text>
-
-      <!-- Left axis label -->
-      <text x="8" y="90" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#8ab8cc" opacity="0.6" transform="rotate(-90,8,90)">TIMESCALE / COMPLEXITY →</text>
-
-      <!-- Right axis label -->
-      <text x="212" y="90" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#3ecf8e" opacity="0.6" transform="rotate(90,212,90)">REEF IMPACT SPEED →</text>
-
-    </svg>
-  </div>
+    <div class="header-svg">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
+<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
+<rect width="340" height="220" fill="url(#colG)"/>
+<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">REDUCTION EFFICIENCY</text>
+<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
+<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
+<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">η = (C_in − C_out) / C_in × 100</text>
+<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">C_in  concentration before treatment</text>
+<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">C_out  concentration after treatment  ·  η  efficiency (%)</text>
+<text x="24" y="118" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">C_in = 100, C_out = 60  →  η = 40%</text>
+</svg>
+    </div>
+  </div><!-- /header -->
 
   <!-- LECTURE PANEL -->
   <div class="panel">
-    <div class="panel-label">Lecture</div>
-
-    <!-- ENGLISH -->
+    <div class="panel-label">▸ Lecture — Chemical Oceanography: Mitigation / Lectura — Oceanografía Química: Mitigación</div>
     <div class="lang-block">
-      <div class="lang-tag">EN — English</div>
-      <div class="lecture-text">
-
-        <p style="margin-bottom:14px;">
-          Mitigation is the output layer of the GROAN decision chain. Everything upstream — data collection, normalization, confidence tiering, CMIE cross-module attribution — exists to produce one thing: <strong>a specific, causally-attributed, DS-weighted recommendation for where and how to intervene</strong>. A monitoring system that identifies a stressor but cannot route to a mitigation strategy has not produced a decision. It has produced an observation. The distinction between GROAN and a conventional monitoring framework collapses here: GROAN's DMAP-CAL™ output is not "reef zone X is under stress" — it is "reef zone X requires intervention at the watershed level, with a 68% probability of Ω recovery within three circuits, contingent on agricultural DIN reduction."
-        </p>
-
-        <p style="margin-bottom:14px;">
-          GROAN organizes mitigation into five tiers, ordered by timescale, feasibility, and DS routing. <strong>Tier assignment is not a fixed property of a mitigation strategy — it is determined by the stressor attribution in the CMIE output.</strong> The same mangrove restoration action is a Tier 2 response when deployed as a buffering strategy against karst SGD dilution, and a Tier 3 response when deployed as an active habitat restoration following clearing by aquaculture.
-        </p>
-
-        <div class="mit-grid">
-
-          <!-- Tier 1: Local stress reduction -->
-          <div class="mit-block mb-local">
-            <div class="mb-header">Tier 1 · Local Stress Reduction</div>
-            <div class="mb-chips">
-              <span class="chip c-local">Fastest impact</span>
-              <span class="chip c-local">High feasibility</span>
-              <span class="chip c-local">Months</span>
-              <span class="chip c-local">CMIE primary route</span>
-            </div>
-            <p class="mb-desc">
-              Reducing the anthropogenic stressor directly at its proximal source — the action with the shortest lag between implementation and measurable chemical response at the reef. Examples: closing or relocating a sewage outfall adjacent to a reef zone (DO and NH₄⁺ recovery within weeks); reducing fertilizer application rates in the upstream watershed (DIN plume reduction within one wet season); eliminating conventional sunscreen at high-visitor dive sites (oxybenzone levels decline within days of policy enforcement). Tier 1 is CMIE's default routing when a human-attributed stressor has been positively identified and a proximal source is within regulatory reach of the national jurisdiction. <strong>This is where the Rim Run™ corridor data and CCRA stakeholder relationships become operationally critical</strong> — CMIE's attribution is only actionable if there is a trust relationship with the coastal community or government agency that controls the proximal source.
-            </p>
-          </div>
-
-          <!-- Tier 2: Ecosystem buffering -->
-          <div class="mit-block mb-buffer">
-            <div class="mb-header">Tier 2 · Ecosystem Buffering</div>
-            <div class="mb-chips">
-              <span class="chip c-buffer">1–5 years</span>
-              <span class="chip c-buffer">Mangrove TA</span>
-              <span class="chip c-buffer">Seagrass DO</span>
-              <span class="chip c-buffer">Biogenic buffering</span>
-            </div>
-            <p class="mb-desc">
-              Protecting or restoring the biological systems that chemically buffer reef zones — the natural alkalinity and DO regulation machinery that operates continuously without human intervention once healthy. Primary buffering systems: mangroves (TA export, DIN uptake, SGD dilution of alkalinity subsidy), seagrass meadows (diel DO amplitude, daytime pCO₂ drawdown, Ω buffering). When CMIE detects that a reef zone's carbonate chemistry has degraded due to loss of upstream buffering capacity rather than direct chemical loading, the Tier 2 response — protecting remaining buffer habitat and initiating passive restoration — can produce measurable Ω improvement within <strong>1–3 years</strong> at lower cost and complexity than active coral restoration. The chemical signal of successful buffering restoration is a recovering diel DO amplitude and TA normalization in the downstream reef zone.
-            </p>
-          </div>
-
-          <!-- Tier 3: Active restoration -->
-          <div class="mit-block mb-rest">
-            <div class="mb-header">Tier 3 · Active Chemical Restoration</div>
-            <div class="mb-chips">
-              <span class="chip c-rest">3–10 years</span>
-              <span class="chip c-rest">Biorock / mineral</span>
-              <span class="chip c-rest">Assisted evolution</span>
-              <span class="chip c-rest">Alkalinity enhancement</span>
-            </div>
-            <p class="mb-desc">
-              Direct intervention in reef zone chemistry or coral biology when passive and buffering approaches are insufficient. Three active restoration pathways have documented chemical evidence: <strong>Biorock mineral accretion technology</strong> (low-voltage electrolysis precipitating calcium carbonate substrate, directly elevating local Ω and providing thermally-tolerant settlement substrate); <strong>alkalinity enhancement</strong> (addition of crushed limestone or calcium hydroxide to locally elevate TA and Ω — documented at experimental scale, high-energy cost, spatial limitation); <strong>assisted coral evolution</strong> (transplanting thermally-tolerant coral genotypes that maintain calcification at lower Ω thresholds). CMIE routes to Tier 3 when the stressor cannot be reduced at source (OA is global, not controllable locally) and buffering capacity has been exhausted or cannot be restored within the intervention window.
-            </p>
-          </div>
-
-          <!-- Tier 4: Policy & watershed -->
-          <div class="mit-block mb-policy">
-            <div class="mb-header">Tier 4 · Policy &amp; Watershed Management</div>
-            <div class="mb-chips">
-              <span class="chip c-policy">5–20 years</span>
-              <span class="chip c-policy">MPA designation</span>
-              <span class="chip c-policy">Land use regulation</span>
-              <span class="chip c-policy">Cross-border governance</span>
-            </div>
-            <p class="mb-desc">
-              Institutional and regulatory interventions operating at watershed and national scales — the appropriate response when the stressor source is diffuse, cross-jurisdictional, or embedded in land use patterns that cannot be changed by individual stakeholders. Relevant chemical pathways: MPA designation reducing fishing pressure (indirect — improves reef resilience and biogenic carbonate production capacity); land use zoning reducing agricultural footprint in reef-adjacent watersheds (direct — DIN loading reduction over years to decades); cross-border wastewater treatment standards (direct — sewage NH₄⁺ reduction). CMIE routes to Tier 4 when a multi-year DIN trend in the corridor record demonstrates that Tier 1 proximal source control is insufficient — the stressor is distributed across a watershed too large for site-level intervention.
-            </p>
-          </div>
-
-          <!-- Tier 5: Geoengineering -->
-          <div class="mit-block mb-geo">
-            <div class="mb-header">Tier 5 · Geoengineering &amp; Experimental</div>
-            <div class="mb-chips">
-              <span class="chip c-geo">Decades</span>
-              <span class="chip c-geo">Ocean alkalinity</span>
-              <span class="chip c-geo">CDR</span>
-              <span class="chip c-geo">Experimental only</span>
-            </div>
-            <p class="mb-desc">
-              Large-scale interventions targeting global OA through carbon dioxide removal (CDR) or ocean alkalinity enhancement (OAE) at basin scale. These approaches are not operationally available within the Rim Run™ circuit timeframe — GROAN tracks them as background context, not as actionable DS outputs. Chemical monitoring of Tier 5 trial sites, however, represents a future GROAN data contribution: the corridor's longitudinal Ω and TA record would provide before-and-after baseline data for any OAE trial deployed in the Caribbean basin. CMIE does not route to Tier 5 as an intervention target. It routes to Tier 5 only as a <span class="coral">monitoring priority flag</span> — identifying reef zones where no Tier 1–4 intervention is sufficient to prevent Ω decline within the observable trend window.
-            </p>
-          </div>
-
-          <!-- CMIE routing logic — full width -->
-          <div class="mit-block mb-cmie">
-            <div class="mb-header">CMIE Mitigation Routing Logic</div>
-            <div class="mb-chips">
-              <span class="chip c-cyan">Attribution → Tier</span>
-              <span class="chip c-cyan">DS threshold → urgency</span>
-              <span class="chip c-cyan">Jurisdiction → feasibility</span>
-              <span class="chip c-cyan">Lead time → timing</span>
-            </div>
-            <p class="mb-desc">
-              CMIE selects a mitigation tier by combining four variables: <strong>stressor attribution</strong> (what is causing the chemical signal — determines which tier is capable of addressing it); <strong>DS threshold</strong> (how urgent — determines whether the response must be Tier 1 immediate or Tier 2–4 strategic); <strong>jurisdiction</strong> (which national authority controls the proximal source — determines whether CMIE's recommendation is actionable or theoretical); and <strong>chemical lead time</strong> (how many Rim Run™ circuits remain before Ω declines below the critical threshold at the current trend rate — determines whether there is time for a Tier 2 buffering response or whether Tier 3 active restoration must begin immediately). The Decision Score formula — DS = α·E[Benefit] − β·Risk − γ·Cost + δ·Feasibility — weights each of these variables. A high-DS mitigation recommendation at a site with a trust-established CCRA partner government is structurally different from the same chemical signal at a site with no institutional relationship. The data is the same. The actionability is not.
-            </p>
-          </div>
-
-        </div>
-
-        <!-- Efficacy comparison -->
-        <p style="margin-bottom:12px;"><strong>Mitigation efficacy reference.</strong> Documented chemical response time and Ω recovery magnitude across intervention types:</p>
-
-        <table class="efficacy-table">
-          <thead>
-            <tr>
-              <th>Intervention</th>
-              <th>Stressor Addressed</th>
-              <th>Chemical Response Time</th>
-              <th>Ω Recovery Potential</th>
-              <th style="width:120px">Efficacy (Local)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong style="color:var(--m-local)">Sewage outfall relocation</strong></td>
-              <td>NH₄⁺, DO, DIN</td>
-              <td>2–6 weeks</td>
-              <td>Indirect (DO/DIN)</td>
-              <td>
-                <div class="eff-bar-wrap">
-                  <div class="eff-bar" style="width:88%;background:linear-gradient(90deg,rgba(62,207,142,0.6),rgba(62,207,142,0.9))"></div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--m-local)">Fertilizer reduction (upstream)</strong></td>
-              <td>DIN, N:P</td>
-              <td>1–2 wet seasons</td>
-              <td>Indirect (eutrophication)</td>
-              <td>
-                <div class="eff-bar-wrap">
-                  <div class="eff-bar" style="width:72%;background:linear-gradient(90deg,rgba(62,207,142,0.5),rgba(62,207,142,0.75))"></div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--m-buffer)">Mangrove protection / passive rest.</strong></td>
-              <td>TA deficit, DIN, SGD</td>
-              <td>1–5 years</td>
-              <td>+0.1–0.3 Ω (buffering)</td>
-              <td>
-                <div class="eff-bar-wrap">
-                  <div class="eff-bar" style="width:65%;background:linear-gradient(90deg,rgba(26,200,200,0.5),rgba(26,200,200,0.75))"></div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--m-buffer)">Seagrass protection</strong></td>
-              <td>Diel DO amplitude, pCO₂</td>
-              <td>1–3 years</td>
-              <td>DO amp +1–2 mg/L</td>
-              <td>
-                <div class="eff-bar-wrap">
-                  <div class="eff-bar" style="width:60%;background:linear-gradient(90deg,rgba(26,200,200,0.45),rgba(26,200,200,0.70))"></div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--m-rest)">Biorock mineral accretion</strong></td>
-              <td>Local Ω, thermal tolerance</td>
-              <td>3–7 years</td>
-              <td>+0.2–0.5 Ω (local)</td>
-              <td>
-                <div class="eff-bar-wrap">
-                  <div class="eff-bar" style="width:50%;background:linear-gradient(90deg,rgba(155,127,232,0.45),rgba(155,127,232,0.70))"></div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--m-rest)">Alkalinity enhancement (pilot)</strong></td>
-              <td>Ω, pH (local)</td>
-              <td>Days–weeks (transient)</td>
-              <td>+0.3–0.6 Ω (temporary)</td>
-              <td>
-                <div class="eff-bar-wrap">
-                  <div class="eff-bar" style="width:35%;background:linear-gradient(90deg,rgba(155,127,232,0.35),rgba(155,127,232,0.55))"></div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--m-policy)">MPA designation</strong></td>
-              <td>Fishing pressure, resilience</td>
-              <td>5–15 years</td>
-              <td>Indirect (NEC, biogenic)</td>
-              <td>
-                <div class="eff-bar-wrap">
-                  <div class="eff-bar" style="width:45%;background:linear-gradient(90deg,rgba(240,180,41,0.4),rgba(240,180,41,0.65))"></div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--m-geo)">OAE / CDR (experimental)</strong></td>
-              <td>Global OA trend</td>
-              <td>Decades</td>
-              <td>Basin-scale (uncertain)</td>
-              <td>
-                <div class="eff-bar-wrap">
-                  <div class="eff-bar" style="width:20%;background:linear-gradient(90deg,rgba(232,96,64,0.3),rgba(232,96,64,0.50))"></div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p style="margin-top:16px;">
-          <strong>Key argument:</strong> GROAN's mitigation value is not the list of interventions — every reef management body already has that list. GROAN's value is <span class="coral">knowing which intervention to apply, at which site, in which jurisdiction, in which order, and with what probability of measurable chemical recovery within a defined number of Rim Run™ circuits</span>. That specificity is the Decision Score output. It is produced by CMIE's cross-module attribution. And it is verified or falsified by the next annual corridor sampling event — closing the DMAP-CAL™ Learn loop.
-        </p>
-      </div>
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <p>Mitigation is the output layer of the GROAN decision chain. Everything upstream, including data collection, normalization, confidence tiering, and CMIE cross-module attribution, exists to produce one thing: a specific, causally attributed, DS-weighted recommendation for where and how to intervene. A monitoring system that identifies a stressor but cannot route to a mitigation strategy has not produced a decision. It has produced an observation. This is where GROAN separates from a conventional monitoring framework. The DMAP-CAL™ output is not simply "reef zone X is under stress." It is "reef zone X requires intervention at the watershed level, with a stated probability of Ω recovery within three circuits, contingent on agricultural DIN reduction."</p>
+      <p>GROAN organizes mitigation into five tiers, ordered by timescale, feasibility, and DS routing. Tier assignment is not a fixed property of a strategy. It is determined by the stressor attribution in the CMIE output. The same mangrove restoration action is a Tier 2 response when deployed as a buffer against karst SGD dilution, and a Tier 3 response when deployed as active habitat restoration after aquaculture clearing.</p>
+      <p>Tier 1, local stress reduction, is the fastest route to impact and the most feasible one. It reduces the anthropogenic stressor directly at its proximal source, which gives the shortest lag between action and measurable chemical response. Examples include closing or relocating a sewage outfall next to a reef zone, reducing fertilizer application in the upstream watershed, and eliminating conventional sunscreen at high-visitor dive sites. CMIE defaults to Tier 1 when a human-attributed stressor has been positively identified and its proximal source is within the regulatory reach of the national jurisdiction. Here the Rim Run™ corridor data and CCRA stakeholder relationships become operationally critical, because CMIE's attribution is only actionable when there is a working relationship with the coastal community or agency that controls the source.</p>
+      <p>Tier 2, ecosystem buffering, protects or restores the biological systems that chemically buffer reef zones. These are the alkalinity and DO regulation processes that run continuously once the systems are healthy. The main buffering systems are mangroves, which export TA, take up DIN, and offset SGD dilution of alkalinity, and seagrass meadows, which control diel DO amplitude and daytime pCO₂ drawdown and so buffer Ω. When CMIE finds that a reef zone's carbonate chemistry has degraded because it lost upstream buffering capacity, rather than because of direct chemical loading, a Tier 2 response of protecting remaining buffer habitat and starting passive restoration can produce measurable Ω improvement within one to three years, at lower cost and complexity than active coral restoration. A successful buffering restoration shows up as recovering diel DO amplitude and TA normalization at the downstream reef zone.</p>
+      <p>Tier 3, active chemical restoration, intervenes directly in reef zone chemistry or coral biology when passive and buffering approaches are not enough. Three active pathways have documented chemical evidence. Biorock mineral accretion uses low-voltage electrolysis to precipitate a calcium carbonate substrate, which raises local Ω and provides a thermally tolerant settlement surface. Alkalinity enhancement adds crushed limestone or calcium hydroxide to raise local TA and Ω; it is documented only at experimental scale, costs a lot of energy, and is limited in space. Assisted coral evolution transplants thermally tolerant coral genotypes that keep calcifying at lower Ω thresholds. CMIE routes to Tier 3 when the stressor cannot be reduced at its source, as with global OA, and buffering capacity is exhausted or cannot be restored within the intervention window.</p>
+      <p>Tier 4, policy and watershed management, uses institutional and regulatory action at watershed and national scales. It is the right response when the source is diffuse, crosses jurisdictions, or is built into land use patterns that individual stakeholders cannot change. The relevant pathways are MPA designation, which reduces fishing pressure and improves reef resilience and biogenic carbonate production indirectly; land use zoning, which reduces the agricultural footprint in reef-adjacent watersheds and lowers DIN loading over years to decades; and cross-border wastewater treatment standards, which reduce sewage NH₄⁺ directly. CMIE routes to Tier 4 when a multi-year DIN trend in the corridor record shows that Tier 1 source control is insufficient, because the stressor is spread across a watershed too large for site-level action.</p>
+      <p>Tier 5, geoengineering and experimental interventions, targets global OA through carbon dioxide removal (CDR) or ocean alkalinity enhancement (OAE) at basin scale. These approaches are not operationally available within the Rim Run™ circuit timeframe, so GROAN tracks them as background context, not as actionable DS outputs. Chemical monitoring at Tier 5 trial sites is a future GROAN contribution: the corridor's longitudinal Ω and TA record would give before-and-after baseline data for any OAE trial in the Caribbean basin. CMIE does not route to Tier 5 as an intervention target. It flags reef zones as Tier 5 monitoring priorities only where no Tier 1 through Tier 4 action can prevent an Ω decline within the observable trend window.</p>
+      <p>CMIE selects a mitigation tier by combining four variables. Stressor attribution says what is causing the chemical signal and which tier can address it. The DS threshold says how urgent the response is, which decides between an immediate Tier 1 action and a strategic Tier 2 to 4 response. Jurisdiction says which national authority controls the proximal source, which decides whether the recommendation is actionable or only theoretical. Chemical lead time says how many Rim Run™ circuits remain before Ω falls below the critical threshold at the current trend rate, which decides whether there is time for a Tier 2 buffering response or whether Tier 3 restoration must begin at once. The Decision Score formula, DS = α·E[Benefit] − β·Risk − γ·Cost + δ·Feasibility, weights each of these variables. A high-DS recommendation at a site with a trusted CCRA partner government is structurally different from the same chemical signal at a site with no institutional relationship. The data is the same. The actionability is not.</p>
+      <p>Mitigation efficacy reference: documented chemical response times and Ω recovery magnitudes by intervention type. Sewage outfall relocation addresses NH₄⁺, DO, and DIN, with a chemical response in two to six weeks and an indirect Ω effect through DO and DIN. Upstream fertilizer reduction addresses DIN and N:P, with a response in one to two wet seasons and an indirect eutrophication effect. Mangrove protection and passive restoration address TA deficit, DIN, and SGD, with a response in one to five years and a buffering gain of +0.1 to +0.3 Ω. Seagrass protection addresses diel DO amplitude and pCO₂, with a response in one to three years and a DO amplitude gain of +1 to +2 mg/L. Biorock mineral accretion addresses local Ω and thermal tolerance, with a response in three to seven years and a local gain of +0.2 to +0.5 Ω. Alkalinity enhancement in pilot form addresses local Ω and pH, with a transient response over days to weeks and a temporary gain of +0.3 to +0.6 Ω. MPA designation addresses fishing pressure and resilience over five to fifteen years, with an indirect NEC and biogenic effect. OAE and CDR, still experimental, address the global OA trend over decades, with a basin-scale effect that is uncertain.</p>
+      <p>Key argument: GROAN's mitigation value is not the list of interventions, because every reef management body already has that list. GROAN's value is knowing which intervention to apply, at which site, in which jurisdiction, in which order, and with what probability of measurable chemical recovery within a defined number of Rim Run™ circuits. That specificity is the Decision Score output. It is produced by CMIE's cross-module attribution, and it is verified or falsified by the next annual corridor sampling event, which closes the DMAP-CAL™ Learn loop.</p>
     </div>
 
-    <!-- SPANISH -->
+
+    <hr class="divider">
+
     <div class="lang-block">
-      <div class="lang-tag">ES — Español</div>
-      <div class="lecture-text">
-        <p style="margin-bottom:14px;">
-          La mitigación es la capa de salida de la cadena de decisiones GROAN. Todo lo que está aguas arriba existe para producir una cosa: <strong>una recomendación específica, causalmente atribuida y ponderada por DS sobre dónde y cómo intervenir</strong>. Un sistema de monitoreo que identifica un estresor pero no puede enrutar a una estrategia de mitigación no ha producido una decisión. Ha producido una observación.
-        </p>
-        <p style="margin-bottom:12px;">
-          <strong>Nivel 1 — Reducción del Estrés Local:</strong> Reducir el estresor antropogénico directamente en su fuente proximal — la acción con el menor retraso entre implementación y respuesta química medible en el arrecife. CMIE enruta al Nivel 1 cuando un estresor atribuido a actividades humanas ha sido identificado positivamente y una fuente proximal está dentro del alcance regulatorio de la jurisdicción nacional.
-        </p>
-        <p style="margin-bottom:12px;">
-          <strong>Nivel 2 — Amortiguación del Ecosistema:</strong> Proteger o restaurar los sistemas biológicos que amortiguan químicamente las zonas arrecifales. Los sistemas de amortiguación primarios: manglares (exportación de AT, absorción de DIN) y praderas de pastos marinos (amplitud diurna de OD, reducción diurna de pCO₂). La señal química de una restauración exitosa es una amplitud diurna de OD en recuperación y normalización de AT en la zona arrecifal aguas abajo.
-        </p>
-        <p style="margin-bottom:12px;">
-          <strong>Nivel 3 — Restauración Química Activa:</strong> Tres vías de restauración activa con evidencia química documentada: tecnología de acreción mineral Biorock (electrólisis de bajo voltaje precipitando sustrato de carbonato de calcio); mejora de alcalinidad (adición de piedra caliza triturada); evolución asistida del coral.
-        </p>
-        <p style="margin-bottom:12px;">
-          <strong>Nivel 4 — Política y Gestión de Cuencas:</strong> Intervenciones institucionales y regulatorias — la respuesta apropiada cuando la fuente del estresor es difusa, transjurisdiccional o está integrada en patrones de uso de la tierra que no pueden cambiarse por partes interesadas individuales.
-        </p>
-        <p style="margin-bottom:14px;">
-          <strong>Nivel 5 — Geoingeniería:</strong> CMIE no enruta al Nivel 5 como objetivo de intervención. Enruta al Nivel 5 solo como <span class="coral">señal de prioridad de monitoreo</span> — identificando zonas arrecifales donde ninguna intervención de Nivel 1–4 es suficiente para prevenir el declive de Ω dentro de la ventana de tendencia observable.
-        </p>
-        <p>
-          <strong>Argumento clave:</strong> El valor de mitigación de GROAN no es la lista de intervenciones — cada organismo de gestión de arrecifes ya tiene esa lista. El valor de GROAN es <span class="coral">saber qué intervención aplicar, en qué sitio, en qué jurisdicción, en qué orden y con qué probabilidad de recuperación química medible dentro de un número definido de circuitos Rim Run™</span>. Esa especificidad es la salida del Puntaje de Decisión.
-        </p>
-      </div>
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <p>La mitigación es la capa de salida de la cadena de decisiones de GROAN. Todo lo que está aguas arriba, incluidos la recolección de datos, la normalización, la asignación de niveles de confianza y la atribución entre módulos del CMIE, existe para producir una sola cosa: una recomendación específica, causalmente atribuida y ponderada por DS sobre dónde y cómo intervenir. Un sistema de monitoreo que identifica un estresor pero no puede enrutar hacia una estrategia de mitigación no ha producido una decisión. Ha producido una observación. Aquí es donde GROAN se separa de un marco de monitoreo convencional. La salida de DMAP-CAL™ no es simplemente «la zona arrecifal X está estresada». Es «la zona arrecifal X requiere intervención a nivel de cuenca, con una probabilidad declarada de recuperación de Ω en tres circuitos, condicionada a la reducción del DIN agrícola».</p>
+      <p>GROAN organiza la mitigación en cinco niveles, ordenados por escala temporal, factibilidad y enrutamiento de DS. La asignación de nivel no es una propiedad fija de una estrategia. La determina la atribución del estresor en la salida del CMIE. La misma acción de restauración de manglar es una respuesta de Nivel 2 cuando se despliega como amortiguador frente a la dilución de SGD kárstico, y una respuesta de Nivel 3 cuando se despliega como restauración activa de hábitat después de la tala por acuicultura.</p>
+      <p>El Nivel 1, reducción del estrés local, es la vía más rápida hacia el impacto y la más factible. Reduce el estresor antropogénico directamente en su fuente proximal, lo que da el menor retraso entre la acción y la respuesta química medible. Algunos ejemplos son cerrar o reubicar un emisario de aguas residuales junto a una zona arrecifal, reducir la aplicación de fertilizante en la cuenca alta y eliminar el protector solar convencional en sitios de buceo de alto tránsito. El CMIE usa el Nivel 1 por defecto cuando se ha identificado positivamente un estresor atribuido a actividades humanas y su fuente proximal está dentro del alcance regulatorio de la jurisdicción nacional. Aquí los datos del corredor Rim Run™ y las relaciones con las partes interesadas de CCRA se vuelven operacionalmente críticos, porque la atribución del CMIE solo es accionable cuando existe una relación de trabajo con la comunidad costera o la agencia que controla la fuente.</p>
+      <p>El Nivel 2, amortiguación ecosistémica, protege o restaura los sistemas biológicos que amortiguan químicamente las zonas arrecifales. Son los procesos de regulación de alcalinidad y de OD que funcionan de forma continua una vez que los sistemas están sanos. Los principales sistemas de amortiguación son los manglares, que exportan AT, absorben DIN y compensan la dilución de la alcalinidad por SGD, y las praderas de pastos marinos, que controlan la amplitud diurna del OD y la reducción diurna de pCO₂ y así amortiguan Ω. Cuando el CMIE encuentra que la química carbonatada de una zona arrecifal se ha degradado porque perdió capacidad de amortiguación aguas arriba, y no por una carga química directa, una respuesta de Nivel 2 que proteja el hábitat de amortiguación restante e inicie una restauración pasiva puede producir una mejora medible de Ω en uno a tres años, con menor costo y complejidad que la restauración activa de coral. Una restauración de amortiguación exitosa se ve en la recuperación de la amplitud diurna del OD y en la normalización de la AT en la zona arrecifal aguas abajo.</p>
+      <p>El Nivel 3, restauración química activa, interviene directamente en la química de la zona arrecifal o en la biología coralina cuando los enfoques pasivos y de amortiguación no bastan. Tres vías activas tienen evidencia química documentada. La acreción mineral Biorock usa electrólisis de bajo voltaje para precipitar un sustrato de carbonato de calcio, lo que eleva Ω local y ofrece una superficie de asentamiento tolerante al calor. La mejora de alcalinidad agrega piedra caliza triturada o hidróxido de calcio para elevar la AT y Ω locales; solo está documentada a escala experimental, tiene un costo energético alto y limitaciones espaciales. La evolución asistida del coral trasplanta genotipos coralinos tolerantes al calor que siguen calcificando con umbrales de Ω más bajos. El CMIE enruta al Nivel 3 cuando el estresor no puede reducirse en su fuente, como ocurre con la OA global, y la capacidad de amortiguación está agotada o no puede restaurarse dentro de la ventana de intervención.</p>
+      <p>El Nivel 4, política y gestión de cuencas, usa acciones institucionales y regulatorias a escala de cuenca y nacional. Es la respuesta adecuada cuando la fuente es difusa, cruza jurisdicciones o está integrada en patrones de uso del suelo que las partes interesadas individuales no pueden cambiar. Las vías relevantes son la designación de AMP, que reduce la presión pesquera y mejora indirectamente la resiliencia del arrecife y la producción de carbonato biogénico; la zonificación del uso del suelo, que reduce la huella agrícola en las cuencas cercanas a los arrecifes y baja la carga de DIN a lo largo de años o décadas; y las normas transfronterizas de tratamiento de aguas residuales, que reducen directamente el NH₄⁺ de origen cloacal. El CMIE enruta al Nivel 4 cuando una tendencia multianual de DIN en el registro del corredor muestra que el control de fuentes del Nivel 1 es insuficiente, porque el estresor está repartido en una cuenca demasiado grande para la acción a nivel de sitio.</p>
+      <p>El Nivel 5, geoingeniería y experimentación, apunta a la OA global mediante la remoción de dióxido de carbono (CDR) o la mejora de la alcalinidad oceánica (OAE) a escala de cuenca. Estos enfoques no están disponibles operacionalmente dentro del plazo del circuito Rim Run™, así que GROAN los registra como contexto de fondo, no como salidas de DS accionables. El monitoreo químico de los sitios de prueba del Nivel 5 es una contribución futura de GROAN: el registro longitudinal de Ω y AT del corredor daría datos de línea base de antes y después para cualquier prueba de OAE en la cuenca caribeña. El CMIE no enruta al Nivel 5 como objetivo de intervención. Marca zonas arrecifales como prioridad de monitoreo de Nivel 5 solo cuando ninguna acción de los Niveles 1 a 4 puede evitar un descenso de Ω dentro de la ventana de tendencia observable.</p>
+      <p>El CMIE selecciona el nivel de mitigación combinando cuatro variables. La atribución del estresor indica qué causa la señal química y qué nivel puede abordarla. El umbral de DS indica qué tan urgente es la respuesta, y decide entre una acción inmediata de Nivel 1 o una respuesta estratégica de Niveles 2 a 4. La jurisdicción indica qué autoridad nacional controla la fuente proximal, y decide si la recomendación es accionable o solo teórica. El tiempo de anticipación químico indica cuántos circuitos Rim Run™ quedan antes de que Ω caiga por debajo del umbral crítico a la tasa de tendencia actual, y decide si hay tiempo para una respuesta de amortiguación de Nivel 2 o si la restauración de Nivel 3 debe comenzar de inmediato. La fórmula de la Puntuación de Decisión, DS = α·E[Beneficio] − β·Riesgo − γ·Costo + δ·Factibilidad, pondera cada una de estas variables. Una recomendación de DS alto en un sitio con un gobierno socio de CCRA de confianza es estructuralmente distinta de la misma señal química en un sitio sin relación institucional. Los datos son los mismos. La accionabilidad no lo es.</p>
+      <p>Referencia de eficacia de la mitigación: tiempos de respuesta química documentados y magnitudes de recuperación de Ω por tipo de intervención. La reubicación de un emisario de aguas residuales actúa sobre NH₄⁺, OD y DIN, con una respuesta química en dos a seis semanas y un efecto indirecto sobre Ω a través del OD y el DIN. La reducción de fertilizante aguas arriba actúa sobre DIN y N:P, con una respuesta en una a dos temporadas lluviosas y un efecto indirecto de eutrofización. La protección de manglares y la restauración pasiva actúan sobre el déficit de AT, el DIN y el SGD, con una respuesta en uno a cinco años y una ganancia de amortiguación de +0.1 a +0.3 Ω. La protección de pastos marinos actúa sobre la amplitud diurna del OD y el pCO₂, con una respuesta en uno a tres años y una ganancia de amplitud de OD de +1 a +2 mg/L. La acreción mineral Biorock actúa sobre Ω local y la tolerancia térmica, con una respuesta en tres a siete años y una ganancia local de +0.2 a +0.5 Ω. La mejora de alcalinidad en forma piloto actúa sobre Ω y pH locales, con una respuesta transitoria de días a semanas y una ganancia temporal de +0.3 a +0.6 Ω. La designación de AMP actúa sobre la presión pesquera y la resiliencia en cinco a quince años, con un efecto indirecto sobre la NEC y la producción biogénica. La OAE y la CDR, aún experimentales, actúan sobre la tendencia global de OA a lo largo de décadas, con un efecto a escala de cuenca que es incierto.</p>
+      <p>Argumento clave: el valor de mitigación de GROAN no es la lista de intervenciones, porque cada organismo de gestión de arrecifes ya tiene esa lista. El valor de GROAN es saber qué intervención aplicar, en qué sitio, en qué jurisdicción, en qué orden y con qué probabilidad de recuperación química medible dentro de un número definido de circuitos Rim Run™. Esa especificidad es la salida de la Puntuación de Decisión. La produce la atribución entre módulos del CMIE, y la verifica o la refuta el siguiente evento anual de muestreo del corredor, lo que cierra el ciclo de aprendizaje de DMAP-CAL™.</p>
     </div>
-
-    <!-- MITIGATION REFERENCE TABLE -->
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Tier</th>
-          <th>Strategy</th>
-          <th>Primary Stressor Target</th>
-          <th>Timescale</th>
-          <th>CMIE Routing Condition</th>
-          <th>Rim Run™ Role</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong style="color:var(--m-local)">1 — Local</strong></td>
-          <td>Source removal · runoff control · sunscreen ban</td>
-          <td>DIN, NH₄⁺, DO, oxybenzone</td>
-          <td>Weeks–months</td>
-          <td>Human source identified + jurisdictional reach</td>
-          <td><span class="badge badge-high">Attribution data + CCRA trust</span></td>
-        </tr>
-        <tr>
-          <td><strong style="color:var(--m-buffer)">2 — Buffering</strong></td>
-          <td>Mangrove / seagrass protection &amp; passive rest.</td>
-          <td>TA deficit, diel DO, Ω buffering</td>
-          <td>1–5 years</td>
-          <td>Buffering loss identified as proximal cause</td>
-          <td><span class="badge badge-high">TA / DO trend verification</span></td>
-        </tr>
-        <tr>
-          <td><strong style="color:var(--m-rest)">3 — Restoration</strong></td>
-          <td>Biorock · alkalinity enhancement · assisted evol.</td>
-          <td>Local Ω, thermal tolerance, NEC</td>
-          <td>3–10 years</td>
-          <td>Source unreducible, buffering exhausted</td>
-          <td><span class="badge badge-mod">NEC + Ω trend baseline</span></td>
-        </tr>
-        <tr>
-          <td><strong style="color:var(--m-policy)">4 — Policy</strong></td>
-          <td>MPA · land use zoning · wastewater standards</td>
-          <td>Diffuse DIN, fishing pressure, resilience</td>
-          <td>5–20 years</td>
-          <td>Stressor distributed across watershed</td>
-          <td><span class="badge badge-mod">Multi-year corridor trend</span></td>
-        </tr>
-        <tr>
-          <td><strong style="color:var(--m-geo)">5 — Geo.</strong></td>
-          <td>OAE · CDR (experimental)</td>
-          <td>Global OA trend</td>
-          <td>Decades</td>
-          <td>No Tier 1–4 action sufficient</td>
-          <td><span class="badge badge-gap">Monitoring priority flag only</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="divider"></div>
+  </div><!-- /lecture panel -->
 
   <!-- APPLICATION PANEL -->
-  <div class="panel">
-    <div class="panel-label">Application</div>
+  <div class="app-panel">
+    <div class="panel-label">▸ Application — Application / Aplicación — Aplicación</div>
+    <div class="lang-block">
+      <div class="flag-label"><span>🇺🇸</span> English</div>
+      <ul>
+        <li>When CMIE generates a DS-elevated output for a reef zone with a confirmed agricultural DIN attribution, and the proximal watershed is within the regulatory reach of the national government, route to Tier 1 before considering any other response. Document the specific source in the CMIE calibration record: the country, the watershed, the discharge mechanism, and the CCRA contact with jurisdiction. A Tier 1 response without a named contact in the trust network is a data output, not an actionable decision. The attribution is only as useful as the relationship that can act on it.</li>
+        <li>When CMIE identifies that a reef zone's Ω has declined because of lost mangrove buffering capacity, shown by declining upstream TA and loss of diel DO amplitude at the downstream reef station, route to Tier 2 before considering active coral restoration. Protecting or passively restoring the remaining mangrove buffer can produce measurable Ω recovery within one to three annual circuits at a fraction of the cost of active restoration. Do not initiate Tier 3 at a site where the Tier 2 buffering mechanism is still partly intact and restorable.</li>
+        <li>When the Rim Run™ annual circuit re-samples a site where a Tier 1 or Tier 2 mitigation recommendation was generated in a previous circuit, compare the current chemistry with the CMIE-predicted recovery trajectory. If the chemical signal has improved in line with the DS prediction, record the confirmed recovery in the DMAP-CAL™ Learn cycle and lower the DS alert level to match. If the signal has not improved, escalate the response, either from Tier 1 to Tier 2 or from Tier 2 to Tier 3, and document the reason for the escalation in the calibration record. Annual repeatability is the verification mechanism for every mitigation recommendation GROAN produces.</li>
+        <li>At any site where the annual Ω trend rate declines faster than −0.1 units per circuit and no Tier 1 through Tier 4 intervention is achievable within the observable trend window, because the stressor is global OA with no controllable proximal source, flag the site as a Tier 5 monitoring priority in the CMIE record. Do not generate a management action recommendation for the site. Document it instead as a site where long-term Ω monitoring is the only viable GROAN contribution, and note it as a candidate for future OAE trial baseline monitoring if basin-scale interventions are deployed in the Caribbean.</li>
+        <li>When a mitigation recommendation is generated for a reef zone that crosses a national boundary along the MAR corridor, specify the national jurisdiction responsible for each part of the intervention separately. A DIN plume that starts in a Guatemalan watershed and reaches a Belizean reef zone needs a Tier 1 response in Guatemala and a Tier 2 or monitoring response in Belize, because the authority to intervene and the location of the impact are in different countries. Combining them into a single cross-border recommendation without jurisdictional attribution produces a DS output that no single government body can act on.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
 
     <div class="lang-block">
-      <div class="lang-tag">EN — English</div>
-      <ul class="app-list">
-        <li><span class="app-num">01</span><span>When CMIE generates a DS-elevated output for a reef zone with a confirmed agricultural DIN attribution and the proximal watershed is within the regulatory reach of the national government, route to Tier 1 before considering any other response. Document the specific source — the country, the watershed, the discharge mechanism, and the CCRA contact with jurisdiction — in the CMIE calibration record. A Tier 1 response without a named contact in the trust network is a data output, not an actionable decision. The attribution is only as useful as the relationship that can act on it.</span></li>
-        <li><span class="app-num">02</span><span>When CMIE identifies that a reef zone Ω has declined due to loss of mangrove buffering capacity — evidenced by declining upstream TA and loss of diel DO amplitude in the downstream reef station — route to Tier 2 before considering active coral restoration. Protecting or passively restoring the remaining mangrove buffer can produce measurable Ω recovery within 1–3 annual circuits at a fraction of the cost of active restoration. Tier 3 should not be initiated at a site where the Tier 2 buffering mechanism is still partially intact and restorable.</span></li>
-        <li><span class="app-num">03</span><span>When the Rim Run™ annual circuit re-samples a site where a Tier 1 or Tier 2 mitigation recommendation was generated in a prior circuit, compare the current chemistry against the CMIE-predicted recovery trajectory. If the chemical signal has improved in line with the DS prediction, record the confirmed recovery in the DMAP-CAL™ Learn cycle and reduce the DS alert level accordingly. If the signal has not improved, escalate the response — either from Tier 1 to Tier 2, or from Tier 2 to Tier 3 — and document the escalation rationale in the calibration record. The corridor's annual repeatability is the verification mechanism for every mitigation recommendation GROAN produces.</span></li>
-        <li><span class="app-num">04</span><span>At any site where the annual Ω trend rate exceeds −0.1 units per circuit and no Tier 1 through Tier 4 intervention is achievable within the observable trend window — because the stressor is global OA with no controllable proximal source — flag the site as a Tier 5 monitoring priority in the CMIE record. Do not generate a management action recommendation for the site. Instead, document it as a site where long-term Ω monitoring is the only viable GROAN contribution, and note it as a candidate for future OAE trial baseline monitoring if basin-scale interventions are deployed in the Caribbean.</span></li>
-        <li><span class="app-num">05</span><span>When generating a mitigation recommendation for a reef zone that crosses a national boundary along the MAR corridor, specify the national jurisdiction responsible for each component of the intervention separately. A DIN plume originating in a Guatemalan watershed and reaching a Belizean reef zone requires a Tier 1 response in Guatemala and a Tier 2 or monitoring response in Belize — the intervention authority and the impact location are in different countries. Combining them into a single cross-border recommendation without jurisdictional attribution will produce a DS output that no single government body can act on.</span></li>
+      <div class="flag-label"><span>🇲🇽</span> Español</div>
+      <ul>
+        <li>Cuando el CMIE genere una salida de DS elevado para una zona arrecifal con una atribución agrícola de DIN confirmada, y la cuenca proximal esté dentro del alcance regulatorio del gobierno nacional, enrute al Nivel 1 antes de considerar cualquier otra respuesta. Documente la fuente específica en el registro de calibración del CMIE: el país, la cuenca, el mecanismo de descarga y el contacto de CCRA con la jurisdicción. Una respuesta de Nivel 1 sin un contacto nombrado en la red de confianza es una salida de datos, no una decisión accionable. La atribución solo es tan útil como la relación que puede actuar sobre ella.</li>
+        <li>Cuando el CMIE identifique que el Ω de una zona arrecifal ha disminuido por la pérdida de capacidad de amortiguación de manglares, evidenciada por AT decreciente aguas arriba y pérdida de amplitud diurna de OD en la estación arrecifal aguas abajo, enrute al Nivel 2 antes de considerar la restauración activa de coral. Proteger o restaurar pasivamente el manglar restante puede producir una recuperación medible de Ω en uno a tres circuitos anuales, a una fracción del costo de la restauración activa. No inicie el Nivel 3 en un sitio donde el mecanismo de amortiguación del Nivel 2 todavía esté parcialmente intacto y sea restaurable.</li>
+        <li>Cuando el circuito anual Rim Run™ vuelva a muestrear un sitio donde se generó en un circuito anterior una recomendación de mitigación de Nivel 1 o Nivel 2, compare la química actual con la trayectoria de recuperación predicha por el CMIE. Si la señal química ha mejorado de acuerdo con la predicción de DS, registre la recuperación confirmada en el ciclo Aprender de DMAP-CAL™ y baje el nivel de alerta de DS en consecuencia. Si la señal no ha mejorado, escale la respuesta, ya sea del Nivel 1 al Nivel 2 o del Nivel 2 al Nivel 3, y documente la razón de la escalada en el registro de calibración. La repetibilidad anual es el mecanismo de verificación de cada recomendación de mitigación que produce GROAN.</li>
+        <li>En cualquier sitio donde la tasa de tendencia anual de Ω descienda más rápido que −0.1 unidades por circuito y no sea alcanzable ninguna intervención de Nivel 1 a Nivel 4 dentro de la ventana de tendencia observable, porque el estresor es la OA global sin una fuente proximal controlable, marque el sitio como prioridad de monitoreo de Nivel 5 en el registro del CMIE. No genere una recomendación de acción de gestión para el sitio. Documéntelo en cambio como un sitio donde el monitoreo de largo plazo de Ω es la única contribución viable de GROAN, y anótelo como candidato para el monitoreo de línea base de futuras pruebas de OAE si se despliegan intervenciones a escala de cuenca en el Caribe.</li>
+        <li>Cuando se genere una recomendación de mitigación para una zona arrecifal que cruce una frontera nacional a lo largo del corredor MAR, especifique por separado la jurisdicción nacional responsable de cada parte de la intervención. Una pluma de DIN que nace en una cuenca guatemalteca y llega a una zona arrecifal beliceña necesita una respuesta de Nivel 1 en Guatemala y una respuesta de Nivel 2 o de monitoreo en Belice, porque la autoridad para intervenir y la ubicación del impacto están en países distintos. Combinarlas en una sola recomendación transfronteriza sin atribución jurisdiccional produce una salida de DS que ningún organismo gubernamental puede implementar.</li>
       </ul>
     </div>
-
-    <div class="lang-block" style="margin-bottom:0;">
-      <div class="lang-tag">ES — Español</div>
-      <ul class="app-list">
-        <li><span class="app-num">01</span><span>Cuando CMIE genera una salida DS elevada para una zona arrecifal con una atribución agrícola de DIN confirmada y la cuenca hidrográfica proximal está dentro del alcance regulatorio del gobierno nacional, enrute al Nivel 1 antes de considerar cualquier otra respuesta. Una respuesta de Nivel 1 sin un contacto nombrado en la red de confianza es una salida de datos, no una decisión accionable.</span></li>
-        <li><span class="app-num">02</span><span>Cuando CMIE identifica que el Ω de una zona arrecifal ha disminuido debido a la pérdida de capacidad de amortiguación de manglares — evidenciada por AT decreciente aguas arriba y pérdida de amplitud diurna de OD en la estación arrecifal aguas abajo — enrute al Nivel 2 antes de considerar la restauración activa de coral. El Nivel 3 no debe iniciarse en un sitio donde el mecanismo de amortiguación del Nivel 2 todavía esté parcialmente intacto y sea restaurable.</span></li>
-        <li><span class="app-num">03</span><span>Cuando el circuito anual Rim Run™ vuelve a muestrear un sitio donde se generó una recomendación de mitigación de Nivel 1 o Nivel 2 en un circuito anterior, compare la química actual con la trayectoria de recuperación predicha por CMIE. Si la señal química no ha mejorado, escale la respuesta — ya sea de Nivel 1 a Nivel 2, o de Nivel 2 a Nivel 3 — y documente la justificación de la escalada en el registro de calibración.</span></li>
-        <li><span class="app-num">04</span><span>En cualquier sitio donde la tasa de tendencia anual de Ω supere −0.1 unidades por circuito y no sea alcanzable ninguna intervención de Nivel 1 a Nivel 4, marque el sitio como una prioridad de monitoreo de Nivel 5 en el registro CMIE. No genere una recomendación de acción de gestión para el sitio.</span></li>
-        <li><span class="app-num">05</span><span>Al generar una recomendación de mitigación para una zona arrecifal que cruza una frontera nacional a lo largo del corredor MAR, especifique la jurisdicción nacional responsable de cada componente de la intervención por separado. Combinarlos en una recomendación transfronteriza única sin atribución jurisdiccional producirá una salida DS que ningún organismo gubernamental puede implementar.</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="divider"></div>
+  </div><!-- /app panel -->
 
   <!-- MCQ SECTION -->
   <div class="mcq-section">
-    <div class="panel-label">Assessment — Multiple Choice</div>
+    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
     <div class="mcq-grid">
 
-      <!-- Q1 -->
       <div class="mcq-card">
-        <div class="mcq-num">Question 01</div>
-        <div class="mcq-q-en">CMIE detects a reef zone Ω decline attributed to loss of upstream mangrove buffering capacity. The remaining mangrove fringe is degraded but partially intact. What is the correct GROAN mitigation routing?</div>
-        <div class="mcq-q-es">CMIE detecta un declive de Ω en una zona arrecifal atribuido a la pérdida de capacidad de amortiguación de manglares aguas arriba. El franja de manglares restante está degradada pero parcialmente intacta. ¿Cuál es el enrutamiento de mitigación GROAN correcto?</div>
-        <div class="mcq-option">A) Route to Tier 3 active restoration immediately — Ω decline indicates buffering has already failed and passive measures are insufficient / Enrutar al Nivel 3 inmediatamente — el declive de Ω indica que la amortiguación ya ha fallado</div>
-        <div class="mcq-option">B) Route to Tier 1 and identify the direct human source of mangrove loss for proximal removal / Enrutar al Nivel 1 e identificar la fuente humana directa de pérdida de manglares</div>
-        <div class="mcq-option correct">C) Route to Tier 2 — protecting and passively restoring the remaining buffer can produce measurable Ω recovery within 1–3 circuits at lower cost than active restoration; Tier 3 should not be initiated while Tier 2 capacity remains intact / Enrutar al Nivel 2 — proteger y restaurar pasivamente el buffer restante puede producir recuperación medible de Ω en 1–3 circuitos; el Nivel 3 no debe iniciarse mientras el Nivel 2 permanezca intacto</div>
-        <div class="mcq-option">D) Flag as Tier 5 monitoring priority — mangrove loss is driven by global land use change that is not locally controllable / Marcar como prioridad de monitoreo Nivel 5 — la pérdida de manglares es impulsada por cambios globales de uso de la tierra</div>
+        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
+        <div class="mcq-q">CMIE detects a reef zone Ω decline attributed to loss of upstream mangrove buffering capacity. The remaining mangrove fringe is degraded but partially intact. What is the correct GROAN mitigation routing?</div>
+        <div class="mcq-q-es">El CMIE detecta un descenso de Ω en una zona arrecifal atribuido a la pérdida de capacidad de amortiguación de manglares aguas arriba. La franja de manglar restante está degradada pero parcialmente intacta. ¿Cuál es el enrutamiento de mitigación GROAN correcto?</div>
+        <ul class="mcq-options">
+          <li>A. Route to Tier 1 and identify the direct human source of mangrove loss for proximal removal / Enrutar al Nivel 1 e identificar la fuente humana directa de la pérdida de manglares para su eliminación proximal</li>
+          <li>B. Route to Tier 3 active restoration immediately — Ω decline indicates buffering has already failed and passive measures are insufficient / Enrutar de inmediato al Nivel 3, restauración activa: el descenso de Ω indica que la amortiguación ya ha fallado y las medidas pasivas son insuficientes</li>
+          <li>C. Flag as Tier 5 monitoring priority — mangrove loss is driven by global land use change that is not locally controllable / Marcar como prioridad de monitoreo de Nivel 5: la pérdida de manglares es impulsada por cambios globales de uso del suelo que no son controlables localmente</li>
+          <li class="correct">D. Route to Tier 2 — protecting and passively restoring the remaining buffer can produce measurable Ω recovery within 1–3 circuits at lower cost than active restoration; Tier 3 should not be initiated while Tier 2 capacity remains intact / Enrutar al Nivel 2: proteger y restaurar pasivamente el buffer restante puede producir una recuperación medible de Ω en 1–3 circuitos a menor costo que la restauración activa; no debe iniciarse el Nivel 3 mientras la capacidad del Nivel 2 permanezca intacta</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: D</div>
       </div>
 
-      <!-- Q2 -->
       <div class="mcq-card">
-        <div class="mcq-num">Question 02</div>
-        <div class="mcq-q-en">The annual corridor re-sample shows a reef zone where a Tier 1 agricultural DIN intervention was recommended two circuits ago. DIN levels have not declined. What is the correct CMIE response?</div>
-        <div class="mcq-q-es">El remuestreo anual del corredor muestra una zona arrecifal donde se recomendó una intervención agrícola de DIN de Nivel 1 hace dos circuitos. Los niveles de DIN no han disminuido. ¿Cuál es la respuesta CMIE correcta?</div>
-        <div class="mcq-option">A) Maintain the Tier 1 recommendation — two circuits is insufficient time for agricultural runoff reduction to produce measurable DIN changes / Mantener la recomendación de Nivel 1 — dos circuitos son insuficientes para que la reducción de escorrentía agrícola produzca cambios medibles de DIN</div>
-        <div class="mcq-option">B) Downgrade the alert — persistent DIN at the same level indicates the reef has adapted to the elevated baseline / Degradar la alerta — el DIN persistente al mismo nivel indica que el arrecife se ha adaptado a la línea base elevada</div>
-        <div class="mcq-option correct">C) Escalate the response — document the failed recovery in the DMAP-CAL™ Learn cycle, re-examine the source attribution (the stressor may be distributed across the watershed rather than proximal), and escalate from Tier 1 to Tier 4 policy/watershed management / Escalar la respuesta — documentar la recuperación fallida en el ciclo Aprender de DMAP-CAL™ y escalar del Nivel 1 al Nivel 4</div>
-        <div class="mcq-option">D) Apply alkalinity enhancement to compensate for the persistent DIN-driven eutrophication locally / Aplicar mejora de alcalinidad para compensar localmente la eutrofización persistente</div>
+        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
+        <div class="mcq-q">The annual corridor re-sample shows a reef zone where a Tier 1 agricultural DIN intervention was recommended two circuits ago. DIN levels have not declined. What is the correct CMIE response?</div>
+        <div class="mcq-q-es">El remuestreo anual del corredor muestra una zona arrecifal donde se recomendó hace dos circuitos una intervención agrícola de DIN de Nivel 1. Los niveles de DIN no han disminuido. ¿Cuál es la respuesta correcta del CMIE?</div>
+        <ul class="mcq-options">
+          <li class="correct">A. Escalate the response — document the failed recovery in the DMAP-CAL™ Learn cycle, re-examine the source attribution (the stressor may be distributed across the watershed rather than proximal), and escalate from Tier 1 to Tier 4 policy/watershed management / Escalar la respuesta: documentar la recuperación fallida en el ciclo Aprender de DMAP-CAL™, reexaminar la atribución de la fuente (el estresor puede estar distribuido en la cuenca y no ser proximal) y escalar del Nivel 1 al Nivel 4, gestión de políticas y cuencas</li>
+          <li>B. Maintain the Tier 1 recommendation — two circuits is insufficient time for agricultural runoff reduction to produce measurable DIN changes / Mantener la recomendación de Nivel 1: dos circuitos son tiempo insuficiente para que la reducción de la escorrentía agrícola produzca cambios medibles de DIN</li>
+          <li>C. Downgrade the alert — persistent DIN at the same level indicates the reef has adapted to the elevated baseline / Degradar la alerta: el DIN persistente al mismo nivel indica que el arrecife se ha adaptado a la línea base elevada</li>
+          <li>D. Apply alkalinity enhancement to compensate for the persistent DIN-driven eutrophication locally / Aplicar mejora de alcalinidad para compensar localmente la eutrofización persistente impulsada por DIN</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: A</div>
       </div>
 
-      <!-- Q3 -->
       <div class="mcq-card">
-        <div class="mcq-num">Question 03</div>
-        <div class="mcq-q-en">Why does GROAN route Tier 5 as a monitoring priority flag rather than a mitigation action target?</div>
-        <div class="mcq-q-es">¿Por qué GROAN enruta el Nivel 5 como una señal de prioridad de monitoreo en lugar de un objetivo de acción de mitigación?</div>
-        <div class="mcq-option">A) Because geoengineering interventions are illegal under international maritime law within the Caribbean basin / Porque las intervenciones de geoingeniería son ilegales bajo la ley marítima internacional en la cuenca caribeña</div>
-        <div class="mcq-option">B) Because the CMIE confidence tier for OAE and CDR outcomes is always Low, making DS generation unreliable / Porque el nivel de confianza CMIE para resultados de OAE y CDR es siempre Bajo</div>
-        <div class="mcq-option correct">C) Because Tier 5 addresses global OA which is not locally controllable — CMIE cannot generate an actionable intervention target at the site level; instead it identifies sites where the longitudinal Ω record would provide baseline data for future basin-scale OAE trials / Porque el Nivel 5 aborda la OA global que no es controlable localmente — CMIE no puede generar un objetivo de intervención accionable a nivel de sitio</div>
-        <div class="mcq-option">D) Because Tier 5 interventions require a separate decision framework outside DMAP-CAL™ and are handled by a different GROAN module / Porque las intervenciones de Nivel 5 requieren un marco de decisión separado fuera de DMAP-CAL™</div>
+        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
+        <div class="mcq-q">Why does GROAN route Tier 5 as a monitoring priority flag rather than a mitigation action target?</div>
+        <div class="mcq-q-es">¿Por qué GROAN enruta el Nivel 5 como una bandera de prioridad de monitoreo y no como un objetivo de acción de mitigación?</div>
+        <ul class="mcq-options">
+          <li>A. Because Tier 5 interventions are always fully reversible within one annual circuit, so no mitigation target is needed / Porque las intervenciones de Nivel 5 son siempre totalmente reversibles dentro de un circuito anual, así que no se necesita un objetivo de mitigación</li>
+          <li class="correct">B. Because Tier 5 addresses global OA, which is not locally controllable — CMIE cannot generate an actionable intervention target at the site level; instead it identifies sites where the longitudinal Ω record would provide baseline data for future basin-scale OAE trials / Porque el Nivel 5 aborda la OA global, que no es controlable localmente: el CMIE no puede generar un objetivo de intervención accionable a nivel de sitio; en cambio, identifica los sitios donde el registro longitudinal de Ω daría datos de línea base para futuras pruebas de OAE a escala de cuenca</li>
+          <li>C. Because the CMIE confidence tier for OAE and CDR outcomes is always Low, making DS generation unreliable / Porque el nivel de confianza del CMIE para los resultados de OAE y CDR es siempre Bajo, lo que hace poco confiable la generación de DS</li>
+          <li>D. Because Tier 5 interventions require a separate decision framework outside DMAP-CAL™ and are handled by a different GROAN module / Porque las intervenciones de Nivel 5 requieren un marco de decisión separado fuera de DMAP-CAL™ y son manejadas por un módulo distinto de GROAN</li>
+        </ul>
+        <div class="mcq-answer">ANSWER / RESPUESTA: B</div>
       </div>
 
     </div>
-  </div>
+  </div><!-- /mcq -->
 
   <!-- FOOTER -->
-  <div class="footer" style="margin-top:24px;">
-    <div class="progress-meta">
-      <span class="progress-label">GROAN Curriculum Progress — Lesson 59 of 704</span>
-      <span class="progress-pct">8.38%</span>
+  <div class="footer">
+    <div class="progress-label">S02·L27 of 704</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" style="width:8.38%"></div>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill"></div>
-    </div>
+    <div class="progress-pct">8.38%</div>
   </div>
 
-</div>
+</div><!-- /card -->
 <script id="std-nav-js">
   (function(){
     var toggle=document.getElementById('nav-toggle');
@@ -957,3 +408,4 @@ body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 2
 </script>
 </body>
 </html>
+
