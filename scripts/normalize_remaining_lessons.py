@@ -3,7 +3,7 @@ import json,re,html
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
-DATA=[ROOT/f'content/learn-section-{s}.json' for s in (11,12,17,21)]
+DATA=[ROOT/f'content/learn-section-{s}.json' for s in (11,12,13,17,21)]
 E=html.escape
 
 def pair(parts):
@@ -12,7 +12,7 @@ def pair(parts):
 def render():
  rows=[row for path in DATA for row in json.loads(path.read_text())]
  nav=str(BeautifulSoup((ROOT/'lessons/s01-l01.html').read_text(),'html.parser').select_one('#main-nav'))
- subjects={11:('Marine Vertebrates','Vertebrados marinos'),12:('Marine Invertebrates','Invertebrados marinos'),17:('Coral Health Assessment','Evaluación de la salud del coral'),21:('Invasive Species Tracking','Seguimiento de especies invasoras')}
+ subjects={11:('Marine Vertebrates','Vertebrados marinos'),12:('Marine Invertebrates','Invertebrados marinos'),13:('Marine Microbiology','Microbiología marina'),17:('Coral Health Assessment','Evaluación de la salud del coral'),21:('Invasive Species Tracking','Seguimiento de especies invasoras')}
  for r in rows:
   sec,n=r['section'],r['lesson']; name=f's{sec:02}-l{n:02}.html';en,es=r['title'];sub,subs=subjects[sec]
   title=f'S{sec:02}·L{n:02} {sub} — {en} / {es}'
