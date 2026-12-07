@@ -1,4 +1,4 @@
-"""Check the published 13-section curriculum's shared page contract.
+"""Check the published curriculum's shared page contract.
 
 Run with Python 3 and beautifulsoup4. This validates structure and known
 regressions; it is not a substitute for scientific or translation review.
@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = (*range(1, 12), 17, 21)
+SECTIONS = (*range(1, 13), 17, 21)
 page = (ROOT / 'learn.html').read_text()
 manifest = json.loads(re.search(r'const SECTION_LESSONS = (.*);', page).group(1))
 spanish = json.loads(re.search(r'const LESSON_TOPIC_ES = (.*);', page).group(1))
@@ -80,4 +80,4 @@ for name, phrases in regressions.items():
         check(phrase not in text, name, f'regression: {phrase}')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f"PASS: {counts['pages']} lessons, {counts['questions']} questions, 13 sections; titles, bilingual blocks, templates, answer keys, references, navigation, and content regressions.")
+print(f"PASS: {counts['pages']} lessons, {counts['questions']} questions, {len(SECTIONS)} sections; titles, bilingual blocks, templates, answer keys, references, navigation, and content regressions.")

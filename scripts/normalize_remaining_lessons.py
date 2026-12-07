@@ -1,9 +1,9 @@
-"""Render reviewed curriculum content in the same template as sections 1–10."""
+"""Render reviewed bilingual curriculum records using the shared lesson template."""
 import json,re,html
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
-DATA=[ROOT/f'content/learn-section-{s}.json' for s in (11,17,21)]
+DATA=[ROOT/f'content/learn-section-{s}.json' for s in (11,12,17,21)]
 E=html.escape
 
 def pair(parts):
@@ -12,7 +12,7 @@ def pair(parts):
 def render():
  rows=[row for path in DATA for row in json.loads(path.read_text())]
  nav=str(BeautifulSoup((ROOT/'lessons/s01-l01.html').read_text(),'html.parser').select_one('#main-nav'))
- subjects={11:('Marine Vertebrates','Vertebrados marinos'),17:('Coral Health Assessment','Evaluación de la salud del coral'),21:('Invasive Species Tracking','Seguimiento de especies invasoras')}
+ subjects={11:('Marine Vertebrates','Vertebrados marinos'),12:('Marine Invertebrates','Invertebrados marinos'),17:('Coral Health Assessment','Evaluación de la salud del coral'),21:('Invasive Species Tracking','Seguimiento de especies invasoras')}
  for r in rows:
   sec,n=r['section'],r['lesson']; name=f's{sec:02}-l{n:02}.html';en,es=r['title'];sub,subs=subjects[sec]
   title=f'S{sec:02}·L{n:02} {sub} — {en} / {es}'
@@ -37,6 +37,7 @@ def render():
  topics=json.loads(re.search(r'const LESSON_TOPIC_ES = (.*);',page).group(1))
  for r in rows:
   sec,n=r['section'],r['lesson'];name=f's{sec:02}-l{n:02}.html'
+  manifest.setdefault(str(sec),[[f's{sec:02}-l{i:02}.html',''] for i in range(1,33)])
   manifest[str(sec)][n-1]=[name,subjects[sec][0]+' — '+r['title'][0]]
   topics[name]=r['title'][1]
  page=re.sub(r'const SECTION_LESSONS = .*;',lambda m:'const SECTION_LESSONS = '+json.dumps(manifest,ensure_ascii=False)+';',page,count=1)
