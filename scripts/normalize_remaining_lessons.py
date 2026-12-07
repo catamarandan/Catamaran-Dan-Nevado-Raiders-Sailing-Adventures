@@ -43,5 +43,7 @@ def render():
  page=re.sub(r'const SECTION_LESSONS = .*;',lambda m:'const SECTION_LESSONS = '+json.dumps(manifest,ensure_ascii=False)+';',page,count=1)
  page=re.sub(r'const LESSON_TOPIC_ES = .*;',lambda m:'const LESSON_TOPIC_ES = '+json.dumps(topics,ensure_ascii=False)+';',page,count=1)
  (ROOT/'learn.html').write_text(page)
+ from lesson_visuals import apply_visuals
+ apply_visuals()
 if __name__=='__main__':
  render()

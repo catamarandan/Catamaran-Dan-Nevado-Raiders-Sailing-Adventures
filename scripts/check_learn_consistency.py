@@ -5,6 +5,8 @@ regressions; it is not a substitute for scientific or translation review.
 """
 import json
 import re
+import xml.etree.ElementTree as ET
+from lesson_visuals import load_panels
 from pathlib import Path
 from collections import Counter
 from urllib.parse import urlsplit
@@ -15,6 +17,7 @@ SECTIONS = (*range(1, 13), 17, 21)
 page = (ROOT / 'learn.html').read_text()
 manifest = json.loads(re.search(r'const SECTION_LESSONS = (.*);', page).group(1))
 spanish = json.loads(re.search(r'const LESSON_TOPIC_ES = (.*);', page).group(1))
+panels = load_panels()
 errors = []
 fingerprints = {}
 counts = Counter()
@@ -29,6 +32,11 @@ for section in SECTIONS:
         name = f's{section:02}-l{lesson:02}.html'
         path = ROOT / 'lessons' / name
         soup = BeautifulSoup(path.read_text(), 'html.parser')
+        check(len(soup.select('.lesson-header .lesson-visual svg')) == 1, name, 'one header graph or formula')
+        check(name in panels, name, 'persistent visual source')
+        if name in panels:
+            ET.fromstring(panels[name]['svg'])
+            check(panels[name]['svg'] in path.read_text(), name, 'reviewed visual matches source')
         check(len(soup.select('h1[lang=en]')) == 1, name, 'English heading')
         check(len(soup.select('.title-es[lang=es]')) == 1, name, 'Spanish heading')
         check(soup.select_one('.title-es').get_text(strip=True) == spanish.get(name), name, 'Spanish index title')
@@ -80,4 +88,4 @@ for name, phrases in regressions.items():
         check(phrase not in text, name, f'regression: {phrase}')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f"PASS: {counts['pages']} lessons, {counts['questions']} questions, {len(SECTIONS)} sections; titles, bilingual blocks, templates, answer keys, references, navigation, and content regressions.")
+print(f"PASS: {counts['pages']} lessons, {counts['questions']} questions, {len(SECTIONS)} sections; titles, bilingual blocks, templates, header visuals, answer keys, references, navigation, and content regressions.")
