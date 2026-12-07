@@ -1,418 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S11·L32 Marine Vertebrates — Future Outlook</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --green:      #3ecf8e;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .lang-block .hl { color: var(--gold); font-weight: 500; }
-  .lang-block .cr { color: var(--coral); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
-  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
-  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
-  .app-panel .cr { color: var(--coral); font-weight: 500; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
-
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
-
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
-
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 11 · Sección 11 · Lesson 32 · Lección 32 · Marine Vertebrates · Vertebrados Marinos · Lesson 352 of 704</div>
-        <div class="lesson-title">Future Outlook <span class="title-es">/ Perspectivas futuras</span></div>
-        <div class="lesson-subtitle">Climate-driven range shifts · new technologies · adaptive management · lessons carried forward / Desplazamientos de rango por clima · nuevas tecnologías · manejo adaptativo · lecciones que se llevan hacia adelante · Perspectivas futuras</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">Range Shifts / Desplazamiento</span>
-        <span class="tag tag-gold">Technology / Tecnología</span>
-        <span class="tag tag-coral">Adaptive Management / Manejo adaptativo</span>
-        <span class="tag tag-green">Outlook / Perspectivas</span>
-      </div>
-    </div>
-    <div class="header-svg">
-<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
-<rect width="340" height="220" fill="url(#colG)"/>
-<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">QUOTA ADJUSTMENT</text>
-<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
-<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
-<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">Q_new = Q + k · (O − T)</text>
-<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">Q_new  adjusted quota (t)</text>
-<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">Q  current quota (t)</text>
-<text x="24" y="110" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">k  adjustment factor</text>
-<text x="24" y="123" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">O  observed abundance index</text>
-<text x="24" y="136" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">T  target abundance index</text>
-<text x="24" y="157" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">Q = 100 t, k = 0.2, O = 60, T = 50  →  Q_new = 102 t</text>
-</svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Marine Vertebrates: Future Outlook / Lectura — Vertebrados Marinos: Perspectivas futuras</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <p>The future outlook considers how marine vertebrate populations and their management may change. Range shifts, new technologies, and adaptive management extend the methods of this section.</p>
-      <p><strong>Range shifts</strong> move species toward cooler waters as temperatures rise. Managers must plan for species that arrive in new areas as well as those that leave old ones.</p>
-      <p><strong>New technologies</strong> such as environmental DNA and automated image recognition expand monitoring. Each new method still needs calibration against counts and tags.</p>
-      <p><strong>Adaptive management</strong> revises actions as new data arrive. Monitoring results feed back into decisions, so management improves over time.</p>
-      <p>As temperatures rise, many species move toward cooler waters, which changes the overlap between predators, prey, fisheries, and shipping. Range shifts must be tracked over time, because a species that moves out of a protected area may lose the protection it depended on.</p>
-      <p>New monitoring technologies, such as acoustic sensors and environmental DNA, add information but must be calibrated against counts and tags before their results are trusted. Adaptive management revises actions as new data arrive, so each season's results feed the next season's decisions.</p>
-    </div>
-
-    <table class="data-table">
-      <thead>
-        <tr><th>Concept / Concepto</th><th>Value / Valor</th><th>Why it matters / Por qué importa</th><th>GROAN Module</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Range shift · Desplazamiento de rango</td><td>Toward cooler waters</td><td>Plan for arrivals and departures · Planificar llegadas y salidas</td><td>Data</td></tr>
-        <tr><td>New technology · Nueva tecnología</td><td>eDNA and image recognition</td><td>Needs calibration · Requiere calibración</td><td>Tools</td></tr>
-        <tr><td>Adaptive management · Manejo adaptativo</td><td>Revises actions</td><td>Monitoring feeds decisions · El monitoreo alimenta decisiones</td><td>Structure</td></tr>
-        <tr><td>Outlook · Perspectiva</td><td>Methods extended</td><td>Carried forward · Se traslada</td><td>Structure</td></tr>
-      </tbody>
-    </table>
-
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <p>La perspectiva futura considera cómo podrían cambiar las poblaciones de vertebrados marinos y su manejo. Los desplazamientos de rango, las nuevas tecnologías y el manejo adaptativo extienden los métodos de esta sección.</p>
-      <p>Los <strong>desplazamientos de rango</strong> llevan a las especies hacia aguas más frías a medida que suben las temperaturas. Los gestores deben planificar para las especies que llegan a zonas nuevas y para las que abandonan las antiguas.</p>
-      <p>Las <strong>nuevas tecnologías</strong>, como el ADN ambiental y el reconocimiento automático de imágenes, amplían el monitoreo. Cada método nuevo aún necesita calibración frente a conteos y marcas.</p>
-      <p>El <strong>manejo adaptativo</strong> revisa las acciones a medida que llegan nuevos datos. Los resultados del monitoreo retroalimentan las decisiones, así que el manejo mejora con el tiempo.</p>
-      <p>A medida que suben las temperaturas, muchas especies se desplazan hacia aguas más frías, lo que cambia el solapamiento entre depredadores, presas, pesquerías y tráfico marítimo. Los desplazamientos de rango deben seguirse en el tiempo, porque una especie que sale de un área protegida puede perder la protección de la que dependía.</p>
-      <p>Las nuevas tecnologías de monitoreo, como los sensores acústicos y el ADN ambiental, aportan información adicional, pero deben calibrarse con conteos y marcas antes de confiar en sus resultados. El manejo adaptativo revisa las acciones cuando llegan nuevos datos, así que los resultados de cada temporada alimentan las decisiones de la siguiente.</p>
-    </div>
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Application — GROAN Field Protocol & Data Labeling / Aplicación — Protocolo de campo GROAN y etiquetado de datos</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li><strong>Plan for range shifts in each monitored species:</strong> Name the species.</li>
-        <li><strong>Calibrate each new monitoring technology against counts:</strong> Give the calibration.</li>
-        <li><strong>Review management actions after each monitoring cycle:</strong> Give the cycle length.</li>
-        <li><strong>Calibrate every new monitoring method against counts or tags before adopting it:</strong> Calibration builds trust in new data.</li>
-        <li><strong>Review management actions each season against the latest data:</strong> Adaptive management depends on regular review.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li><strong>Planifique desplazamientos de rango en cada especie monitoreada:</strong> Nombre la especie.</li>
-        <li><strong>Calibre cada tecnología de monitoreo nueva frente a conteos:</strong> Dé la calibración.</li>
-        <li><strong>Revise las acciones de manejo después de cada ciclo de monitoreo:</strong> Dé la duración del ciclo.</li>
-        <li><strong>Calibre cada método de monitoreo nuevo con conteos o marcas antes de adoptarlo:</strong> La calibración genera confianza en los datos nuevos.</li>
-        <li><strong>Revise las acciones de manejo cada temporada con los datos más recientes:</strong> El manejo adaptativo depende de una revisión periódica.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
-        <div class="mcq-q">What do range shifts do as temperatures rise?</div>
-        <div class="mcq-q-es">¿Qué hacen los desplazamientos de rango cuando suben las temperaturas?</div>
-        <ul class="mcq-options">
-          <li class="correct">A. Move species toward cooler waters / Desplazar especies hacia aguas más frías</li>
-          <li>B. Stop species / Detener especies</li>
-          <li>C. Make waters warmer / Calentar las aguas</li>
-          <li>D. Remove ice / Eliminar hielo</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: A</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
-        <div class="mcq-q">What must new monitoring technologies be calibrated against?</div>
-        <div class="mcq-q-es">¿Contra qué deben calibrarse las nuevas tecnologías de monitoreo?</div>
-        <ul class="mcq-options">
-          <li>A. Ship names / Nombres de barcos</li>
-          <li class="correct">B. Counts and tags / Conteos y marcas</li>
-          <li>C. Colors / Colores</li>
-          <li>D. Tides / Mareas</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: B</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
-        <div class="mcq-q">What does adaptive management do?</div>
-        <div class="mcq-q-es">¿Qué hace el manejo adaptativo?</div>
-        <ul class="mcq-options">
-          <li>A. Freezes decisions / Congela las decisiones</li>
-          <li>B. Ignores data / Ignora los datos</li>
-          <li class="correct">C. Revises actions as new data arrive / Revisa las acciones cuando llegan nuevos datos</li>
-          <li>D. Removes monitoring / Elimina el monitoreo</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: C</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S11·L32 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" style="width:50.00%"></div>
-    </div>
-    <div class="progress-pct">50.00%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S11·L32 Marine Vertebrates — Future Outlook / Perspectivas futuras</title><meta name="description" content="Marine Vertebrates: Future Outlook. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s11-l32.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 11 · Lesson / Lección 32 / 32</div><h1 lang="en">Future Outlook</h1><p class="title-es" lang="es">Perspectivas futuras</p><p class="subject"><span lang="en">Marine Vertebrates</span> · <span lang="es">Vertebrados marinos</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=11">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual"><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>The future outlook considers how marine vertebrate populations and their management may change. Range shifts, new technologies, and adaptive management extend the methods of this section.</p>
+<p><strong>Range shifts</strong> move species toward cooler waters as temperatures rise. Managers must plan for species that arrive in new areas as well as those that leave old ones.</p>
+<p>Environmental DNA, acoustic sensors, and automated image recognition can extend monitoring. Validate each method for its intended question using appropriate reference data, controls, and independent checks. There is no single calibration that makes all technologies equivalent to counts or tags.</p>
+<p><strong>Adaptive management</strong> revises actions as new data arrive. Monitoring results feed back into decisions, so management improves over time.</p>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>La perspectiva futura considera cómo podrían cambiar las poblaciones de vertebrados marinos y su manejo. Los desplazamientos de rango, las nuevas tecnologías y el manejo adaptativo extienden los métodos de esta sección.</p>
+<p>Los <strong>desplazamientos de rango</strong> llevan a las especies hacia aguas más frías a medida que suben las temperaturas. Los gestores deben planificar para las especies que llegan a zonas nuevas y para las que abandonan las antiguas.</p>
+<p>El ADN ambiental, los sensores acústicos y el reconocimiento automatizado de imágenes pueden ampliar el monitoreo. Valida cada método para su pregunta mediante datos de referencia, controles y verificaciones independientes adecuados. No existe una calibración única que haga todas las tecnologías equivalentes a conteos o marcas.</p>
+<p>El <strong>manejo adaptativo</strong> revisa las acciones a medida que llegan nuevos datos. Los resultados del monitoreo retroalimentan las decisiones, así que el manejo mejora con el tiempo.</p>
+</div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual"><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Compare an established monitoring method with a proposed new one at overlapping sites and times. Record false detections, missed detections, and changes in coverage. Revise management through an evaluated decision rule; a simple numerical increase in an abundance index does not automatically justify increasing a catch quota.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Compara un método de monitoreo establecido con otro nuevo en sitios y fechas coincidentes. Registra detecciones falsas, omisiones y cambios de cobertura. Revisa la gestión mediante una regla de decisión evaluada; un simple aumento de un índice de abundancia no justifica automáticamente aumentar una cuota.</p></div></div></div></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="A"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">What do range shifts do as temperatures rise?</div><div lang="es">¿Qué hacen los desplazamientos de rango cuando suben las temperaturas?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Move species toward cooler waters</span><span lang="es">Desplazar especies hacia aguas más frías</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Stop species</span><span lang="es">Detener especies</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Make waters warmer</span><span lang="es">Calentar las aguas</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Remove ice</span><span lang="es">Eliminar hielo</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">A</span></p><div class="bilingual"><div lang="en"><p>Move species toward cooler waters</p></div><div lang="es"><p>Desplazar especies hacia aguas más frías</p></div></div></div></details></div><div class="mcq-card" data-correct="B"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">How should a new monitoring technology be checked?</div><div lang="es">¿Cómo debe comprobarse una nueva tecnología de monitoreo?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Against ship names</span><span lang="es">Con nombres de barcos</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Against suitable independent reference data and controls</span><span lang="es">Con datos de referencia independientes y controles adecuados</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">By assuming every detection is correct</span><span lang="es">Suponiendo que toda detección es correcta</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Only by its purchase price</span><span lang="es">Solo por su precio</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">B</span></p><div class="bilingual"><div lang="en"><p>Validation must match the intended measurement and its sources of error.</p></div><div lang="es"><p>La validación debe corresponder a la medición prevista y sus fuentes de error.</p></div></div></div></details></div><div class="mcq-card" data-correct="C"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">What does adaptive management do?</div><div lang="es">¿Qué hace el manejo adaptativo?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Freezes decisions</span><span lang="es">Congela las decisiones</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Ignores data</span><span lang="es">Ignora los datos</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Revises actions as new data arrive</span><span lang="es">Revisa las acciones cuando llegan nuevos datos</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Removes monitoring</span><span lang="es">Elimina el monitoreo</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">C</span></p><div class="bilingual"><div lang="en"><p>Revises actions as new data arrive</p></div><div lang="es"><p>Revisa las acciones cuando llegan nuevos datos</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://www.fisheries.noaa.gov/insight/understanding-population-assessments" target="_blank" rel="noopener noreferrer"><span lang="en">NOAA: Understanding population assessments</span><span lang="es"> / NOAA: Comprender las evaluaciones poblacionales</span></a></li><li><a href="https://www.fisheries.noaa.gov/topic/marine-mammal-protection/science" target="_blank" rel="noopener noreferrer"><span lang="en">NOAA: Marine mammal science</span><span lang="es"> / NOAA: Ciencia de los mamíferos marinos</span></a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s11-l31.html">← Previous / Anterior</a><a href="../learn.html?section=11">Section overview / Resumen de la sección</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 11 · Lesson / Lección 32 of / de 32</footer></main></body></html>

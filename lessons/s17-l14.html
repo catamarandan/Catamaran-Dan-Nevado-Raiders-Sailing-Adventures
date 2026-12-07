@@ -1,405 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S17·L14 Coral Health Assessment — Temporal Patterns</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --green:      #3ecf8e;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .lang-block .hl { color: var(--gold); font-weight: 500; }
-  .lang-block .cr { color: var(--coral); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
-  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
-  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
-  .app-panel .cr { color: var(--coral); font-weight: 500; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
-
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
-
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
-
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 17 · Sección 17 · Lesson 14 · Lección 14 · Coral Health Assessment · Evaluación de Salud del Coral · Lesson 526 of 704</div>
-        <div class="lesson-title">Temporal Patterns <span class="title-es">/ Patrones temporales</span></div>
-        <div class="lesson-subtitle">Seasonal cycles of coral condition, bleaching timing, and multi-year recovery records / Ciclos estacionales de la condición del coral, momento del blanqueamiento y registros de recuperación de varios años · Patrones temporales</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">Seasonal cycles / Ciclos estacionales</span>
-        <span class="tag tag-gold">Bleaching timing / Momento del blanqueamiento</span>
-        <span class="tag tag-coral">Recovery / Recuperación</span>
-        <span class="tag tag-green">Years / Años</span>
-      </div>
-    </div>
-    <div class="header-svg">
-<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
-<rect width="340" height="220" fill="url(#colG)"/>
-<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">RECOVERY FRACTION</text>
-<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
-<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
-<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">f = (C_t − C_min) / (C_0 − C_min)</text>
-<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">f  fraction of lost cover recovered</text>
-<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">C_t  cover at time t</text>
-<text x="24" y="110" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">C_min  lowest cover after event</text>
-<text x="24" y="123" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">C_0  cover before event</text>
-<text x="24" y="144" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">C_0 = 50, C_min = 20, C_t = 38  →  f = 0.6</text>
-</svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Coral Health Assessment: Temporal Patterns / Lectura — Evaluación de Salud del Coral: Patrones temporales</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <p>Temporal patterns in coral health follow seasons and years. Condition often dips in late summer and rebounds through the cooler months.</p>
-      <p>Bleaching timing depends on heat accumulation. Peaks of bleaching often lag behind the warmest water by weeks, so timing must be read against temperature records.</p>
-      <p>Multi-year records show whether recovery holds. A reef that recovers after one bad year may decline again after the next.</p>
-      <p>Seasonal sampling covers the full cycle. Surveys only in summer miss the cool-season recovery that shows how resilient a colony is.</p>
-      <p>Temporal analysis needs equal intervals. Visits at similar times each year allow fair comparison across years.</p>
-      <p>Long records show whether change is trend or noise. Several years of data separate a lasting shift from a single bad season.</p>
-    </div>
-
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <p>Los patrones temporales de la salud del coral siguen las estaciones y los años. La condición suele caer a finales del verano y recuperarse durante los meses más frescos.</p>
-      <p>El momento del blanqueamiento depende de la acumulación de calor. Los picos de blanqueamiento suelen retrasarse semanas respecto al agua más cálida, así que el momento debe leerse frente a los registros de temperatura.</p>
-      <p>Los registros de varios años muestran si la recuperación se mantiene. Un arrecife que se recupera tras un mal año puede declinar de nuevo tras el siguiente.</p>
-      <p>El muestreo estacional cubre el ciclo completo. Los censos solo en verano dejan fuera la recuperación de la temporada fresca, que muestra qué tan resiliente es una colonia.</p>
-      <p>El análisis temporal necesita intervalos iguales. Las visitas en momentos parecidos cada año permiten comparar justamente entre años.</p>
-      <p>Los registros largos muestran si el cambio es tendencia o ruido. Varios años de datos separan un cambio duradero de una mala temporada aislada.</p>
-    </div>
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Application — GROAN Field Protocol & Data Labeling / Aplicación — Protocolo de campo GROAN y etiquetado de datos</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li><strong>Survey each site in the same month every year:</strong> Same months allow comparison.</li>
-        <li><strong>Read bleaching records against the temperature record for the same weeks:</strong> Temperature explains timing.</li>
-        <li><strong>Include at least one cool-season survey in every annual cycle:</strong> Cool seasons show recovery.</li>
-        <li><strong>Repeat sites for several years before reporting a trend:</strong> Several years separate trend from noise.</li>
-        <li><strong>Log the date of each bleaching peak against the warmest week:</strong> Peaks link to heat.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li><strong>Censa cada sitio en el mismo mes cada año:</strong> Los mismos meses permiten comparar.</li>
-        <li><strong>Lea los registros de blanqueamiento frente al registro de temperatura de las mismas semanas:</strong> La temperatura explica el momento.</li>
-        <li><strong>Incluya al menos un censo de temporada fresca en cada ciclo anual:</strong> Las temporadas frescas muestran la recuperación.</li>
-        <li><strong>Repita los sitios durante varios años antes de informar una tendencia:</strong> Varios años separan tendencia de ruido.</li>
-        <li><strong>Registre la fecha de cada pico de blanqueamiento frente a la semana más cálida:</strong> Los picos se vinculan con el calor.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
-        <div class="mcq-q">What often lags behind the warmest water?</div>
-        <div class="mcq-q-es">¿Qué suele retrasarse respecto al agua más cálida?</div>
-        <ul class="mcq-options">
-          <li>A. Ship arrivals / Las llegadas de barcos</li>
-          <li>B. Tide changes / Los cambios de marea</li>
-          <li class="correct">C. Peaks of bleaching / Los picos de blanqueamiento</li>
-          <li>D. Ice formation / La formación de hielo</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: C</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
-        <div class="mcq-q">What do cool-season surveys show?</div>
-        <div class="mcq-q-es">¿Qué muestran los censos de temporada fresca?</div>
-        <ul class="mcq-options">
-          <li>A. How fast ships sail / Qué tan rápido navegan los barcos</li>
-          <li>B. Where tides peak / Dónde alcanzan su pico las mareas</li>
-          <li>C. How thick ice is / Qué tan grueso es el hielo</li>
-          <li class="correct">D. How well colonies recover / Qué tan bien se recuperan las colonias</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: D</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
-        <div class="mcq-q">What do several years of data separate?</div>
-        <div class="mcq-q-es">¿Qué separan varios años de datos?</div>
-        <ul class="mcq-options">
-          <li class="correct">A. A lasting shift from a single bad season / Un cambio duradero de una mala temporada aislada</li>
-          <li>B. Ships from tides / Barcos de mareas</li>
-          <li>C. Ice from salt / Hielo de sal</li>
-          <li>D. Colour from shape / Color de forma</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: A</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S17·L14 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" style="width:74.72%"></div>
-    </div>
-    <div class="progress-pct">74.72%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S17·L14 Coral Health Assessment — Temporal Patterns / Patrones temporales</title><meta name="description" content="Coral Health Assessment: Temporal Patterns. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s17-l14.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 17 · Lesson / Lección 14 / 32</div><h1 lang="en">Temporal Patterns</h1><p class="title-es" lang="es">Patrones temporales</p><p class="subject"><span lang="en">Coral Health Assessment</span> · <span lang="es">Evaluación de la salud del coral</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=17">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual"><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Temporal patterns in coral health follow seasons and years. Condition often dips in late summer and rebounds through the cooler months.</p>
+<p>Bleaching timing depends on heat accumulation. Peaks of bleaching often lag behind the warmest water by weeks, so timing must be read against temperature records.</p>
+<p>Multi-year records show whether recovery holds. A reef that recovers after one bad year may decline again after the next.</p>
+<p>Seasonal sampling covers the full cycle. Surveys only in summer miss the cool-season recovery that shows how resilient a colony is.</p>
+<p>Comparable seasonal timing helps comparisons, but exact equal intervals are not required by every statistical method. Record actual dates and use models suited to the sampling schedule.</p>
+<p>Longer records help distinguish trends from variability, but no fixed number of years guarantees detection. The required duration depends on variability, effect size, sampling design, and error.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Los patrones temporales de la salud del coral siguen las estaciones y los años. La condición suele caer a finales del verano y recuperarse durante los meses más frescos.</p>
+<p>El momento del blanqueamiento depende de la acumulación de calor. Los picos de blanqueamiento suelen retrasarse semanas respecto al agua más cálida, así que el momento debe leerse frente a los registros de temperatura.</p>
+<p>Los registros de varios años muestran si la recuperación se mantiene. Un arrecife que se recupera tras un mal año puede declinar de nuevo tras el siguiente.</p>
+<p>El muestreo estacional cubre el ciclo completo. Los censos solo en verano dejan fuera la recuperación de la temporada fresca, que muestra qué tan resiliente es una colonia.</p>
+<p>Un calendario estacional comparable facilita las comparaciones, pero no todos los métodos estadísticos requieren intervalos exactamente iguales. Registra las fechas reales y usa modelos adecuados al calendario de muestreo.</p>
+<p>Los registros más largos ayudan a distinguir tendencias de variabilidad, pero ningún número fijo de años garantiza detectarlas. La duración necesaria depende de la variabilidad, el tamaño del efecto, el diseño y el error.</p></div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual"><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Compare observations from similar seasons, retaining the actual dates and temperature record. Include observations before, during, and after a disturbance where feasible. Report record length and uncertainty instead of assuming that several years alone establish a lasting trend.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Compara observaciones de estaciones similares, conservando las fechas y el registro térmico. Incluye observaciones anteriores, simultáneas y posteriores a una perturbación cuando sea viable. Indica la duración y la incertidumbre, sin asumir que varios años por sí solos establecen una tendencia persistente.</p></div></div></div></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="C"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">What often lags behind the warmest water?</div><div lang="es">¿Qué suele retrasarse respecto al agua más cálida?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">Ship arrivals</span><span lang="es">Las llegadas de barcos</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Tide changes</span><span lang="es">Los cambios de marea</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Peaks of bleaching</span><span lang="es">Los picos de blanqueamiento</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Ice formation</span><span lang="es">La formación de hielo</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">C</span></p><div class="bilingual"><div lang="en"><p>Peaks of bleaching</p></div><div lang="es"><p>Los picos de blanqueamiento</p></div></div></div></details></div><div class="mcq-card" data-correct="D"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">What do cool-season surveys show?</div><div lang="es">¿Qué muestran los censos de temporada fresca?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">How fast ships sail</span><span lang="es">Qué tan rápido navegan los barcos</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Where tides peak</span><span lang="es">Dónde alcanzan su pico las mareas</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">How thick ice is</span><span lang="es">Qué tan grueso es el hielo</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">How well colonies recover</span><span lang="es">Qué tan bien se recuperan las colonias</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">D</span></p><div class="bilingual"><div lang="en"><p>How well colonies recover</p></div><div lang="es"><p>Qué tan bien se recuperan las colonias</p></div></div></div></details></div><div class="mcq-card" data-correct="C"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">What determines how much monitoring is needed to detect a trend?</div><div lang="es">¿Qué determina cuánto monitoreo se necesita para detectar una tendencia?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">A universal three-year rule</span><span lang="es">Una regla universal de tres años</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Only the number of photographs</span><span lang="es">Solo el número de fotografías</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Variability, effect size, design, and measurement error</span><span lang="es">La variabilidad, el tamaño del efecto, el diseño y el error</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">The name of the reef</span><span lang="es">El nombre del arrecife</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">C</span></p><div class="bilingual"><div lang="en"><p>Monitoring duration and sample size must match the question and variability.</p></div><div lang="es"><p>La duración y el tamaño de muestra deben corresponder a la pregunta y la variabilidad.</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://coralreef.noaa.gov/topics/national-coral-reef-monitoring-program/protocols" target="_blank" rel="noopener noreferrer"><span lang="en">NOAA: Coral reef monitoring protocols</span><span lang="es"> / NOAA: Protocolos de monitoreo de arrecifes</span></a></li><li><a href="https://cdhc.noaa.gov/outbreak-investigation/field-diagnosis/" target="_blank" rel="noopener noreferrer"><span lang="en">NOAA: Field diagnosis of coral disease</span><span lang="es"> / NOAA: Diagnóstico de campo de enfermedades del coral</span></a></li><li><a href="https://coralreefwatch.noaa.gov/product/5km/methodology.php" target="_blank" rel="noopener noreferrer"><span lang="en">NOAA Coral Reef Watch: Thermal stress methods</span><span lang="es"> / NOAA Coral Reef Watch: Métodos de estrés térmico</span></a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s17-l13.html">← Previous / Anterior</a><a href="s17-l15.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 17 · Lesson / Lección 14 of / de 32</footer></main></body></html>

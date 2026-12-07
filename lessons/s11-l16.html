@@ -1,416 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S11·L16 Marine Vertebrates — Scaling</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ocean-deep: #020f1e;
-    --ocean-mid:  #04294a;
-    --ocean-teal: #0a6e8a;
-    --ocean-cyan: #1ac8c8;
-    --ocean-foam: #b8f0ec;
-    --sand:       #f5e9d0;
-    --coral:      #e86040;
-    --gold:       #f0b429;
-    --green:      #3ecf8e;
-    --text-light: #e8f4f8;
-    --text-dim:   #8ab8cc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d1a2a;
-    display: flex; justify-content: center; align-items: flex-start;
-    padding: 40px 20px; font-family: 'DM Sans', sans-serif;
-  }
-  .card {
-    width: 100%; max-width: 960px;
-    background: var(--ocean-deep);
-    border: 1px solid rgba(26,200,200,0.2); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 0 60px rgba(4,41,74,0.8), 0 0 120px rgba(10,110,138,0.2);
-  }
-  .header { display: grid; grid-template-columns: 1fr 380px; min-height: 260px; border-bottom: 1px solid rgba(26,200,200,0.15); }
-  .header-text { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, #020f1e 0%, #04294a 100%); }
-  .breadcrumb { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; opacity: 0.8; }
-  .lesson-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-light); line-height: 1.15; margin: 8px 0 4px; }
-  .lesson-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--ocean-foam); opacity: 0.7; }
-  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 2px; text-transform: uppercase; }
-  .tag-blue  { background: rgba(10,110,138,0.35); color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.25); }
-  .tag-gold  { background: rgba(240,180,41,0.15);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .tag-coral { background: rgba(232,96,64,0.15);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .tag-green { background: rgba(62,207,142,0.15);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .header-svg { background: linear-gradient(135deg, #04294a 0%, #020f1e 100%); display: flex; align-items: center; justify-content: center; padding: 20px; border-left: 1px solid rgba(26,200,200,0.1); }
-  .panel { padding: 40px; border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .panel-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--ocean-cyan); text-transform: uppercase; margin-bottom: 20px; opacity: 0.7; }
-  .lang-block { margin-bottom: 28px; }
-  .flag-label { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
-  .flag-label span { font-size: 14px; }
-  .lang-block p { font-size: 14px; line-height: 1.75; color: var(--text-light); opacity: 0.88; margin-bottom: 10px; }
-  .lang-block strong { color: var(--ocean-cyan); font-weight: 500; }
-  .lang-block .hl { color: var(--gold); font-weight: 500; }
-  .lang-block .cr { color: var(--coral); font-weight: 500; }
-  .divider { border: none; border-top: 1px solid rgba(26,200,200,0.08); margin: 28px 0; }
-  .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  .data-table th { background: rgba(10,110,138,0.3); color: var(--ocean-cyan); padding: 8px 12px; text-align: left; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid rgba(26,200,200,0.2); }
-  .data-table td { padding: 8px 12px; color: var(--text-light); border-bottom: 1px solid rgba(26,200,200,0.06); opacity: 0.85; vertical-align: top; }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: rgba(26,200,200,0.04); }
-  .badge { display: inline-block; padding: 1px 7px; border-radius: 2px; font-size: 9.5px; font-family: 'DM Mono', monospace; }
-  .b-t1 { background: rgba(62,207,142,0.12);  color: var(--green);      border: 1px solid rgba(62,207,142,0.3); }
-  .b-t2 { background: rgba(26,200,200,0.12);  color: var(--ocean-cyan); border: 1px solid rgba(26,200,200,0.3); }
-  .b-t3 { background: rgba(240,180,41,0.12);  color: var(--gold);       border: 1px solid rgba(240,180,41,0.3); }
-  .b-t4 { background: rgba(232,96,64,0.12);   color: var(--coral);      border: 1px solid rgba(232,96,64,0.3); }
-  .b-t5 { background: rgba(155,127,232,0.12); color: #9b7fe8;           border: 1px solid rgba(155,127,232,0.3); }
-  .app-panel { padding: 40px; background: rgba(4,41,74,0.3); border-bottom: 1px solid rgba(26,200,200,0.1); }
-  .app-panel .panel-label { color: var(--gold); }
-  .app-panel ul { list-style: none; padding: 0; }
-  .app-panel ul li { font-size: 13px; line-height: 1.7; color: var(--text-light); opacity: 0.85; padding: 6px 0 6px 18px; border-bottom: 1px solid rgba(26,200,200,0.05); position: relative; }
-  .app-panel ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 16px; line-height: 1.4; }
-  .app-panel ul li:last-child { border-bottom: none; }
-  .app-panel strong { color: var(--ocean-cyan); font-weight: 500; }
-  .app-panel .cr { color: var(--coral); font-weight: 500; }
-  .mcq-section { padding: 40px; background: rgba(2,15,30,0.6); }
-  .mcq-section .panel-label { margin-bottom: 24px; }
-  .mcq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .mcq-card { background: rgba(4,41,74,0.4); border: 1px solid rgba(26,200,200,0.12); border-radius: 3px; padding: 20px; }
-  .mcq-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ocean-cyan); letter-spacing: 0.15em; margin-bottom: 10px; opacity: 0.7; }
-  .mcq-q { font-size: 12px; color: var(--text-light); line-height: 1.55; margin-bottom: 8px; font-weight: 500; }
-  .mcq-q-es { font-size: 11px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
-  .mcq-options { list-style: none; padding: 0; margin-bottom: 12px; }
-  .mcq-options li { font-size: 11px; color: var(--text-light); opacity: 0.75; padding: 3px 0; font-family: 'DM Mono', monospace; line-height: 1.5; }
-  .mcq-options li.correct { color: var(--ocean-cyan); opacity: 1; font-weight: 500; }
-  .mcq-answer { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gold); letter-spacing: 0.1em; padding-top: 8px; border-top: 1px solid rgba(26,200,200,0.1); }
-  .footer { padding: 20px 40px; background: rgba(2,15,30,0.8); border-top: 1px solid rgba(26,200,200,0.08); display: flex; justify-content: space-between; align-items: center; }
-  .progress-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; }
-  .progress-bar-wrap { flex: 1; margin: 0 24px; height: 3px; background: rgba(26,200,200,0.1); border-radius: 2px; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean-teal), var(--ocean-cyan)); border-radius: 2px; width: 27.42%; }
-  .progress-pct { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ocean-cyan); letter-spacing: 0.1em; }
-  @media(max-width:700px){
-    .header { grid-template-columns: 1fr; }
-    .header-svg { display: none; }
-    .mcq-grid { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style id="std-nav">
-#main-nav{--deep-ocean:#0a0f1a;--gold:#c9a84c;--old-gold:#a8833a;--aqua:#29b0d4;--fog:#c8cdd8;--parchment:#f0e8d0;}
-#main-nav{background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);position:sticky;top:0;z-index:1000;backdrop-filter:blur(8px);}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0.9rem 2rem;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;}
-.nav-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.9rem 1.4rem;row-gap:0.5rem;}
-.nav-links a{color:var(--fog);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;border-bottom:1px solid transparent;transition:color 0.25s,border-color 0.25s;white-space:nowrap;}
-.nav-links a:hover{color:var(--gold);}
-.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold);}
-.nav-item.dropdown{display:inline-flex;align-items:center;gap:0.25rem;position:relative;}
-.nav-group-label{background:none;border:none;color:var(--fog);cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0;display:inline-flex;align-items:center;gap:0.3rem;white-space:nowrap;transition:color 0.25s;}
-.nav-group-label:hover{color:var(--gold);}
-.nav-item.dropdown.open .nav-group-label{color:var(--gold);}
-.dropdown-caret{background:none;border:none;color:var(--fog);cursor:pointer;font-size:0.62rem;padding:0.2rem;line-height:1;font-family:'Josefin Sans',sans-serif;}
-.dropdown-caret:hover{color:var(--gold);}
-.nav-item.dropdown.open .dropdown-caret{color:var(--gold);}
-.dropdown-menu{display:none;flex-direction:column;position:absolute;top:100%;left:0;background:#0d1520;border:1px solid rgba(201,168,76,0.25);min-width:170px;padding:0.4rem 0;z-index:1001;margin-top:0.4rem;}
-.nav-item.dropdown.open .dropdown-menu{display:flex;}
-.dropdown-menu a{padding:0.55rem 1.1rem;white-space:nowrap;border-bottom:none;}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:0.4rem;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);z-index:1002;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent;}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s ease;}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){opacity:0;}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-@media(max-width:768px){
-  .nav-inner{justify-content:flex-end;padding:0.8rem 1.5rem;min-height:52px;}
-  .nav-toggle{display:flex;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;background:#080c14;border-bottom:1px solid rgba(201,168,76,0.2);flex-direction:column;align-items:flex-start;gap:0;padding:0 1.5rem;z-index:999;}
-  .nav-links.open{display:flex;padding:0.5rem 1.5rem 1rem;}
-  .nav-links a{display:block;width:100%;padding:0.65rem 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.82rem;}
-  .nav-links a:last-child{border-bottom:none;}
-  .nav-item.dropdown{width:100%;flex-wrap:wrap;justify-content:space-between;}
-  .nav-item.dropdown a,.nav-item.dropdown .nav-group-label{width:auto;flex:1;border-bottom:none;}
-  .nav-group-label{padding:0.65rem 0;}
-  .dropdown-caret{padding:0.65rem 0.4rem;}
-  .dropdown-menu{position:static;border:none;background:transparent;padding:0 0 0 1.2rem;margin-top:0;width:100%;}
-  .dropdown-menu a{padding:0.55rem 0;border-bottom:1px solid rgba(201,168,76,0.08);}
-}
-
-#main-nav a{text-decoration:none;}
-body.std-nav{flex-wrap:wrap;}
-body.std-nav>nav#main-nav{grid-column:1/-1;flex:0 0 100%;width:100%;margin:0 0 24px;}
-</style>
-</head>
-<body class="std-nav">
-<nav id="main-nav">
-  <div class="nav-inner">
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="nav-links">
-
-      <div class="nav-item dropdown">
-        <a href="../index.html">Home</a>
-        <button class="dropdown-caret" aria-label="Toggle Home submenu" aria-expanded="false">&#9662;</button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Home</a>
-          <a href="../bluemind.html">Blue Mind</a>
-          <a href="../songs.html">Songs of the Rim</a>
-          <a href="../getawayband.html">The Getaway Band</a>
-          <a href="../poetry.html">Poetry of the Rim</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Expeditions <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../index.html">Blue Rim 5&#8482;</a>
-          <a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
-          <a href="../rimrun-caribe.html">Rim Run Caribe&#8482;</a>
-          <a href="../rimrun-pac.html">Rim Run Pac&#8482;</a>
-          <a href="../groan.html">GROAN&#8482; Field Research</a>
-          <a href="../learn.html">Learn With Me</a>
-          <a href="../supporters.html">Expedition Supporters</a>
-        </div>
-      </div>
-
-      <a href="../shamrocket.html">Shamrocket</a>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">Adventure <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../lionfish.html">Lion Hunter</a>
-          <a href="../storytelling.html">Storytellers</a>
-          <a href="../expedition.html">What&rsquo;s Ahead</a>
-          <a href="../expeditionlog.html">Expedition Log</a>
-          <a href="../gallery.html">Gallery</a>
-          <a href="../videos.html">Videos</a>
-          <a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
-          <a href="../rimrunner.html">The Rim Runner&#8482;</a>
-        </div>
-      </div>
-
-      <div class="nav-item dropdown">
-        <button class="nav-group-label" aria-expanded="false">About <span class="dropdown-caret-icon">&#9662;</span></button>
-        <div class="dropdown-menu">
-          <a href="../about.html">About Catamaran Dan</a>
-          <a href="../thelivingsaga.html">The Living Saga&#8482;</a>
-          <a href="../legal.html">Legal &amp; Intellectual Property</a>
-        </div>
-      </div>
-
-      <a href="../shop.html">Shop</a>
-
-    </div>
-  </div>
-</nav>
-
-
-<div class="card">
-
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-text">
-      <div>
-        <div class="breadcrumb">Section 11 · Sección 11 · Lesson 16 · Lección 16 · Marine Vertebrates · Vertebrados Marinos · Lesson 336 of 704</div>
-        <div class="lesson-title">Scaling <span class="title-es">/ Escalamiento</span></div>
-        <div class="lesson-subtitle">Body size and metabolism · scaling laws · dive scaling · population scaling / Talla corporal y metabolismo · leyes de escala · escala de buceos · escala poblacional · Escalamiento</div>
-      </div>
-      <div class="tag-row">
-        <span class="tag tag-blue">Body Size / Talla</span>
-        <span class="tag tag-gold">Metabolism / Metabolismo</span>
-        <span class="tag tag-coral">Dives / Buceos</span>
-        <span class="tag tag-green">Populations / Poblaciones</span>
-      </div>
-    </div>
-    <div class="header-svg">
-<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" width="340" height="220">
-<defs><linearGradient id="colG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#04294a" stop-opacity="0.9"/><stop offset="100%" stop-color="#020810" stop-opacity="1"/></linearGradient></defs>
-<rect width="340" height="220" fill="url(#colG)"/>
-<text x="10" y="16" font-family="DM Mono,monospace" font-size="7" fill="rgba(26,200,200,0.85)" letter-spacing="0.12em">OXYGEN STORE</text>
-<rect x="8" y="24" width="324" height="188" rx="2" fill="none" stroke="rgba(26,200,200,0.15)" stroke-width="0.8"/>
-<g stroke="rgba(26,200,200,0.4)" stroke-width="1" fill="none"><path d="M0,0 L12,0 L12,6"/><path d="M340,0 L328,0 L328,6"/><path d="M0,220 L12,220 L12,214"/><path d="M340,220 L328,220 L328,214"/></g>
-<text x="170" y="52" font-family="DM Mono,monospace" font-size="12.5" fill="rgba(240,180,41,0.95)" text-anchor="middle">O₂_store = m · c_O₂</text>
-<text x="24" y="84" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">O₂_store  total oxygen stored (mL)</text>
-<text x="24" y="97" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">m  body mass (kg)</text>
-<text x="24" y="110" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(26,200,200,0.85)" text-anchor="start">c_O₂  oxygen capacity per kg (mL/kg)</text>
-<text x="24" y="131" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(62,207,142,0.95)" text-anchor="start">m = 300 kg, c_O₂ = 60 mL/kg  →  O₂_store = 18 000 mL</text>
-</svg>
-    </div>
-  </div><!-- /header -->
-
-  <!-- LECTURE PANEL -->
-  <div class="panel">
-    <div class="panel-label">▸ Lecture — Marine Vertebrates: Scaling / Lectura — Vertebrados Marinos: Escalamiento</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <p>Scaling describes how traits change with body size. Larger animals differ from smaller ones in metabolism, dive capacity, and population density.</p>
-      <p><strong>Metabolism</strong> rises with body size more slowly than mass does. A common rule is that metabolic rate scales roughly with mass to the three-quarter power.</p>
-      <p><strong>Dive capacity</strong> grows with body size, since larger animals have a lower mass-specific metabolic rate and can stay submerged longer on a similar oxygen store.</p>
-      <p><strong>Population density</strong> usually falls as animal size rises, because larger animals need more food per individual.</p>
-      <p>Metabolic rate scales with body mass to roughly the three-quarter power, so large vertebrates use less energy per unit of mass than small ones. This scaling sets how much food an animal needs and how often it must feed.</p>
-      <p>Dive capacity grows with body size, because larger animals store more oxygen and can stay under longer. Population density usually falls as size rises, since larger animals need more space and food per individual.</p>
-    </div>
-
-    <table class="data-table">
-      <thead>
-        <tr><th>Concept / Concepto</th><th>Value / Valor</th><th>Why it matters / Por qué importa</th><th>GROAN Module</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Metabolism · Metabolismo</td><td>Scales with mass</td><td>Roughly three-quarter power · Aprox. potencia 3/4</td><td>Data</td></tr>
-        <tr><td>Dive capacity · Capacidad de buceo</td><td>Grows with size</td><td>Oxygen store matters · Importa la reserva de oxígeno</td><td>Measurements</td></tr>
-        <tr><td>Population density · Densidad poblacional</td><td>Falls with size</td><td>More food per animal · Más alimento por animal</td><td>Data</td></tr>
-        <tr><td>Body size · Talla corporal</td><td>Central variable</td><td>Shapes many traits · Moldea muchos rasgos</td><td>Structure</td></tr>
-      </tbody>
-    </table>
-
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <p>El escalamiento describe cómo cambian los rasgos con el tamaño corporal. Los animales más grandes difieren de los pequeños en metabolismo, capacidad de buceo y densidad poblacional.</p>
-      <p>El <strong>metabolismo</strong> aumenta con el tamaño corporal más lentamente que la masa. Una regla común es que la tasa metabólica escala aproximadamente con la masa a la potencia tres cuartos.</p>
-      <p>La <strong>capacidad de buceo</strong> crece con el tamaño corporal, porque los animales grandes tienen una tasa metabólica por unidad de masa más baja y pueden permanecer sumergidos más tiempo con una reserva de oxígeno similar.</p>
-      <p>La <strong>densidad poblacional</strong> suele disminuir al aumentar el tamaño del animal, porque los animales grandes necesitan más alimento por individuo.</p>
-      <p>La tasa metabólica escala con la masa corporal aproximadamente a la potencia tres cuartos, así que los vertebrados grandes usan menos energía por unidad de masa que los pequeños. Este escalado determina cuánto alimento necesita un animal y con qué frecuencia debe alimentarse.</p>
-      <p>La capacidad de buceo crece con el tamaño corporal, porque los animales grandes almacenan más oxígeno y pueden permanecer bajo el agua más tiempo. La densidad poblacional suele disminuir al aumentar la talla, ya que los animales grandes necesitan más espacio y alimento por individuo.</p>
-    </div>
-  </div><!-- /lecture panel -->
-
-  <!-- APPLICATION PANEL -->
-  <div class="app-panel">
-    <div class="panel-label">▸ Application — GROAN Field Protocol & Data Labeling / Aplicación — Protocolo de campo GROAN y etiquetado de datos</div>
-    <div class="lang-block">
-      <div class="flag-label"><span>🇺🇸</span> English</div>
-      <ul>
-        <li><strong>Record body mass alongside length for each animal:</strong> Give both values.</li>
-        <li><strong>Compare dive durations across body sizes:</strong> Give the range.</li>
-        <li><strong>Note population density for each size class:</strong> State the density.</li>
-        <li><strong>Record body mass and length for every measured animal:</strong> Scaling laws need both.</li>
-        <li><strong>Estimate dive capacity from body size before field planning:</strong> Larger animals dive longer.</li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <div class="lang-block">
-      <div class="flag-label"><span>🇲🇽</span> Español</div>
-      <ul>
-        <li><strong>Registre la masa corporal junto con la longitud de cada animal:</strong> Dé ambos valores.</li>
-        <li><strong>Compare las duraciones de buceo entre tallas:</strong> Dé el rango.</li>
-        <li><strong>Anote la densidad poblacional de cada clase de talla:</strong> Indique la densidad.</li>
-        <li><strong>Registre la masa y la longitud corporal de cada animal medido:</strong> Las leyes de escala necesitan ambas.</li>
-        <li><strong>Estime la capacidad de buceo a partir del tamaño corporal antes de planificar el campo:</strong> Los animales grandes bucean más tiempo.</li>
-      </ul>
-    </div>
-  </div><!-- /app panel -->
-
-  <!-- MCQ SECTION -->
-  <div class="mcq-section">
-    <div class="panel-label">▸ Assessment — 3 Questions / Evaluación — 3 Preguntas</div>
-    <div class="mcq-grid">
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 01 / PREGUNTA 01</div>
-        <div class="mcq-q">How does metabolic rate scale with mass?</div>
-        <div class="mcq-q-es">¿Cómo escala la tasa metabólica con la masa?</div>
-        <ul class="mcq-options">
-          <li class="correct">A. Roughly to the three-quarter power / Aproximadamente a la potencia tres cuartos</li>
-          <li>B. Exactly one-to-one / Exactamente uno a uno</li>
-          <li>C. Not at all / No cambia</li>
-          <li>D. Inversely / De forma inversa</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: A</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 02 / PREGUNTA 02</div>
-        <div class="mcq-q">What usually happens to density as size rises?</div>
-        <div class="mcq-q-es">¿Qué suele pasar con la densidad al aumentar el tamaño?</div>
-        <ul class="mcq-options">
-          <li>A. It rises / Sube</li>
-          <li class="correct">B. It falls / Baja</li>
-          <li>C. It stays fixed / Se mantiene fija</li>
-          <li>D. It disappears / Desaparece</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: B</div>
-      </div>
-
-      <div class="mcq-card">
-        <div class="mcq-num">QUESTION 03 / PREGUNTA 03</div>
-        <div class="mcq-q">What does dive capacity do with size?</div>
-        <div class="mcq-q-es">¿Qué hace la capacidad de buceo con el tamaño?</div>
-        <ul class="mcq-options">
-          <li>A. It shrinks to zero / Se reduce a cero</li>
-          <li>B. It stays fixed / Se mantiene fija</li>
-          <li class="correct">C. It grows / Aumenta</li>
-          <li>D. It reverses / Se invierte</li>
-        </ul>
-        <div class="mcq-answer">ANSWER / RESPUESTA: C</div>
-      </div>
-
-    </div>
-  </div><!-- /mcq -->
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="progress-label">S11·L16 of 704</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar-fill" style="width:47.73%"></div>
-    </div>
-    <div class="progress-pct">47.73%</div>
-  </div>
-
-</div><!-- /card -->
-<script id="std-nav-js">
-  (function(){
-    var toggle=document.getElementById('nav-toggle');
-    var nav=document.getElementById('main-nav');
-    var navLinks=document.getElementById('nav-links');
-    var dropdowns=Array.prototype.slice.call(document.querySelectorAll('.nav-item.dropdown'));
-
-    function closeAllDropdowns(){
-      dropdowns.forEach(function(d){
-        d.classList.remove('open');
-        var caret=d.querySelector('.dropdown-caret');
-        var label=d.querySelector('.nav-group-label');
-        if(caret)caret.setAttribute('aria-expanded','false');
-        if(label)label.setAttribute('aria-expanded','false');
-      });
-    }
-
-    function closeMenu(){
-      if(navLinks)navLinks.classList.remove('open');
-      if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
-      closeAllDropdowns();
-    }
-    function openMenu(){
-      if(navLinks)navLinks.classList.add('open');
-      if(toggle){toggle.classList.add('open');toggle.setAttribute('aria-expanded','true');}
-    }
-
-    if(toggle&&nav&&navLinks){
-      toggle.addEventListener('click',function(e){e.stopPropagation();if(navLinks.classList.contains('open'))closeMenu();else openMenu();});
-      nav.querySelectorAll('.nav-links > a, .dropdown-menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
-      document.addEventListener('click',function(e){if(!nav.contains(e.target))closeMenu();});
-      window.addEventListener('resize',function(){if(window.innerWidth>768)closeMenu();});
-    }
-
-    dropdowns.forEach(function(dropdown){
-      var trigger=dropdown.querySelector('.dropdown-caret')||dropdown.querySelector('.nav-group-label');
-      if(!trigger)return;
-      trigger.addEventListener('click',function(e){
-        e.stopPropagation();
-        e.preventDefault();
-        var isOpen=dropdown.classList.contains('open');
-        closeAllDropdowns();
-        if(!isOpen){
-          dropdown.classList.add('open');
-          trigger.setAttribute('aria-expanded','true');
-        }
-      });
-    });
-
-  })();
-</script>
-</body>
-</html>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S11·L16 Marine Vertebrates — Scaling / Escalas de análisis</title><meta name="description" content="Marine Vertebrates: Scaling. English and Spanish lesson with three practice questions."><link rel="canonical" href="https://catamarandan.org/lessons/s11-l16.html"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn-lessons.css"><script src="../assets/learn-lessons.js" defer></script></head><body data-language="both"><a class="skip-link" href="#lesson">Skip to lesson / Ir a la lección</a><nav id="main-nav">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="nav-links">
+<div class="nav-item dropdown">
+<a href="../index.html">Home</a>
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="dropdown-caret">▾</button>
+<div class="dropdown-menu">
+<a href="../index.html">Home</a>
+<a href="../bluemind.html">Blue Mind</a>
+<a href="../songs.html">Songs of the Rim</a>
+<a href="../getawayband.html">The Getaway Band</a>
+<a href="../poetry.html">Poetry of the Rim</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Expeditions <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../index.html">Blue Rim 5™</a>
+<a href="../blue-rim-5-route.html">Blue Rim 5 Route</a>
+<a href="../rimrun-caribe.html">Rim Run Caribe™</a>
+<a href="../rimrun-pac.html">Rim Run Pac™</a>
+<a href="../groan.html">GROAN™ Field Research</a>
+<a href="../learn.html">Learn With Me</a>
+<a href="../supporters.html">Expedition Supporters</a>
+</div>
+</div>
+<a href="../shamrocket.html">Shamrocket</a>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">Adventure <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../lionfish.html">Lion Hunter</a>
+<a href="../storytelling.html">Storytellers</a>
+<a href="../expedition.html">What’s Ahead</a>
+<a href="../expeditionlog.html">Expedition Log</a>
+<a href="../gallery.html">Gallery</a>
+<a href="../videos.html">Videos</a>
+<a href="../shamrocketgalleygarden.html">Shamrocket Galley Garden</a>
+<a href="../rimrunner.html">The Rim Runner™</a>
+</div>
+</div>
+<div class="nav-item dropdown">
+<button aria-expanded="false" aria-label="Navigation / Navegación" class="nav-group-label">About <span class="dropdown-caret-icon">▾</span></button>
+<div class="dropdown-menu">
+<a href="../about.html">About Catamaran Dan</a>
+<a href="../thelivingsaga.html">The Living Saga™</a>
+<a href="../legal.html">Legal &amp; Intellectual Property</a>
+</div>
+</div>
+<a href="../shop.html">Shop</a>
+</div>
+</div>
+</nav><main class="card" id="lesson"><header class="lesson-header"><div class="eyebrow">Section / Sección 11 · Lesson / Lección 16 / 32</div><h1 lang="en">Scaling</h1><p class="title-es" lang="es">Escalas de análisis</p><p class="subject"><span lang="en">Marine Vertebrates</span> · <span lang="es">Vertebrados marinos</span></p></header><div class="lesson-toolbar"><a href="../learn.html?section=11">All 32 lessons / Las 32 lecciones</a><div class="language-buttons" role="group" aria-label="Language / Idioma"><button data-language-choice="both" aria-pressed="true">EN + ES</button><button data-language-choice="en" aria-pressed="false">English</button><button data-language-choice="es" aria-pressed="false">Español</button></div></div><section class="lesson-section"><h2>Lesson / Lección</h2><div class="bilingual"><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Scaling describes how traits change with body size. Larger animals differ from smaller ones in metabolism, dive capacity, and population density.</p>
+<p>Metabolic rate often increases with body mass less than proportionally. A power law B = aM^b can summarize a particular dataset, but an exponent of three-quarters is not universal; temperature, taxon, activity, and measurement method matter.</p>
+<p>Body size can influence dive capacity through oxygen stores and mass-specific metabolism. Species adaptations, behavior, activity, and temperature also matter, so size alone does not predict a particular animal’s dive duration.</p>
+<p><strong>Population density</strong> usually falls as animal size rises, because larger animals need more food per individual.</p>
+</div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>El escalamiento describe cómo cambian los rasgos con el tamaño corporal. Los animales más grandes difieren de los pequeños en metabolismo, capacidad de buceo y densidad poblacional.</p>
+<p>La tasa metabólica suele aumentar con la masa corporal de forma menos que proporcional. Una ley potencial B = aM^b puede resumir un conjunto de datos, pero el exponente de tres cuartos no es universal; importan la temperatura, el grupo, la actividad y el método de medición.</p>
+<p>El tamaño corporal puede influir en la capacidad de inmersión mediante las reservas de oxígeno y el metabolismo por unidad de masa. También importan las adaptaciones, la conducta, la actividad y la temperatura; el tamaño por sí solo no predice la duración de inmersión de un animal concreto.</p>
+<p>La <strong>densidad poblacional</strong> suele disminuir al aumentar el tamaño del animal, porque los animales grandes necesitan más alimento por individuo.</p>
+</div></div></div></section><section class="lesson-section"><h2>Application / Aplicación</h2><div class="bilingual"><div lang="en"><div class="language-label">English</div><div class="lang-block"><p>Plot published body mass and metabolic or dive measurements with species and methods identified. Fit or compare scaling relationships only within their stated range. Report scatter around the trend and avoid treating an across-species relationship as a forecast for one animal.</p></div></div><div lang="es"><div class="language-label">Español</div><div class="lang-block"><p>Representa mediciones publicadas de masa corporal y metabolismo o inmersión, identificando las especies y los métodos. Ajusta o compara relaciones de escala solo dentro de su rango declarado. Muestra la dispersión y evita interpretar una relación entre especies como un pronóstico para un animal concreto.</p></div></div></div></section><section class="lesson-section"><h2>Practice — 3 questions / Práctica — 3 preguntas</h2><div class="mcq-card" data-correct="A"><div class="mcq-num">QUESTION 1 / PREGUNTA 1</div><div class="bilingual question-pair"><div lang="en">Is the metabolic scaling exponent always three-quarters?</div><div lang="es">¿El exponente de escala metabólica es siempre tres cuartos?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q1" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">No; it depends on the organisms, conditions, and measurements</span><span lang="es">No; depende de los organismos, las condiciones y las mediciones</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">Exactly one-to-one</span><span lang="es">Exactamente uno a uno</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">Not at all</span><span lang="es">No cambia</span></span></label></li><li><label class="choice"><input type="radio" name="q1" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">Inversely</span><span lang="es">De forma inversa</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">A</span></p><div class="bilingual"><div lang="en"><p>No; it depends on the organisms, conditions, and measurements</p></div><div lang="es"><p>No; depende de los organismos, las condiciones y las mediciones</p></div></div></div></details></div><div class="mcq-card" data-correct="B"><div class="mcq-num">QUESTION 2 / PREGUNTA 2</div><div class="bilingual question-pair"><div lang="en">What usually happens to density as size rises?</div><div lang="es">¿Qué suele pasar con la densidad al aumentar el tamaño?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q2" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">It rises</span><span lang="es">Sube</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">It falls</span><span lang="es">Baja</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">It stays fixed</span><span lang="es">Se mantiene fija</span></span></label></li><li><label class="choice"><input type="radio" name="q2" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">It disappears</span><span lang="es">Desaparece</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">B</span></p><div class="bilingual"><div lang="en"><p>It falls</p></div><div lang="es"><p>Baja</p></div></div></div></details></div><div class="mcq-card" data-correct="C"><div class="mcq-num">QUESTION 3 / PREGUNTA 3</div><div class="bilingual question-pair"><div lang="en">Can body size alone predict an individual animal’s dive duration?</div><div lang="es">¿Puede el tamaño corporal por sí solo predecir la duración de inmersión de un animal?</div></div><ul class="mcq-options"><li><label class="choice"><input type="radio" name="q3" value="A" aria-label="A"><span class="choice-letter">A.</span><span class="choice-text"><span lang="en">It shrinks to zero</span><span lang="es">Se reduce a cero</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="B" aria-label="B"><span class="choice-letter">B.</span><span class="choice-text"><span lang="en">It stays fixed</span><span lang="es">Se mantiene fija</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="C" aria-label="C"><span class="choice-letter">C.</span><span class="choice-text"><span lang="en">No; oxygen stores, physiology, activity, and conditions also matter</span><span lang="es">No; también importan las reservas de oxígeno, la fisiología, la actividad y las condiciones</span></span></label></li><li><label class="choice"><input type="radio" name="q3" value="D" aria-label="D"><span class="choice-letter">D.</span><span class="choice-text"><span lang="en">It reverses</span><span lang="es">Se invierte</span></span></label></li></ul><button class="check-answer" type="button">Check / Comprobar</button><p class="question-feedback" role="status" aria-live="polite"></p><details class="answer-key"><summary>Show answer / Ver respuesta</summary><div class="answer-body"><p>Answer / Respuesta: <span class="answer-letter">C</span></p><div class="bilingual"><div lang="en"><p>No; oxygen stores, physiology, activity, and conditions also matter</p></div><div lang="es"><p>No; también importan las reservas de oxígeno, la fisiología, la actividad y las condiciones</p></div></div></div></details></div></section><section class="lesson-section sources"><h2>Further reading / Lecturas complementarias</h2><ul><li><a href="https://www.fisheries.noaa.gov/insight/understanding-population-assessments" target="_blank" rel="noopener noreferrer"><span lang="en">NOAA: Understanding population assessments</span><span lang="es"> / NOAA: Comprender las evaluaciones poblacionales</span></a></li><li><a href="https://www.fisheries.noaa.gov/topic/marine-mammal-protection/science" target="_blank" rel="noopener noreferrer"><span lang="en">NOAA: Marine mammal science</span><span lang="es"> / NOAA: Ciencia de los mamíferos marinos</span></a></li><li><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc222.htm" target="_blank" rel="noopener noreferrer"><span lang="en">NIST: Sample size and statistical assumptions</span><span lang="es"> / NIST: Tamaño de muestra y supuestos estadísticos</span></a></li></ul></section><nav class="lesson-navigation" aria-label="Lesson navigation / Navegación de lecciones"><a href="s11-l15.html">← Previous / Anterior</a><a href="s11-l17.html">Next / Siguiente →</a></nav><footer class="lesson-footer">Catamaran Dan · Learn Along With Me / Aprende Conmigo<br>Section / Sección 11 · Lesson / Lección 16 of / de 32</footer></main></body></html>
