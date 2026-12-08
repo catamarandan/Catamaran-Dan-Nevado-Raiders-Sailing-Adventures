@@ -26,6 +26,28 @@ def check(ok, name, message):
     if not ok:
         errors.append(f'{name}: {message}')
 
+# Canonical content is now the source for every section, including 1–10.
+def normalized(value):
+    return re.sub(r"[^a-záéíóúüñ0-9]+", "", BeautifulSoup(value,"html.parser").get_text().lower())
+
+for section in SECTIONS:
+    rows=json.loads((ROOT/f"content/learn-section-{section}.json").read_text())
+    check(len(rows)==32,str(section),"32 canonical records")
+    check([r["lesson"] for r in rows]==list(range(1,33)),str(section),"canonical lesson order")
+    for row in rows:
+        name=f's{section:02}-l{row["lesson"]:02}.html'
+        check(row["section"]==section,name,"canonical section")
+        for field in ("title","lecture","application"):
+            check(len(row[field])==2 and all(x.strip() for x in row[field]),name,f"bilingual canonical {field}")
+        for qi,q in enumerate(row["questions"],1):
+            answer=q["options"]["ABCD".index(q["correct"])]
+            for lang in range(2):
+                check(normalized(q["explanation"][lang])!=normalized(answer[lang]),name,f"question {qi} explanation adds reasoning in language {lang}")
+        visual=panels[name]
+        root=ET.fromstring(visual["svg"])
+        check(root.get("viewBox")=="0 0 380 420",name,"common portrait teaching panel dimensions")
+        check(len(visual["caption"])==2 and all(visual["caption"]),name,"bilingual figure caption")
+
 for section in SECTIONS:
     check(len(manifest[str(section)]) == 32, str(section), '32 index entries')
     for lesson in range(1, 33):
@@ -86,6 +108,10 @@ for name, phrases in regressions.items():
     text = (ROOT / 'lessons' / name).read_text()
     for phrase in phrases:
         check(phrase not in text, name, f'regression: {phrase}')
+# A previously incorrect key taught that reefs cause hurricanes.
+reef=json.loads((ROOT/'content/learn-section-4.json').read_text())[31]['questions'][1]
+check('deeper water' in reef['options']['ABCD'.index(reef['correct'])][0].lower(),'s04-l32.html','reef-accretion coastal-risk answer')
+check('published:false' not in re.search(r'const CURRICULUM = \[(.*?)\];',page,re.S).group(1),'learn.html','all completed sections published')
 if errors:
     raise SystemExit('\n'.join(errors))
 print(f"PASS: {counts['pages']} lessons, {counts['questions']} questions, {len(SECTIONS)} sections; titles, bilingual blocks, templates, header visuals, answer keys, references, navigation, and content regressions.")

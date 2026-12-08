@@ -12,7 +12,7 @@ def box(f,x,y,w,h,en,es,color=TEAL):
     f.text(x+w/2,y+23,en,16,color,anchor='middle')
     f.text(x+w/2,y+44,es,13,MUTED,anchor='middle')
 
-def series(f,values,labels,maximum,unit,minimum=0):
+def series(f,values,labels,maximum,unit,minimum=0,first_label_dx=0):
     x0,x1,y0,y1=55,340,110,280
     f.text(20,88,unit,14,TEAL)
     for v in [minimum,(minimum+maximum)/2,maximum]:
@@ -23,7 +23,7 @@ def series(f,values,labels,maximum,unit,minimum=0):
     for i,v in enumerate(values):
         x=x0+i*(x1-x0)/(len(values)-1);y=y1-(v-minimum)/(maximum-minimum)*(y1-y0)
         if pts:f.line(*pts[-1],x,y,TEAL,2)
-        pts.append((x,y));f.circle(x,y,4,GOLD);f.text(x,y-12,f'{v:g}',15,GOLD,anchor='middle');f.text(x,304,labels[i],13,anchor='middle')
+        pts.append((x,y));f.circle(x,y,4,GOLD);f.text(x+(first_label_dx if i==0 else 0),y-12,f'{v:g}',15,GOLD,anchor='middle');f.text(x,304,labels[i],13,anchor='middle')
 
 def build_panels():
     out={}

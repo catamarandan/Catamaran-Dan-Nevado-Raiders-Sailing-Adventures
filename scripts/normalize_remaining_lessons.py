@@ -3,7 +3,7 @@ import json,re,html
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
-DATA=[ROOT/f'content/learn-section-{s}.json' for s in (11,12,13,14,15,16,17,18,19,20,21,22)]
+DATA=[ROOT/f'content/learn-section-{s}.json' for s in range(1,23)]
 E=html.escape
 
 def pair(parts):
@@ -12,7 +12,7 @@ def pair(parts):
 def render():
  rows=[row for path in DATA for row in json.loads(path.read_text())]
  nav=str(BeautifulSoup((ROOT/'lessons/s01-l01.html').read_text(),'html.parser').select_one('#main-nav'))
- subjects={11:('Marine Vertebrates','Vertebrados marinos'),12:('Marine Invertebrates','Invertebrados marinos'),13:('Marine Microbiology','Microbiología marina'),14:('Marine Botany & Phycology','Botánica marina y ficología'),15:('Marine Ethology','Etología marina'),16:('Marine Taxonomy & Systematics','Taxonomía y sistemática marina'),17:('Coral Health Assessment','Evaluación de la salud del coral'),18:('Benthic Surveys','Levantamientos bentónicos'),19:('Fish Population Surveys','Censos de poblaciones de peces'),20:('Water Quality Monitoring','Monitoreo de calidad del agua'),21:('Invasive Species Tracking','Seguimiento de especies invasoras'),22:('Long-Term Change Detection','Detección de cambios a largo plazo')}
+ subjects={1:('Physical Oceanography','Oceanografía física'),2:('Chemical Oceanography','Oceanografía química'),3:('Biological Oceanography','Oceanografía biológica'),4:('Geological Oceanography','Oceanografía geológica'),5:('Marine Ecology','Ecología marina'),6:('Marine Climatology','Climatología marina'),7:('Marine Acoustics','Acústica marina'),8:('Marine Geology & Geophysics','Geología y geofísica marina'),9:('Coastal & Estuarine Science','Ciencia costera y estuarina'),10:('Ocean Engineering & Technology','Ingeniería y tecnología oceánica'),11:('Marine Vertebrates','Vertebrados marinos'),12:('Marine Invertebrates','Invertebrados marinos'),13:('Marine Microbiology','Microbiología marina'),14:('Marine Botany & Phycology','Botánica marina y ficología'),15:('Marine Ethology','Etología marina'),16:('Marine Taxonomy & Systematics','Taxonomía y sistemática marina'),17:('Coral Health Assessment','Evaluación de la salud del coral'),18:('Benthic Surveys','Levantamientos bentónicos'),19:('Fish Population Surveys','Censos de poblaciones de peces'),20:('Water Quality Monitoring','Monitoreo de calidad del agua'),21:('Invasive Species Tracking','Seguimiento de especies invasoras'),22:('Long-Term Change Detection','Detección de cambios a largo plazo')}
  for r in rows:
   sec,n=r['section'],r['lesson']; name=f's{sec:02}-l{n:02}.html';en,es=r['title'];sub,subs=subjects[sec]
   title=f'S{sec:02}·L{n:02} {sub} — {en} / {es}'
@@ -42,6 +42,10 @@ def render():
   topics[name]=r['title'][1]
  page=re.sub(r'const SECTION_LESSONS = .*;',lambda m:'const SECTION_LESSONS = '+json.dumps(manifest,ensure_ascii=False)+';',page,count=1)
  page=re.sub(r'const LESSON_TOPIC_ES = .*;',lambda m:'const LESSON_TOPIC_ES = '+json.dumps(topics,ensure_ascii=False)+';',page,count=1)
+ # Completion status and section titles use the same canonical subject labels.
+ for sec,(en,es) in subjects.items():
+  pattern=r'(\{id:'+str(sec)+r', num:[^,]+, )title:.*?, title_es:.*?, (category:.*?published:)(?:true|false)(\})'
+  page=re.sub(pattern,lambda m:m[1]+'title:'+json.dumps(en,ensure_ascii=False)+', title_es:'+json.dumps(es,ensure_ascii=False)+', '+m[2]+'true'+m[3],page,count=1)
  (ROOT/'learn.html').write_text(page)
  from lesson_visuals import apply_visuals
  apply_visuals()
