@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-SECTIONS = (*range(1, 20), 21)
+SECTIONS = tuple(range(1, 22))
 page = (ROOT / 'learn.html').read_text()
 manifest = json.loads(re.search(r'const SECTION_LESSONS = (.*);', page).group(1))
 spanish = json.loads(re.search(r'const LESSON_TOPIC_ES = (.*);', page).group(1))
