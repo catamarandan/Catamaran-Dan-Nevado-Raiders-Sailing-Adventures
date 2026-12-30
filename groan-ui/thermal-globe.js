@@ -10,6 +10,7 @@ async function start() {
   let grid, patches = [], lon0 = -25, lat0 = 10, zoom = 1, selected = [-75, 18];
   let busy = false, generation = 0, currentRequest = null, spinning = false, queued = false, lastFrame = 0;
   let detailOverride = null, trendController = null, trendTimer = null, trendKey = '', trendSample = null;
+  let detailTimer = null, detailCenter = null;
   let mode = 'latest', requestedDate = null, lastCheck = null, sourceState = 'saved';
   const landCanvas = document.createElement('canvas'); landCanvas.width = 2048; landCanvas.height = 1024;
   const lc = landCanvas.getContext('2d', { willReadFrequently: true });
@@ -110,7 +111,7 @@ async function start() {
   $('thermal-compare').addEventListener('click', () => { if(trendSample && trendSample.value !== null) loadComparison(trendSample,trendKey); });
   function setZoom(value) {
     stopSpin(); zoom=Math.max(1,Math.min(12,value));
-    $('thermal-zoom').value=zoom; $('thermal-zoom-level').textContent=zoom.toFixed(1)+'×'; requestDraw();
+    $('thermal-zoom').value=zoom; $('thermal-zoom-level').textContent=zoom.toFixed(1)+'×'; requestDraw(); scheduleDetail();
   }
   function spherePoint(px, py) {
     const x = (px - N / 2) / (R * zoom), y = (N / 2 - py) / (R * zoom), rr = x * x + y * y;
@@ -179,8 +180,12 @@ async function start() {
         if (mode === 'latest') { $('thermal-date').max = grid.time.slice(0, 10); $('thermal-date').value = grid.time.slice(0, 10); }
         updateMeta(); requestDraw();
       }
-      if (view.boxes.length) {
-        const details = await Promise.all(view.boxes.map(b => fetchGrid(grid.time.slice(0, 10), b, view.step, controller.signal)));
+      const region = VIEWS[$('thermal-region').value];
+      const jobs = detailOverride?.auto
+        ? [...detailOverride.boxes.map(b => [b, 1]), ...region.boxes.map(b => [b, region.step])]
+        : view.boxes.map(b => [b, view.step]);
+      if (jobs.length) {
+        const details = await Promise.all(jobs.map(([b, s]) => fetchGrid(grid.time.slice(0, 10), b, s, controller.signal)));
         if (mine !== generation) return;
         patches = details;
       }
@@ -194,6 +199,17 @@ async function start() {
       clearTimeout(timer);
       if (mine === generation) { busy = false; updateMeta(); requestDraw(); }
     }
+  }
+  function scheduleDetail(delay = 700) {
+    clearTimeout(detailTimer);
+    if (zoom < 3) return;
+    detailTimer = setTimeout(() => {
+      if (zoom < 3) return;
+      if (detailOverride?.auto && detailCenter && Math.abs(detailCenter[0] - lon0) < 2 && Math.abs(detailCenter[1] - lat0) < 2) return;
+      detailCenter = [lon0, lat0];
+      detailOverride = { name: 'Local detail around ' + lat0.toFixed(2) + '°, ' + lon0.toFixed(2) + '°', boxes: localBoxes(lat0, lon0), step: 1, auto: true };
+      refresh({ detailOnly: true });
+    }, delay);
   }
   function stopSpin() { spinning = false; $('thermal-spin').textContent = 'Rotate globe'; $('thermal-spin').setAttribute('aria-pressed', 'false'); }
   function spin(now) {
@@ -233,7 +249,7 @@ async function start() {
   let drag = null;
   canvas.addEventListener('pointerdown', e => { if (e.button !== 0) return; stopSpin(); canvas.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, lon: lon0, lat: lat0, moved: false }; });
   canvas.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved ||= Math.abs(dx) + Math.abs(dy) > 5; lon0 = wrap(drag.lon - dx * .3 / zoom); lat0 = Math.max(-85, Math.min(85, drag.lat + dy * .3 / zoom)); requestDraw(); });
-  canvas.addEventListener('pointerup', e => { if (drag && !drag.moved) { const p = spherePoint(...pointerPosition(e)); if (p) { selected = p.slice(0, 2); updateSelected(); requestDraw(); } } drag = null; });
+  canvas.addEventListener('pointerup', e => { if (drag && !drag.moved) { const p = spherePoint(...pointerPosition(e)); if (p) { selected = p.slice(0, 2); updateSelected(); requestDraw(); } } if (drag?.moved) scheduleDetail(); drag = null; });
   canvas.addEventListener('pointercancel', () => { drag = null; });
   canvas.addEventListener('keydown', e => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-'].includes(e.key)) return;
