@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>GROAN | Resilience decision-support pilot</title>
+<link rel="stylesheet" href="groan-ui/resilience.css">
+<script type="module" src="groan-ui/resilience-view.mjs"></script>
+</head>
+<body>
+<header><a href="groan.html">GROAN Research</a><span>Decision-support pilot</span></header>
+<main>
+<h1>Resilience and adaptive management</h1>
+<p class="intro">Explore how evidence, risk, intervention alternatives and follow-up observations fit into one reviewable management record.</p>
+<aside><strong>Exploratory prototype, not an operational warning system.</strong> Use synthetic or non-sensitive examples only. Data stays in this tab until you export or reload. No submissions, storage, live feeds, diagnosis, field authorization or scientific validation are provided. Local thresholds and management decisions require qualified review.</aside>
+<div class="toolbar"><button type="button" id="demo">Load illustrative example</button><button type="button" id="reset" class="secondary">Reset session</button><button type="button" id="export" class="secondary" disabled>Export case JSON</button></div>
+<div id="message" role="status" aria-live="polite"></div>
+<section aria-labelledby="evidence-heading">
+<h2 id="evidence-heading">1. Evidence and risk assessment</h2>
+<form id="evidence" autocomplete="off"><fieldset id="evidence-fields" disabled>
+<div class="grid">
+<label>Case ID<input name="caseId" maxlength="500" required></label>
+<label>Site alias (no precise locations)<input name="site" maxlength="500" required></label>
+<label>Ecosystem<select name="domain"><option value="reef">Coral reef</option><option value="seagrass">Seagrass</option><option value="mangrove">Mangrove</option><option value="freshwater">Freshwater</option><option value="forest">Forest</option><option value="other">Other</option></select></label>
+<label>Hazard / research question<input name="hazard" maxlength="500" required></label>
+<label>Evidence type<select name="kind"><option value="observation">Local observation</option><option value="forecast">Forecast / scenario</option></select></label>
+<label>Evidence date<input name="observedOn" type="date" required></label>
+<label>Indicator<input name="indicator" maxlength="500" required></label>
+<label>Measurement unit<input name="unit" maxlength="500" required></label>
+<label>Source reference (non-sensitive)<input name="source" maxlength="500" required></label>
+<label>Measurement method / protocol version<input name="method" maxlength="500" required></label>
+<label>Value (blank means missing)<input name="value" type="number" step="any"></label>
+<label>Baseline value (optional)<input name="baseline" type="number" step="any"></label>
+<label>Baseline date (if baseline entered)<input name="baselineOn" type="date"></label>
+<label>Adverse direction<select name="direction"><option value="increase">Increase</option><option value="decrease">Decrease</option><option value="either">Either direction</option></select></label>
+<label>Exploratory change threshold (same unit, optional)<input name="threshold" type="number" step="any" min="0"></label>
+<label class="check"><input type="checkbox" name="comparable"> Baseline uses comparable units, method and effort.</label>
+<label>Likelihood<select name="likelihood"><option>unknown</option><option>low</option><option>medium</option><option>high</option></select></label>
+<label>Consequence<select name="severity"><option>unknown</option><option>low</option><option>medium</option><option>high</option></select></label>
+<label>Confidence<select name="confidence"><option>unknown</option><option>low</option><option>medium</option><option>high</option></select></label>
+<label>Proposed risk treatment<select name="treatment"><option>investigate</option><option>avoid</option><option>mitigate</option><option>accept</option><option>defer</option></select></label>
+<label>Review role (not a person's name)<input name="owner" maxlength="500" required></label>
+<label>Risk rationale<textarea name="riskNotes" maxlength="500" rows="3" required></textarea></label>
+</div>
+<button>Evaluate evidence</button></fieldset>
+</form>
+<div id="assessment" class="result" hidden aria-live="polite"></div>
+</section>
+<section aria-labelledby="economics-heading">
+<h2 id="economics-heading">2. Compare an intervention with the baseline</h2>
+<p>Optional incremental cost-benefit analysis. All amounts must be in the same currency and price basis. Recurring flows are assumed at each year-end; no-action comparison is zero incremental value. No score overrides unresolved safety, legal, equity or ecological constraints.</p>
+<form id="economics" autocomplete="off">
+<fieldset id="economic-fields" disabled><div class="grid">
+<label>Counterfactual / baseline<input name="baseline" maxlength="500" required></label><label>Alternative<input name="option" maxlength="500" required></label>
+<label>Currency and price basis<input name="currency" maxlength="500" value="USD (constant prices)" required></label>
+<label>Horizon (years)<input name="years" type="number" min="1" max="100" step="1" required></label>
+<label>Discount rate (%)<input name="rate" type="number" min="0" max="100" step="any" required></label>
+<label>Upfront incremental cost<input name="upfront" type="number" min="0" step="any" required></label>
+<label>Annual incremental cost<input name="annualCost" type="number" min="0" step="any" required></label>
+<label>Annual incremental benefit<input name="annualBenefit" type="number" min="0" step="any" required></label>
+<label>Assumptions / uncertainty<textarea name="assumptions" maxlength="500" required></textarea></label>
+<label>Nonmonetary effects and constraints<textarea name="nonmonetary" maxlength="500" required></textarea></label>
+</div><button>Calculate alternative</button></fieldset>
+</form><div id="economic-result" class="result" hidden aria-live="polite"></div>
+</section>
+<section aria-labelledby="review-heading">
+<h2 id="review-heading">3. Record an illustrative review</h2>
+<p>Record a mock review disposition. It neither verifies an incident nor authorizes real-world intervention.</p>
+<form id="review" autocomplete="off"><fieldset id="review-fields" disabled><div class="grid">
+<label>Disposition<select name="choice"><option value="seek-evidence">Seek additional evidence</option><option value="defer">Defer</option><option value="consider-option">Consider alternative for qualified review</option><option value="close-no-action">Close example without action</option></select></label>
+<label>Review date<input type="date" name="reviewedOn" required></label>
+<label>Review rationale<textarea name="rationale" rows="3" maxlength="500" required></textarea></label>
+</div><button>Record review</button></fieldset></form><div id="review-result" class="result" hidden aria-live="polite"></div>
+</section>
+<section aria-labelledby="follow-heading"><h2 id="follow-heading">4. Monitor and learn</h2>
+<form id="outcome" autocomplete="off"><fieldset id="outcome-fields" disabled><div class="grid">
+<label>Follow-up date<input type="date" name="observedOn" required></label>
+<label>Follow-up method / version<input name="method" maxlength="500" required></label>
+<label>Follow-up value (same unit; optional)<input name="value" type="number" step="any"></label>
+<label class="check"><input type="checkbox" name="comparable"> Comparable method, units and effort confirmed.</label>
+<label>Outcome notes / limitations<textarea name="notes" rows="3" maxlength="500" required></textarea></label>
+</div><button>Record follow-up</button></fieldset></form><div id="outcome-result" class="result" hidden aria-live="polite"></div>
+</section>
+<noscript>JavaScript is required for this local interactive pilot.</noscript>
+</main><footer>GROAN · Nevado Ranch Camp LLC · <a href="groan.html">Return to research overview</a></footer>
+</body></html>
